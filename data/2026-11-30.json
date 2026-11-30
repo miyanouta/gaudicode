@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "generatedAt": "2026-11-29T22:01:19.833Z",
+  "generatedAt": "2026-11-30T02:59:17.798Z",
   "source": "楽天Kドリームス",
   "venues": [
     {
@@ -20148,7 +20148,6 @@
   "quality": {
     "errors": [],
     "warnings": 0,
-    "checkedAt": "2026-11-29T22:01:19.839Z"
-  },
-  "resultsUpdatedAt": "2026-11-30T02:14:52.943Z"
+    "checkedAt": "2026-11-30T02:59:17.817Z"
+  }
 }
