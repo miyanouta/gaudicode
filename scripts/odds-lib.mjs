@@ -84,6 +84,10 @@ export function computeEV(race) {
 }
 
 // ---- 三連単・勝負「厳選セット版」: 展開優先 E2 (ユーザー決定 2026-11-15) ----
+// ※ この節の E2 / X4 と、後段の S2 (pickGensenSetByScore) は旧ルールの
+// 記録。現行の選定は buildGensen の「鉄板#1＋バランス追加#1」
+// (2026-11-30 本採用) に一本化され、pickGensenSet / pickGensenSetByScore
+// は現在どの経路からも呼ばれない。
 // 厳選セットは2つ: セット1 = 三連複・鉄板ポーションから、セット2 = バランス
 // 追加分 (バランスにあって鉄板に無い組み合わせ) から、それぞれ「展開優先 E2」
 // ルールで1組ずつ選ぶ。三連単・勝負 = セット1・セット2 それぞれの全6順序
@@ -185,7 +189,7 @@ export function pickGensenSet(oddsMap, planList, axis) {
 // 厳選セットの構築本体: 三連単・勝負の順序リストと、選ばれたピック
 // (セット1・セット2・セット3・選定区分) を一緒に返す。
 // picks は prediction.gensenPicks として保存するためのもの (下記参照)。
-// オッズを使わない厳選セット選定 (2026-11-16 ユーザー採用「オッズ無し版」):
+// 【旧ルール・未使用】オッズを使わない厳選セット選定 (2026-11-16 ユーザー採用「オッズ無し版」、2026-11-30 の本採用で廃止):
 // 区分ごとに、本線ラインの軸ペア (先頭+番手) を含む組を優先し、その中で
 // 構成選手の競走得点合計が最大の組を選ぶ。軸ペアを含む組が無ければ区分
 // 全体で得点合計最大。480レース検証 (確定オッズ再計算): 的中 28.7% /
@@ -203,61 +207,37 @@ export function pickGensenSetByScore(planList, axis, tokutenOf) {
   const pool = withPair.length ? withPair : sets;
   return [...pool].sort((a, b) => sum(b) - sum(a))[0];
 }
+// ---- 現行ルール: 鉄板#1＋バランス追加#1 (2026-11-30 ユーザー本採用、
+// 2026-12-01 朝生成から) ----
+// 厳選の2組は固定: セット1 = 三連複・鉄板ポーションのうち保存オッズ
+// (三連複オッズ) が最小の組、セット2 = バランス追加分 (バランス−鉄板)
+// のうち最小オッズの組。それぞれ全6順序で計12点 (不変)。
+// 旧ルール (S2: 軸ペア優先＋得点合計、2026-11-16 採用) は廃止。
+// 測定 (2026-11-30 週次見直し、凍結データ・保存オッズ基準の参考値):
+// H2ex (11/24-29、448レース) 現行S2 27.8%/65.7% → 候補 37.6%/73.7%・
+// 的中169件、H1 (11/15-22) 34.8%/67.5%、ライブ通期 37.0%/71.1% と、
+// 3つの独立した切り口すべてで的中・回収とも S2 を上回った。
+// オッズが要るルールのため、オッズ未取得 (oddsMap 無し、または区分内に
+// オッズ付きの組が無い) の場合は null を返し、そのレースの三連単・勝負は
+// A案のままになる。朝に付かなかったレースは fetch-results が発走前に
+// オッズを取得できた時点で初回適用し、発走後は凍結する (従来通り)。
+// axis / riders 引数は呼び出し互換のため残すが、現行ルールでは使わない。
 export function buildGensen(plans, oddsMap, axis = null, riders = null) {
-  if (!plans) return null;
-  if (riders && riders.length) {
-    const tokutenOf = (n) => { const r = riders.find((x) => x.num === n); return r ? r.tokuten : 0; };
-    const tepS = (plans.teppan || []).map(norm);
-    const balS = (plans.balance || []).map(norm);
-    const tepSetS = new Set(tepS);
-    const set1 = pickGensenSetByScore(tepS, axis, tokutenOf);
-    const set2 = pickGensenSetByScore(balS.filter((c) => !tepSetS.has(c)), axis, tokutenOf);
-    if (!set1 || !set2) return null;
-    const outS = [];
-    for (const s of [set1, set2]) {
-      const [a, b, c] = s.split('-').map(Number);
-      for (const p of [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) {
-        const t = p.join('→');
-        if (!outS.includes(t)) outS.push(t);
-      }
-    }
-    if (!outS.length) return null;
-    return { orders: outS, picks: { set1, set2, set3: null, selectedPortion: 'teppan' } };
-  }
-  if (!oddsMap) return null;
-  const tep = (plans.teppan || []).map(norm);
-  const bal = (plans.balance || []).map(norm);
-  const sho = (plans.shoubu || []).map(norm);
+  if (!plans || !oddsMap) return null;
+  const tep = [...new Set((plans.teppan || []).map(norm))];
   const tepSet = new Set(tep);
-  const set1 = pickGensenSet(oddsMap, tep, axis);
-  const balAdd = bal.filter((c) => !tepSet.has(c));
-  const set2 = pickGensenSet(oddsMap, balAdd, axis);
-  // 選定: 区分平均オッズが最小 (同点を含む) の区分を判定する。
-  const covered = new Set([...tep, ...bal]);
-  const shoAdd = sho.filter((c) => !covered.has(c));
-  const portionAvg = (list) => {
-    const vals = [...new Set(list)].filter((c) => oddsMap[c] != null).map((c) => oddsMap[c]);
-    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : Infinity;
+  const balAdd = [...new Set((plans.balance || []).map(norm))].filter((c) => !tepSet.has(c));
+  // 区分の先頭 = オッズ付きの組の中で最小オッズ (同点はプラン記載順)。
+  const pickFirst = (list) => {
+    const withOdds = list.filter((c) => oddsMap[c] != null);
+    if (!withOdds.length) return null;
+    return [...withOdds].sort((a, b) => oddsMap[a] - oddsMap[b])[0];
   };
-  const aT = portionAvg(tep);
-  const aB = portionAvg(balAdd);
-  const aS = portionAvg(shoAdd);
-  const selectedPortion = (aS <= aT && aS <= aB) ? 'shoubu' : (aT <= aB ? 'teppan' : 'balance');
-  let set3 = null;
-  if (aS <= aT && aS <= aB) {
-    // 勝負追加分のピックは番兵値 9999.9 を「オッズ無し」として除外して選ぶ
-    const shoValid = shoAdd.filter((c) => oddsMap[c] != null && oddsMap[c] !== 9999.9);
-    set3 = pickGensenSet(oddsMap, shoValid, axis);
-  }
-  // X4 (2026-11-15 ユーザー採用、B=3組追加に代わる): 常に2組12点。
-  // バランス追加 (set2) は固定し、勝負追加分が選定で set3 が取れたレースでは
-  // 鉄板 (set1) の代わりに set3 を使う。464レース検証: 的中 29.1% / 回収 130.3%
-  // / 万車券 10件 (現行B 29.5% / 126.0% / 10件・平均12.6点 に対し、的中 −0.4pt と
-  // 引き換えに回収 +4.3pt・点数は常に12点)。
-  const sets = (selectedPortion === 'shoubu' && set3) ? [set3, set2] : [set1, set2];
+  const set1 = pickFirst(tep);
+  const set2 = pickFirst(balAdd);
+  if (!set1 || !set2 || set1 === set2) return null;
   const out = [];
-  for (const s of sets) {
-    if (!s) continue;
+  for (const s of [set1, set2]) {
     const [a, b, c] = s.split('-').map(Number);
     for (const p of [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) {
       const t = p.join('→');
@@ -265,7 +245,7 @@ export function buildGensen(plans, oddsMap, axis = null, riders = null) {
     }
   }
   if (!out.length) return null;
-  return { orders: out, picks: { set1, set2, set3, selectedPortion } };
+  return { orders: out, picks: { set1, set2, set3: null, selectedPortion: 'teppan' } };
 }
 export function buildGensenTanShoubu(plans, oddsMap, axis = null) {
   const g = buildGensen(plans, oddsMap, axis);
