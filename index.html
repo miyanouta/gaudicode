@@ -1239,7 +1239,7 @@ function renderContent(){
       {
         const validOdds = o => typeof o === 'number' && Number.isFinite(o) && o < 9999;
         const permsOf = s => { const pt = s.split('-').map(Number); return [[pt[0],pt[1],pt[2]],[pt[0],pt[2],pt[1]],[pt[1],pt[0],pt[2]],[pt[1],pt[2],pt[0]],[pt[2],pt[0],pt[1]],[pt[2],pt[1],pt[0]]].map(x=>x.join('→')); };
-        let gsSets = null, gsOrders = null, gsComputed = false, gsLabels = ['鉄板','バランス追加','勝負追加（選定）'];
+        let gsSets = null, gsOrders = null, gsComputed = false, gsD = false, gsLabels = ['鉄板','バランス追加','勝負追加（選定）'];
         if(p.tanBasis === 'gensen' && p.plansTan && p.plansTan.shoubu && p.plansTan.shoubu.length){
           const seen = new Set(); gsSets = [];
           p.plansTan.shoubu.forEach(o=>{ const s = normC(o.replace(/→/g,'-')); if(!seen.has(s)){ seen.add(s); gsSets.push(s); } });
@@ -1249,6 +1249,12 @@ function renderContent(){
             const swapped = gp.selectedPortion === 'shoubu' && gp.set3 && !seen.has(normC(gp.set1));
             const want = (swapped ? [gp.set3, gp.set2] : [gp.set1, gp.set2, gp.set3]).filter(Boolean).map(normC);
             if(want.length >= 2 && want.every(s=>seen.has(s))){ gsSets = want; if(swapped) gsLabels = ['勝負追加（選定）','バランス追加']; }
+          }
+          if(p.gensenPicks && p.gensenPicks.method === 'D' && Array.isArray(p.gensenPicks.sets)){
+            // 方式D: 候補プールのうち、実際に勝負に現れた組だけを定義順で表示する。
+            // 並び (gsOrders) は plansTan.shoubu そのもので、下のセット展開では作り直さない。
+            const dSets = p.gensenPicks.sets.filter(s=>s && typeof s.key === 'string' && seen.has(normC(s.key)));
+            if(dSets.length >= 2){ gsSets = dSets.map(s=>normC(s.key)); gsLabels = dSets.map(s=> s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : '勝負追加'); gsD = true; }
           }
           gsOrders = p.plansTan.shoubu.slice();
         } else if(r.odds && p.plans.teppan && p.plans.balance){
@@ -1286,7 +1292,7 @@ function renderContent(){
           pairs.sort((a,b)=>a.o-b.o);
           gsSets = pairs.map(p=>p.s);
           gsLabels = pairs.map(p=>p.label);
-          gsOrders = gsSets.flatMap(s=>permsOf(s));
+          if(!gsD) gsOrders = gsSets.flatMap(s=>permsOf(s));
         }
         if(gsSets && gsSets.length >= 2 && gsOrders){
           const tanHit = gsOrders.some(o=>hitTan(o));

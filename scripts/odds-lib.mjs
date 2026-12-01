@@ -207,43 +207,139 @@ export function pickGensenSetByScore(planList, axis, tokutenOf) {
   const pool = withPair.length ? withPair : sets;
   return [...pool].sort((a, b) => sum(b) - sum(a))[0];
 }
-// ---- 現行ルール: 鉄板#1＋バランス追加#1 (2026-11-30 ユーザー本採用、
-// 2026-12-01 朝生成から) ----
+// ---- 旧ルール: 鉄板#1＋バランス追加#1 (2026-11-30 ユーザー本採用、
+// 2026-12-01 朝生成分まで) ----
 // 厳選の2組は固定: セット1 = 三連複・鉄板ポーションのうち保存オッズ
 // (三連複オッズ) が最小の組、セット2 = バランス追加分 (バランス−鉄板)
-// のうち最小オッズの組。それぞれ全6順序で計12点 (不変)。
-// 旧ルール (S2: 軸ペア優先＋得点合計、2026-11-16 採用) は廃止。
+// のうち最小オッズの組。それぞれ全6順序で計12点。
 // 測定 (2026-11-30 週次見直し、凍結データ・保存オッズ基準の参考値):
-// H2ex (11/24-29、448レース) 現行S2 27.8%/65.7% → 候補 37.6%/73.7%・
-// 的中169件、H1 (11/15-22) 34.8%/67.5%、ライブ通期 37.0%/71.1% と、
+// H2ex (11/24-29、448レース) 旧S2 27.8%/65.7% → 候補 37.6%/73.7%・
+// 的中169件、H1 (11/15-22) 34.8%/67.5%、通期 37.0%/71.1% と、
 // 3つの独立した切り口すべてで的中・回収とも S2 を上回った。
-// オッズが要るルールのため、オッズ未取得 (oddsMap 無し、または区分内に
-// オッズ付きの組が無い) の場合は null を返し、そのレースの三連単・勝負は
-// A案のままになる。朝に付かなかったレースは fetch-results が発走前に
-// オッズを取得できた時点で初回適用し、発走後は凍結する (従来通り)。
-// axis / riders 引数は呼び出し互換のため残すが、現行ルールでは使わない。
-export function buildGensen(plans, oddsMap, axis = null, riders = null) {
+// このルールは方式D (下記) が作れないレースのフォールバックとして残る。
+//
+// ---- 現行ルール: 方式D (2026-12-01 ユーザー採用、2026-12-02 朝生成から) ----
+// 候補プール = 三連複の排他区分から朝オッズ (三連複オッズ) の安い順に、
+// 鉄板区分の上位2組・バランス追加分 (バランス−鉄板) の最安1組・
+// 勝負追加分 (勝負−バランス) の最安1組 (最大4組。オッズ付きの組のみ、
+// 同点はプラン記載順)。候補の全順序 (最大24通り) を
+//   1着選手の R2 キー → 2着 → 3着
+// の辞書順 (降順) で並べ、上位12通りを厳選とする (常に12点)。
+// R2 キー = 競走得点 + 脚質ポイント (逃5・両3・追1) ×0.5 + ギア補正
+// (ギア比 ≧3.93 で +1.0、ギアが無い選手は補正なし。remarkByScore と同じ)。
+// 辞書順で R2 キーが完全同点の場合は「方式A順位」で決める: 候補セットを
+// (オッズ昇順 → 定義順 [鉄板#1, 鉄板#2, バランス追加#1, 勝負追加#1]) に
+// 並べ、セット内は頭の選手の印の優先度 (◎→○→▲→穴→D→その他) の
+// 辞書順 (2・3番手も同じ優先度) で展開した順序。D はコア (◎○▲) と
+// 穴を除いた選手のうち selKey (得点+脚質pt×0.5、ギア補正なし) が最大の
+// 選手 (同点は車番昇順) として再現する。
+// 測定 (凍結 2026-11-09〜30、1,617レース、本番コード再現の参考値):
+// 方式D 的中37.2%・回収72.5% (最大除外71.3%、前半35.2%/78.7%・
+// 後半39.3%/65.8%) に対し、従来ルールは 35.4%/71.1%。方式A (安い
+// 2セット丸ごと) は 37.8%/71.2% で的中は上だが回収で劣り、ユーザー
+// 基準「的中があまり下がらず回収が高い」で方式D が選ばれた。
+// 朝の三連単オッズは保存されないため、通り単位の順位付けは保存データ
+// から決定的に計算できる情報 (得点・脚質・ギア・印) だけで行う。
+// フォールバック: riders が無い呼び出し、候補プールが12通りに満たない、
+// 候補の選手が名簿に無い場合は、従来ルール (鉄板#1+バランス追加#1) で
+// 構築する。それも作れない (区分内にオッズ付きの組が無い等) 場合は
+// null を返し、そのレースの三連単・勝負は A案のままになる。朝に付か
+// なかったレースは fetch-results が発走前にオッズを取得できた時点で
+// 初回適用し、発走後は凍結する (従来通り)。
+// axis 引数は呼び出し互換のため残すが使わない。anaNum は穴の車番
+// (印の優先度と D の再現に必要) で、applyGensenTan が prediction.ana
+// から渡す。picks には従来の set1/set2 に加え、方式D の候補プールを
+// method:'D' と sets ([{key, portion}]、定義順) として保存する
+// (表示カードと検証はこのプール情報を参照する)。
+const GENSEN_STYLE_PT = { '逃': 5, '両': 3, '追': 1 };
+const gensenSelKey = (r) => (typeof r.tokuten === 'number' ? r.tokuten : 0) + (GENSEN_STYLE_PT[r.style] ?? 0) * 0.5;
+const gensenR2Key = (r) => gensenSelKey(r) + (typeof r.gear === 'number' && r.gear >= 3.93 ? 1.0 : 0);
+const expandGensenSet = (s) => {
+  const [a, b, c] = s.split('-').map(Number);
+  return [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]].map((p) => p.join('→'));
+};
+// 方式D 本体: 候補プール (定義順の { key, portion, odds, defIdx }) から
+// 上位12通りを返す。作れない場合は null (呼び出し側でフォールバック)。
+function buildGensenDOrders(pool, riders, anaNum) {
+  if (!pool.length || !Array.isArray(riders) || !riders.length) return null;
+  const riderOf = new Map(riders.map((r) => [r.num, r]));
+  for (const s of pool) for (const n of s.key.split('-').map(Number)) if (!riderOf.has(n)) return null;
+  // D の再現: コア (◎○▲) と穴を除き selKey 最大 (同点は車番昇順)
+  const core = new Set(riders.filter((r) => r.gaudiMark === '◎' || r.gaudiMark === '○' || r.gaudiMark === '▲').map((r) => r.num));
+  const rest = riders.filter((r) => !core.has(r.num) && r.num !== anaNum)
+    .sort((a, b) => gensenSelKey(b) - gensenSelKey(a) || a.num - b.num);
+  const bestDNum = rest.length ? rest[0].num : null;
+  const priorityOf = (num) => {
+    const r = riderOf.get(num);
+    if (r && r.gaudiMark === '◎') return 0;
+    if (r && r.gaudiMark === '○') return 1;
+    if (r && r.gaudiMark === '▲') return 2;
+    if (num === anaNum) return 3;
+    if (num === bestDNum) return 4;
+    return 5;
+  };
+  // セット内順位 (印の優先度) つきで各セットの6通りを作る
+  const sets = pool.map((s) => ({
+    ...s,
+    orders: expandGensenSet(s.key).map((o) => {
+      const [h, m, t] = o.split('→').map(Number);
+      return { order: o, rankKey: [priorityOf(h), priorityOf(m), priorityOf(t)] };
+    }).sort((a, b) => a.rankKey[0] - b.rankKey[0] || a.rankKey[1] - b.rankKey[1] || a.rankKey[2] - b.rankKey[2]),
+  }));
+  // 方式A順位: セットを (オッズ昇順・定義順) に並べ、セット内順位で展開
+  const rankedSets = [...sets].sort((a, b) => a.odds - b.odds || a.defIdx - b.defIdx);
+  const aIdx = new Map(rankedSets.flatMap((s) => s.orders).map((o, i) => [o.order, i]));
+  const allOrders = sets.flatMap((s) => s.orders);
+  if (allOrders.length < 12) return null;
+  const r2 = new Map(riders.map((r) => [r.num, gensenR2Key(r)]));
+  const dRanked = [...allOrders].sort((a, b) => {
+    const pa = a.order.split('→').map(Number), pb = b.order.split('→').map(Number);
+    for (let i = 0; i < 3; i++) { const d = r2.get(pb[i]) - r2.get(pa[i]); if (d !== 0) return d; }
+    return aIdx.get(a.order) - aIdx.get(b.order);
+  });
+  const orders = dRanked.slice(0, 12).map((o) => o.order);
+  return new Set(orders).size === 12 ? orders : null;
+}
+export function buildGensen(plans, oddsMap, axis = null, riders = null, anaNum = null) {
   if (!plans || !oddsMap) return null;
   const tep = [...new Set((plans.teppan || []).map(norm))];
   const tepSet = new Set(tep);
-  const balAdd = [...new Set((plans.balance || []).map(norm))].filter((c) => !tepSet.has(c));
-  // 区分の先頭 = オッズ付きの組の中で最小オッズ (同点はプラン記載順)。
-  const pickFirst = (list) => {
-    const withOdds = list.filter((c) => oddsMap[c] != null);
-    if (!withOdds.length) return null;
-    return [...withOdds].sort((a, b) => oddsMap[a] - oddsMap[b])[0];
-  };
-  const set1 = pickFirst(tep);
-  const set2 = pickFirst(balAdd);
+  const bal = [...new Set((plans.balance || []).map(norm))];
+  const balSet = new Set(bal);
+  const balAdd = bal.filter((c) => !tepSet.has(c));
+  const shoAdd = [...new Set((plans.shoubu || []).map(norm))].filter((c) => !balSet.has(c));
+  // 区分内順位: オッズ付きの組を最小オッズ順 (同点はプラン記載順 = 安定ソート)
+  const byOddsList = (list) => list.filter((c) => oddsMap[c] != null).sort((a, b) => oddsMap[a] - oddsMap[b]);
+  const tepSorted = byOddsList(tep);
+  const balAddSorted = byOddsList(balAdd);
+  const shoAddSorted = byOddsList(shoAdd);
+  // 方式D: 候補プール (定義順: 鉄板#1・鉄板#2・バランス追加#1・勝負追加#1)
+  const defs = [
+    { key: tepSorted[0], portion: 'teppan' },
+    { key: tepSorted[1], portion: 'teppan' },
+    { key: balAddSorted[0], portion: 'balance' },
+    { key: shoAddSorted[0], portion: 'shoubu' },
+  ];
+  const pool = [];
+  defs.forEach((d, i) => { if (d.key != null) pool.push({ key: d.key, portion: d.portion, odds: oddsMap[d.key], defIdx: i }); });
+  const dOrders = buildGensenDOrders(pool, riders, anaNum);
+  if (dOrders) {
+    return {
+      orders: dOrders,
+      picks: {
+        set1: tepSorted.length ? tepSorted[0] : null,
+        set2: balAddSorted.length ? balAddSorted[0] : null,
+        set3: null, selectedPortion: 'teppan', method: 'D',
+        sets: pool.map((s) => ({ key: s.key, portion: s.portion })),
+      },
+    };
+  }
+  // フォールバック: 従来ルール (鉄板#1＋バランス追加#1)
+  const set1 = tepSorted.length ? tepSorted[0] : null;
+  const set2 = balAddSorted.length ? balAddSorted[0] : null;
   if (!set1 || !set2 || set1 === set2) return null;
   const out = [];
-  for (const s of [set1, set2]) {
-    const [a, b, c] = s.split('-').map(Number);
-    for (const p of [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]) {
-      const t = p.join('→');
-      if (!out.includes(t)) out.push(t);
-    }
-  }
+  for (const s of [set1, set2]) for (const t of expandGensenSet(s)) if (!out.includes(t)) out.push(t);
   if (!out.length) return null;
   return { orders: out, picks: { set1, set2, set3: null, selectedPortion: 'teppan' } };
 }
@@ -266,7 +362,7 @@ export function buildGensenTanShoubu(plans, oddsMap, axis = null) {
 export function applyGensenTan(race) {
   const p = race && race.prediction;
   if (!p || !p.plans || !p.plansTan) return false;
-  const g = buildGensen(p.plans, race.odds, axisPairOf(race), race.riders);
+  const g = buildGensen(p.plans, race.odds, axisPairOf(race), race.riders, p.ana ? p.ana.num : null);
   if (!g) return false;
   p.plansTan.shoubu = g.orders;
   p.tanBasis = 'gensen';
