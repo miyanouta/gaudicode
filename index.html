@@ -1305,14 +1305,17 @@ function renderContent(){
             '<div class="combos" style="font-size:15px">' + gsOrders.map(o=>wrapHit(greenCombo(o), hitTan(o))).join(' ／ ') + '</div>' +
             '</div>';
         }
-        // 厳選・三連複（方式Dプール4セットそのまま。2026-12-02 採用 V0: 凍結11/09–12/01で的中49.2%/回収72.6%。プールが無いレースには出さない）
-        if(p.gensenPicks && p.gensenPicks.method === 'D' && Array.isArray(p.gensenPicks.sets)){
-          const fuku4 = p.gensenPicks.sets.filter(s=>s && typeof s.key === 'string').map(s=>({ key: normC(s.key), portion: s.portion }));
+        // 厳選・三連複（4点）。2026-12-02 採用 V0 = 方式Dプール4セットそのまま（凍結11/09–12/01で的中49.2%/回収72.6%）。
+        // 2026-12-04 朝生成からは R1（2026-12-03 採用）: fukuSets があるレースは4枠目が「プール外最安」に差し替わっている（同測定で的中53.5%/回収74.6%）。
+        // fukuSets が無いレース（2026-12-03以前）は従来どおり sets（プール4セット）で描画する。プールが無いレースには出さない。
+        if(p.gensenPicks && p.gensenPicks.method === 'D' && (Array.isArray(p.gensenPicks.fukuSets) || Array.isArray(p.gensenPicks.sets))){
+          const fukuSrc = Array.isArray(p.gensenPicks.fukuSets) ? p.gensenPicks.fukuSets : p.gensenPicks.sets;
+          const fuku4 = fukuSrc.filter(s=>s && typeof s.key === 'string').map(s=>({ key: normC(s.key), portion: s.portion }));
           if(fuku4.length){
             const fuku4Hit = fuku4.some(s=>hitPuku(s.key));
             html += '<div class="gensen-box">' +
               '<div class="gensen-title">✦ 厳選・三連複（4点）' + (fuku4Hit ? ' <span class="hit-badge hit">🎯 的中</span>' : '') + '</div>' +
-              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : s.portion === 'outside' ? 'プール外最安' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
               '</div>';
           }
         }
