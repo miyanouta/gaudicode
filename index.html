@@ -99,6 +99,8 @@
   tbody tr.fin-watch td.name{color:#4ade80}
   tbody tr.fin-watch td.num{color:#4ade80;font-weight:800}
   .fin-badge{display:inline-block;background:#16a34a;color:#fff;border-radius:5px;padding:0 6px;font-size:11px;font-weight:800;margin-left:6px}
+  .foul-badge{display:inline-block;background:#b45309;color:#fff;border-radius:5px;padding:0 6px;font-size:11px;font-weight:800;margin-left:6px}
+  .foul-sub{font-size:10px;color:#d97706;font-weight:700;line-height:1.35;white-space:nowrap}
   .missed-banner{margin:0 0 10px;padding:7px 12px;border:1px solid #16a34a;border-radius:10px;background:rgba(22,163,74,.10);color:#4ade80;font-size:13.5px;font-weight:700}
   .scen-pat.fin-match{border:1.5px solid #16a34a;border-radius:10px;padding-left:10px;padding-right:10px;background:rgba(22,163,74,.06)}
   .fin-pat-badge{display:inline-block;background:#16a34a;color:#fff;border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:800}
@@ -1201,10 +1203,17 @@ function renderContent(){
     (missSet.size ? '<div class="score-legend"><span class="miss-sample">緑色</span>＝見落とし注意（単騎×捲り≥2・シミュレーション想定外だが3着内率32.6%）</div>' : '') +
     (finMap ? '<div class="score-legend"><span class="fin-badge" style="margin-left:0">1着</span> 等の緑バッジ＝実際の着順（全プラン不的中のレースで、実際に来た選手）</div>' : '') +
     '<div class="score-legend"><span class="intui-sample">緑</span>＋「直感」バッジ＝自分で付けた直感マーク（端末に保存）／ 行の「直感」ボタンで付け外しできます</div>' +
+    (r.riders.some(x=>x.foul) ? '<div class="score-legend"><span class="foul-badge" style="margin-left:0">⚠失格</span>＝直近4ヶ月以内に失格あり（詳細は選手名の下段）</div>' : '') +
     '<table><thead><tr>' +
     '<th>印</th><th>枠</th><th>車</th><th>選手名</th><th>年齢/府県</th><th>期</th><th>級班</th><th>脚質</th><th>得点</th><th>S</th><th>B</th><th>逃</th><th>捲</th><th>差</th><th>マ</th><th>直感</th>' +
     '</tr></thead><tbody>';
   const R2PT = {'逃':5,'両':3,'追':1};
+  const foulSub = f => {
+    const d = String((f.last && f.last.date) || '').slice(5).replace('-', '/');
+    const s = '直近の失格 ' + d + ' ' + ((f.last && f.last.venue) || '') + ((f.last && f.last.reason) ? '・' + f.last.reason : '') +
+      '（4ヶ月内 失格' + f.disq + '・落車' + f.fall + '）';
+    return '<div class="foul-sub">' + esc(s) + '</div>';
+  };
   r.riders.forEach(x=>{
     const hon = x.gaudiMark==='◎' ? ' hon':'';
     const r2 = Number(x.tokuten||0) + (R2PT[x.style]||0)*0.5 + ((x.gear??0)>=3.93 ? 1.0 : 0);
@@ -1213,7 +1222,7 @@ function renderContent(){
     const finPos = finMap ? finMap[x.num] : null;
     const rowCls = finPos ? ' class="fin-watch"' : (intui ? ' class="intui-watch"' : (missSet.has(x.num) ? ' class="miss-watch"' : ''));
     html += '<tr'+rowCls+'><td class="mark'+hon+'">'+esc(x.gaudiMark||'')+'</td><td>'+x.waku+'</td><td class="num">'+x.num+'</td>' +
-      '<td class="name">'+esc(x.name)+(finPos?'<span class="fin-badge">'+finPos+'着</span>':'')+(intui?'<span class="intui-badge">直感</span>':'')+'</td><td>'+x.age+'/'+esc(x.pref)+'</td><td>'+x.term+'</td><td>'+esc(x.class)+'</td>' +
+      '<td class="name">'+esc(x.name)+(finPos?'<span class="fin-badge">'+finPos+'着</span>':'')+(intui?'<span class="intui-badge">直感</span>':'')+(x.foul?'<span class="foul-badge">⚠失格</span>'+foulSub(x.foul):'')+'</td><td>'+x.age+'/'+esc(x.pref)+'</td><td>'+x.term+'</td><td>'+esc(x.class)+'</td>' +
       '<td>'+esc(x.style||'-')+'</td><td>'+Number(x.tokuten).toFixed(2)+'<div class="score-sub">R2 '+r2.toFixed(1)+' / G '+gtxt+'</div></td><td>'+x.s+'</td><td>'+x.b+'</td><td>'+x.nige+'</td><td>'+x.makuri+'</td><td>'+x.sashi+'</td><td>'+x.mark+'</td>' +
       '<td><button type="button" class="intui-btn'+(intui?' on':'')+'" data-date="'+esc(state.data.date||'')+'" data-venue="'+esc(v.name)+'" data-race="'+r.no+'" data-num="'+x.num+'" onclick="toggleIntuition(this)">直感</button></td></tr>';
   });
