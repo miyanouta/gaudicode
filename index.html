@@ -1391,12 +1391,13 @@ function renderContent(){
   html += renderScenarioBets(r);
 
   // 展開アニメーション
-  html += '<div class="card"><h4>🏁 展開アニメーション <span class="anim-note">シミュレーション（予想ベース）</span></h4>' +
+  html += '<div class="card"><h4>🏁 展開アニメーション <span class="anim-note" id="animPatLabel">シミュレーション（予想ベース）</span></h4>' +
     '<div class="anim-wrap"><canvas id="animCanvas" width="720" height="440"></canvas>' +
     '<div class="anim-side"><div class="anim-status" id="animStatus">スタート前</div><ol id="animOrder"></ol></div></div>' +
     '<div class="anim-controls"><button id="animPlay" type="button">▶ 再生</button><button id="animReset" type="button">↺ リセット</button><button id="animSound" type="button">🔊 音声ON</button>' +
+    '<span id="animPatWrap" style="display:none"><label class="anim-note">展開 <select id="animPattern"></select></label></span>' +
     '<label class="anim-note">速度 <select id="animSpeed"><option value="2">2倍</option><option value="4">4倍</option><option value="8">8倍</option></select></label>' +
-    '<span class="anim-note">着順は印・脚質・並びから作る想定です。実際の結果とは関係ありません。</span></div></div>';
+    '<span class="anim-note" id="animNote">着順は印・脚質・並びから作る想定です。実際の結果とは関係ありません。</span></div></div>';
 
   r._key = (state.date || '') + '|' + v.name;
   r._venue = v.name;
@@ -1493,12 +1494,77 @@ function trackPos(s, lanePx){
   return { x: x + nx*lanePx, y: y + ny*lanePx, tx, ty };
 }
 
-function initAnim(race){
-  if(ANIM && ANIM.raf) cancelAnimationFrame(ANIM.raf);
-  stopSpeech();
-  const canvas = document.getElementById('animCanvas');
-  if(!canvas || !race.riders || race.riders.length < 3){ ANIM = null; return; }
-  const ctx = canvas.getContext('2d');
+// 展開シミュレーション連動アニメーション:
+// シナリオ (scenarioSim) の隊列 [発走→中盤→最終周回→ゴール想定] をキーフレームにし、
+// 各選手の「先頭からの遅れ」を局面ごとに補間して、展開そのものを再生する。
+// (従来の基礎速度方式は、並びが無いレース向けのフォールバックとして残す)
+const ANIM_PATTERNS = [
+  { key: 'A', name: '本線ライン決着', fin: 'finA', goal: 'goalA', top: 'topA' },
+  { key: 'B', name: '番手・差し浮上', fin: 'finB', goal: 'goalB', top: 'topB' },
+  { key: 'C', name: '捲り・別線決着', fin: 'finC', goal: 'goalC', top: 'topC' },
+  { key: 'D', name: '別線番手・差し浮上', fin: 'finD', goal: 'goalD', top: 'topD' },
+  { key: 'E', name: '捲り・自力決着', fin: 'finE', goal: 'goalE', top: 'topE' },
+];
+const ANIM_KF_T = [0, 0.38, 0.68, 1];    // キーフレームの進捗 (先頭の進んだ距離 / 全長)
+const ANIM_KF_GAP = [7, 6.5, 5.5, 3.4];  // 各局面で「順位 × この値 (m)」だけ先頭から遅れる
+
+function buildScenAnim(race){
+  if(typeof scenarioSim !== 'function') return null;
+  const sim = scenarioSim(race);
+  if(!sim) return null;
+  const allNums = (race.riders || []).map(r => r.num);
+  const complete = order => {
+    const out = [];
+    (order || []).forEach(n => { if(allNums.includes(n) && !out.includes(n)) out.push(n); });
+    allNums.slice().sort((a, b) => a - b).forEach(n => { if(!out.includes(n)) out.push(n); });
+    return out;
+  };
+  const patterns = ANIM_PATTERNS.map((p, i) => ({
+    key: p.key, name: p.name, pct: sim.pct[i],
+    orders: [complete(sim.startOrder), complete(sim.midOrder), complete(sim[p.fin]), complete(sim[p.goal])],
+    top: sim[p.top] ? sim[p.top].slice() : null,
+  }));
+  let actualKey = null;
+  if(race.result && race.result.top3 && race.result.top3.length >= 3){
+    const rk = race.result.top3.map(Number).sort((a, b) => a - b).join('-');
+    for(const p of patterns){ if(p.top && p.top.map(Number).sort((a, b) => a - b).join('-') === rk){ actualKey = p.key; break; } }
+  }
+  let defKey = actualKey, best = -1;
+  if(!defKey) for(const p of patterns){ if(p.pct > best){ best = p.pct; defKey = p.key; } }
+  return { sim, patterns, defKey, actualKey };
+}
+
+function baseAnim(ctx, total, L, V, race){
+  return { ctx, canvas: ctx.canvas, state: [], total, L, V, playing: false, finished: [], bellRang: false, bellAt: 0, last: 0, raf: 0, done: false,
+    venue: race._venue || '', no: race.no, said: { start: false, final: false, chase: false, move: false }, leaderNum: null, leaderSpokeAt: performance.now(), atBell: null,
+    mode: 'legacy', D: 0, patKey: null, pat: null, race: null };
+}
+
+function setupScenAnim(race, scen, patKey, ctx, total, L, V){
+  const pat = scen.patterns.find(p => p.key === patKey) || scen.patterns.find(p => p.key === scen.defKey);
+  const byNum = new Map(race.riders.map(r => [r.num, r]));
+  const lineIdxOf = {};
+  (race.lineup || []).forEach(g => g.forEach((n, i) => { lineIdxOf[n] = i; }));
+  const state = pat.orders[0].map(num => {
+    const r = byNum.get(num) || { name: '', gaudiMark: '' };
+    const offs = pat.orders.map((order, k) => order.indexOf(num) * ANIM_KF_GAP[k]);
+    // 局面の間に2つ以上順位を上げる選手 = その局面の「仕掛け役」。
+    // 番手・差しタイプは内を、捲りタイプは外を回る動きを付ける。
+    const movers = [];
+    for(let k = 0; k < 3; k++){
+      const gain = pat.orders[k].indexOf(num) - pat.orders[k + 1].indexOf(num);
+      if(gain >= 2){
+        const inside = lineIdxOf[num] === 1 || (((r.sashi || 0) > (r.makuri || 0)) && !(r.nige || 0));
+        movers.push({ seg: k, amp: inside ? -0.55 : 1.5 });
+      }
+    }
+    const laneBase = 0.3 + Math.min(0.9, (lineIdxOf[num] || 0) * 0.3);
+    return { num, name: r.name, mark: r.gaudiMark || '', dist: -offs[0], lane: laneBase, laneBase, offs, movers, done: false };
+  });
+  ANIM = Object.assign(baseAnim(ctx, total, L, V, race), { mode: 'scen', patKey: pat.key, pat, scen, state });
+}
+
+function setupLegacyAnim(race, ctx, total, L, V){
   const rand = mulberry32(animSeed((race._key || '') + '|' + race.no));
   const riders = race.riders;
   const toks = riders.map(r => r.tokuten || 0);
@@ -1508,7 +1574,6 @@ function initAnim(race){
   let startOrder = [];
   if(Array.isArray(race.lineup)) for(const g of race.lineup) for(const n of g) if(byNum.has(n) && !startOrder.includes(n)) startOrder.push(n);
   for(const r of [...riders].sort((a,b)=>a.num-b.num)) if(!startOrder.includes(r.num)) startOrder.push(r.num);
-  const L = ANIM_TRACK.L, total = 3 * L, V = total / 46;
   const state = startOrder.map((num, idx) => {
     const r = byNum.get(num);
     const sn = 0.55 * (markW[r.gaudiMark] ?? 0.25) + 0.45 * ((r.tokuten - tMin) / Math.max(1e-6, tMax - tMin));
@@ -1521,8 +1586,20 @@ function initAnim(race){
     return { num, name: r.name, mark: r.gaudiMark || '', dist: -idx * 7, lane: idx % 3, laneT: idx % 3,
       fb: 0.962 + 0.06 * sn + (rand() - 0.5) * 0.05, early, bellA: bellA * (0.7 + 0.6 * rand()), chase, late: late * (0.7 + 0.6 * rand()), fade, done: false };
   });
-  ANIM = { ctx, canvas, state, total, L, V, playing: false, finished: [], bellRang: false, bellAt: 0, last: 0, raf: 0, done: false,
-    venue: race._venue || '', no: race.no, said: { start: false, final: false, chase: false }, leaderNum: null, leaderSpokeAt: performance.now(), atBell: null };
+  ANIM = Object.assign(baseAnim(ctx, total, L, V, race), { mode: 'legacy', state });
+}
+
+function initAnim(race, patKey){
+  if(ANIM && ANIM.raf) cancelAnimationFrame(ANIM.raf);
+  stopSpeech();
+  const canvas = document.getElementById('animCanvas');
+  if(!canvas || !race.riders || race.riders.length < 3){ ANIM = null; return; }
+  const ctx = canvas.getContext('2d');
+  const scen = buildScenAnim(race);
+  const L = ANIM_TRACK.L, total = 3 * L, V = total / 46;
+  if(scen) setupScenAnim(race, scen, patKey, ctx, total, L, V);
+  else setupLegacyAnim(race, ctx, total, L, V);
+  ANIM.race = race;
   const playBtn = document.getElementById('animPlay');
   playBtn.onclick = () => {
     ANIM.playing = !ANIM.playing;
@@ -1544,8 +1621,79 @@ function initAnim(race){
       if(AUDIO.muted) stopSpeech(); else audioCtx();
     };
   }
-  document.getElementById('animReset').onclick = () => { const rk = race; initAnim(rk); document.getElementById('animStatus').textContent = 'スタート前'; drawAnim(); };
+  document.getElementById('animReset').onclick = () => { const rk = ANIM.race, pk = ANIM.patKey; initAnim(rk, pk); const stEl = document.getElementById('animStatus'); if(stEl) stEl.textContent = 'スタート前'; drawAnim(); };
+  const patSel = document.getElementById('animPattern');
+  const patWrap = document.getElementById('animPatWrap');
+  if(patSel && patWrap){
+    if(scen){
+      patWrap.style.display = '';
+      patSel.innerHTML = scen.patterns.map(p => '<option value="' + p.key + '">パターン' + p.key + ' ' + p.name + '（目安' + p.pct + '%）' + (scen.actualKey === p.key ? '＝実際の展開' : '') + '</option>').join('');
+      patSel.value = ANIM.patKey;
+      patSel.onchange = () => initAnim(race, patSel.value);
+    } else {
+      patWrap.style.display = 'none';
+      patSel.innerHTML = '';
+      patSel.onchange = null;
+    }
+  }
+  const patLabel = document.getElementById('animPatLabel');
+  if(patLabel) patLabel.textContent = scen
+    ? '想定展開アニメーション（パターン' + ANIM.patKey + '・' + ANIM.pat.name + '／目安' + ANIM.pat.pct + '%' + (scen.actualKey === ANIM.patKey ? '＝実際の展開' : '') + '）'
+    : 'シミュレーション（予想ベース）';
+  const noteEl = document.getElementById('animNote');
+  if(noteEl) noteEl.textContent = scen
+    ? '展開シミュレーションの隊列（発走→中盤→最終周回→ゴール想定）どおりに動きます。実際の結果とは関係ありません。'
+    : '着順は印・脚質・並びから作る想定です。実際の結果とは関係ありません。';
   drawAnim(); updateAnimOrder();
+}
+
+function stepScenAnim(dt){
+  const { state, total, V } = ANIM;
+  ANIM.D += V * dt;
+  const p = Math.min(1, ANIM.D / total);
+  let seg = 0;
+  while(seg < 2 && p > ANIM_KF_T[seg + 1]) seg++;
+  const span = ANIM_KF_T[seg + 1] - ANIM_KF_T[seg];
+  const rawU = Math.min(1, Math.max(0, (p - ANIM_KF_T[seg]) / span));
+  const u = smoothstep(rawU, 0, 1);
+  const newly = [];
+  for(const s of state){
+    if(s.done) continue;
+    const off = s.offs[seg] + (s.offs[seg + 1] - s.offs[seg]) * u;
+    s.dist = ANIM.D - off + Math.sin(ANIM.D * 0.015 + s.num * 1.7) * 0.5;
+    let lane = s.laneBase;
+    for(const m of s.movers) if(m.seg === seg) lane += Math.sin(Math.PI * rawU) * m.amp;
+    s.lane = Math.max(0, Math.min(2.4, lane));
+    if(s.dist >= total) newly.push(s);
+  }
+  // 同一フレームで複数人がゴールしても、着順はその瞬間の距離順 (速い再生速度でも崩さない)
+  newly.sort((a, b) => b.dist - a.dist).forEach(s => { s.dist = total; s.done = true; ANIM.finished.push(s); });
+}
+
+function stepLegacyAnim(dt){
+  const { state, total, V } = ANIM;
+  const newlyL = [];
+  for(const s of state){
+    if(s.done) continue;
+    const ph = Math.min(1, Math.max(0, s.dist / total));
+    const f = 1 + s.early * gauss(ph, 0.16, 0.09) + s.bellA * gauss(ph, 0.60, 0.07) + s.chase * gauss(ph, 0.74, 0.11) + s.late * gauss(ph, 0.93, 0.05) - s.fade * smoothstep(ph, 0.78, 1);
+    s.dist += V * s.fb * f * dt;
+    if(s.dist >= total) newlyL.push(s);
+  }
+  newlyL.sort((a, b) => b.dist - a.dist).forEach(s => { s.dist = total; s.done = true; ANIM.finished.push(s); });
+  const order = [...state].sort((a, b) => b.dist - a.dist);
+  order.forEach((s, i) => { s.laneT = (i % 4) * 0.55; });
+  for(const s of state) s.lane += (s.laneT - s.lane) * Math.min(1, dt * 3);
+}
+
+function scenPhaseText(leader){
+  const p = Math.min(1, ANIM.D / ANIM.total);
+  let ph = '発走〜隊列形成';
+  if(p >= 0.92) ph = '最後の直線';
+  else if(p >= 0.68) ph = '最終周回';
+  else if(p >= 0.5) ph = '仕掛けどころ';
+  else if(p >= 0.3) ph = '中盤';
+  return ph + ' ・ 先頭 ' + leader.num + '番 ' + leader.name;
 }
 
 function animFrame(now){
@@ -1553,17 +1701,9 @@ function animFrame(now){
   const speedMult = Number((document.getElementById('animSpeed') || {}).value || 1);
   let dt = Math.min(0.05, (now - ANIM.last) / 1000) * speedMult;
   ANIM.last = now;
-  const { state, total, L, V } = ANIM;
-  for(const s of state){
-    if(s.done) continue;
-    const ph = Math.min(1, Math.max(0, s.dist / total));
-    const f = 1 + s.early * gauss(ph, 0.16, 0.09) + s.bellA * gauss(ph, 0.60, 0.07) + s.chase * gauss(ph, 0.74, 0.11) + s.late * gauss(ph, 0.93, 0.05) - s.fade * smoothstep(ph, 0.78, 1);
-    s.dist += V * s.fb * f * dt;
-    if(s.dist >= total){ s.dist = total; s.done = true; ANIM.finished.push(s); }
-  }
+  const { state, total, L } = ANIM;
+  if(ANIM.mode === 'scen') stepScenAnim(dt); else stepLegacyAnim(dt);
   const order = [...state].sort((a, b) => b.dist - a.dist);
-  order.forEach((s, i) => { s.laneT = (i % 4) * 0.55; });
-  for(const s of state) s.lane += (s.laneT - s.lane) * Math.min(1, dt * 3);
   const leader = order[0];
   const lapsLeft = Math.max(0, 3 - Math.floor(Math.max(0, leader.dist) / L));
   const st = document.getElementById('animStatus');
@@ -1574,8 +1714,19 @@ function animFrame(now){
       ANIM.leaderSpokeAt = now; speak('先頭は' + leader.num + '番、' + leader.name);
     }
   }
-  // 実況: 鐘のあと後方から大きく上がってきた選手
-  if(ANIM.atBell && !ANIM.said.chase && leader.dist > total * 0.78 && now - ANIM.leaderSpokeAt > 4000){
+  // 実況: シナリオの勝者が後半に先頭へ出てきた = そのパターンの仕掛け
+  if(ANIM.mode === 'scen' && !ANIM.said.move && ANIM.pat){
+    const winner = ANIM.pat.orders[3][0];
+    if(winner !== ANIM.pat.orders[0][0] && leader.num === winner && leader.dist > total * 0.5){
+      ANIM.said.move = true; ANIM.leaderSpokeAt = now;
+      const wr = state.find(s => s.num === winner);
+      const lineIdx = (ANIM.race.lineup || []).reduce((acc, g) => { const i = g.indexOf(winner); return i >= 0 ? i : acc; }, -1);
+      if(lineIdx === 1) speak('番手の' + winner + '番、' + (wr ? wr.name : '') + 'が差してきました', true);
+      else speak(winner + '番、' + (wr ? wr.name : '') + 'が仕掛けて先頭に立ちました', true);
+    }
+  }
+  // 実況: 鐘のあと後方から大きく上がってきた選手 (従来方式のみ。シナリオ連動は上の仕掛け実況で代替)
+  if(ANIM.mode !== 'scen' && ANIM.atBell && !ANIM.said.chase && leader.dist > total * 0.78 && now - ANIM.leaderSpokeAt > 4000){
     const nowRank = new Map(order.map((s, i) => [s.num, i]));
     const climber = order.slice(0, 3).find(s => (ANIM.atBell.get(s.num) ?? 99) - nowRank.get(s.num) >= 3);
     if(climber){ ANIM.said.chase = true; ANIM.leaderSpokeAt = now; speak('後ろから' + climber.num + '番、' + climber.name + 'が上がってきました'); }
@@ -1597,7 +1748,9 @@ function animFrame(now){
     ringBell();
     speak('打鐘が入りました。残り1周半です', true);
   } else if(st){
-    st.textContent = (ANIM.bellRang && leader.dist < 2 * L) ? '🔔 打鐘！ 残り1周半' : '残り' + lapsLeft + '周';
+    if(ANIM.bellRang && leader.dist < 2 * L) st.textContent = '🔔 打鐘！ 残り1周半';
+    else if(ANIM.mode === 'scen') st.textContent = scenPhaseText(leader) + '（残り' + lapsLeft + '周）';
+    else st.textContent = '残り' + lapsLeft + '周';
   }
   drawAnim(now);
   updateAnimOrder();
