@@ -594,29 +594,23 @@ function isManHit(r){
   const pk = r.result.sanrenpuku, tn = r.result.sanrentan;
   return !!((pk && pk.payout >= 10000 && (h.teppan || h.balance || h.shoubu)) || (tn && tn.payout >= 10000 && (h.tanTeppan || h.tanBalance || h.tanShoubu)));
 }
-// 流れる欄の推奨セグメント: 結果がまだ無いレースについて、表示用推奨 (displayRecommend、
-// 生成側 recommendFor と同一ロジックの再計算) を会場別・段別にまとめる。保存データは書き換えない。
-// 再計算できないレースは数えない。対象が無ければ空文字を返す。
-function tickerRecommendText(d){
-  const tiers = [['shoubu', '勝負'], ['teppan', '鉄板'], ['balance', 'バランス']];
-  const venueParts = [];
-  let total = 0;
+// 流れる欄の推奨セグメント (2026-12-05 雅樹さん指示で差し替え): 推奨レースの列挙はやめ、
+// 結果が出たレースについて、表示用推奨 (displayRecommend、生成側 recommendFor と同一
+// ロジックの再計算) の段の三連複プランが的中した割合を出す。保存データは書き換えない。
+// 再計算できないレースは数えない。対象が無ければ空文字を返す (的中率自体を出さない)。
+function tickerRecommendHitText(d){
+  let total = 0, hit = 0;
   for(const v of d.venues){
-    const by = { shoubu: [], teppan: [], balance: [] };
     for(const r of v.races){
-      if(r.result) continue;
-      const rec = displayRecommend(r);
-      if(!rec) continue;
-      const L = String(rec.label || '');
-      const key = L.indexOf('鉄板') >= 0 ? 'teppan' : L.indexOf('バランス') >= 0 ? 'balance' : L.indexOf('勝負') >= 0 ? 'shoubu' : null;
+      if(!r.result) continue;
+      const key = recTierKey(r.prediction, r);
       if(!key) continue;
-      by[key].push(r.no); total++;
+      total++;
+      if((r.result.hits || {})[key]) hit++;
     }
-    const segs = tiers.filter(t => by[t[0]].length).map(t => t[1] + by[t[0]].join('・') + 'R');
-    if(segs.length) venueParts.push(v.name + '：' + segs.join('／'));
   }
   if(!total) return '';
-  return '⭐ ' + (d.date === todayStrJST() ? '本日' : d.date) + 'の推奨（これから' + total + 'R） ' + venueParts.join('　');
+  return '⭐ 推奨的中率（' + (d.date === todayStrJST() ? '本日' : d.date) + '） ' + Math.round(hit / total * 100) + '%（' + hit + '/' + total + 'R）';
 }
 function buildTicker(){
   const tk = $('ticker'), inner = $('tickerInner');
@@ -624,7 +618,7 @@ function buildTicker(){
   const d = state.data;
   const fin = [];
   if(d) for(const v of d.venues) for(const r of v.races) if(r.result) fin.push({ v, r });
-  const recText = d ? tickerRecommendText(d) : '';
+  const recText = d ? tickerRecommendHitText(d) : '';
   if(!fin.length && !recText){ tk.style.display = 'none'; inner.innerHTML = ''; return; }
   const parts = [];
   if(recText) parts.push(recText);
