@@ -127,6 +127,7 @@
   .gensen-chip .set{font-size:17px;font-weight:800;color:#fff;letter-spacing:.03em;white-space:nowrap}
   .gensen-chip .odds{font-size:14.5px;color:var(--gold);font-weight:800;margin-left:auto;white-space:nowrap}
   .gensen-chip.hit{border-color:var(--gold);box-shadow:0 0 10px rgba(255,176,32,.5)}
+  .gensen-tan-toggle{margin:6px 0 8px}
   details.ura-fold summary{cursor:pointer;color:var(--gold);font-size:14.5px;font-weight:700}
   .class-chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--accent2);color:var(--accent2);background:rgba(77,163,255,.08);margin-bottom:10px}
   details.scen-fold{margin-bottom:15px;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:rgba(77,163,255,.04)}
@@ -279,6 +280,22 @@ function setKjMode(m){
   kjMode = m;
   try{ localStorage.setItem('gaudi-kj-mode', m); }catch(_){ }
   applyKjMode();
+}
+
+// 厳選セット三連単の2案切替 (的中重視=hit / 回収重視=rec)。選択は保持し、再描画で反映する
+let gensenTanMode = 'hit';
+try{ gensenTanMode = localStorage.getItem('gaudi-gensen-tan-mode') === 'rec' ? 'rec' : 'hit'; }catch(_){ }
+function setGensenTanMode(m){
+  if(m !== 'hit' && m !== 'rec') return;
+  gensenTanMode = m;
+  try{ localStorage.setItem('gaudi-gensen-tan-mode', m); }catch(_){ }
+  renderContent();
+}
+// V2データ (gensenPicks.tanOrders) が両案12点そろっている場合だけ返す。過去日データでは null
+function gensenTanOrdersOf(p){
+  const t = p && p.gensenPicks && p.gensenPicks.tanOrders;
+  const ok = a => Array.isArray(a) && a.length === 12 && a.every(o => typeof o === 'string' && o.split(/→|-/).length === 3);
+  return (t && ok(t.hit) && ok(t.rec)) ? t : null;
 }
 
 function todayStr(){
@@ -1321,7 +1338,23 @@ function renderContent(){
         const validOdds = o => typeof o === 'number' && Number.isFinite(o) && o < 9999;
         const permsOf = s => { const pt = s.split('-').map(Number); return [[pt[0],pt[1],pt[2]],[pt[0],pt[2],pt[1]],[pt[1],pt[0],pt[2]],[pt[1],pt[2],pt[0]],[pt[2],pt[0],pt[1]],[pt[2],pt[1],pt[0]]].map(x=>x.join('→')); };
         let gsSets = null, gsOrders = null, gsComputed = false, gsD = false, gsLabels = ['鉄板','バランス追加','勝負追加（選定）'];
-        if(p.tanBasis === 'gensen' && p.plansTan && p.plansTan.shoubu && p.plansTan.shoubu.length){
+        const gsTanOrders = gensenTanOrdersOf(p);
+        if(gsTanOrders){
+          // V2: 選択中の案 (的中重視/回収重視) の並びから組を導出する。ラベルはプール (sets) の
+          // portion 対応 (鉄板/バランス追加/勝負追加)、プール外の組は「プール外最安」。
+          gsOrders = gsTanOrders[gensenTanMode].slice();
+          const portionOf = {};
+          (Array.isArray(p.gensenPicks.sets) ? p.gensenPicks.sets : []).forEach(s=>{ if(s && typeof s.key === 'string') portionOf[normC(s.key)] = s.portion; });
+          const seenV2 = new Set(); gsSets = []; gsLabels = [];
+          gsOrders.forEach(o=>{
+            const s = normC(String(o).replace(/→/g,'-'));
+            if(seenV2.has(s)) return;
+            seenV2.add(s); gsSets.push(s);
+            const portion = portionOf[s];
+            gsLabels.push(portion === 'teppan' ? '鉄板' : portion === 'balance' ? 'バランス追加' : portion === 'shoubu' ? '勝負追加' : 'プール外最安');
+          });
+          gsD = true; // 並びは保存値そのまま (組チップのオッズ順ソートで並びを作り直さない)
+        } else if(p.tanBasis === 'gensen' && p.plansTan && p.plansTan.shoubu && p.plansTan.shoubu.length){
           const seen = new Set(); gsSets = [];
           p.plansTan.shoubu.forEach(o=>{ const s = normC(o.replace(/→/g,'-')); if(!seen.has(s)){ seen.add(s); gsSets.push(s); } });
           if(p.gensenPicks && p.gensenPicks.set1){
@@ -1367,7 +1400,7 @@ function renderContent(){
           const s2 = pickE2(portionCombos('balance'));
           if(s1 && s2){ gsSets = [s1, s2]; gsOrders = permsOf(s1).concat(permsOf(s2)); gsComputed = true; }
         }
-        if(gsSets && gsSets.length >= 2 && gsOrders){
+        if(gsSets && gsSets.length >= (gsTanOrders ? 1 : 2) && gsOrders){
           // 表示順はオッズの低い順 (ラベルは組と一緒に動く。無効オッズの組は最後)
           const pairs = gsSets.map((s,i)=>({ s, label: gsLabels[i], o: (r.odds && validOdds(r.odds[s])) ? r.odds[s] : Infinity }));
           pairs.sort((a,b)=>a.o-b.o);
@@ -1375,11 +1408,14 @@ function renderContent(){
           gsLabels = pairs.map(p=>p.label);
           if(!gsD) gsOrders = gsSets.flatMap(s=>permsOf(s));
         }
-        if(gsSets && gsSets.length >= 2 && gsOrders){
+        if(gsSets && gsSets.length >= (gsTanOrders ? 1 : 2) && gsOrders){
           const tanHit = gsOrders.some(o=>hitTan(o));
           const fukuHit = gsSets.some(s=>hitPuku(s));
           html += '<div class="gensen-box">' +
             '<div class="gensen-title">✦ 厳選セット' + (fukuHit ? ' <span class="hit-badge hit">🎯 三連複的中</span>' : '') + (tanHit ? ' <span class="hit-badge hit">🎯 三連単的中</span>' : '') + '</div>' +
+            (gsTanOrders ? '<div><span class="kj-toggle gensen-tan-toggle" role="group" aria-label="厳選セット三連単の切り替え"><span class="kj-label">三連単</span>' +
+              '<button type="button" class="' + (gensenTanMode === 'hit' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'hit') + '" onclick="setGensenTanMode(\'hit\')">的中重視</button>' +
+              '<button type="button" class="' + (gensenTanMode === 'rec' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'rec') + '" onclick="setGensenTanMode(\'rec\')">回収重視</button></span></div>' : '') +
             (gsComputed ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">このレースの三連単・勝負は本命頭フォーメーションで作られているため、厳選セットの並びを併記します。</div>' : '') +
             gsSets.map((s,i)=>{ const o = (r.odds && validOdds(r.odds[s])) ? r.odds[s].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(s); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + (gsLabels[i] || '追加') + '</span><span class="set">' + greenCombo(s) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
             '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">厳選セットの並び（三連単）</div>' +
@@ -1389,19 +1425,19 @@ function renderContent(){
         // 厳選・三連複（4点）。2026-12-02 採用 V0 = 方式Dプール4セットそのまま（凍結11/09–12/01で的中49.2%/回収72.6%）。
         // 2026-12-04 朝生成からは R1（2026-12-03 採用）: fukuSets があるレースは4枠目が「プール外最安」に差し替わっている（同測定で的中53.5%/回収74.6%）。
         // fukuSets が無いレース（2026-12-03以前）は従来どおり sets（プール4セット）で描画する。プールが無いレースには出さない。
-        if(p.gensenPicks && p.gensenPicks.method === 'D' && (Array.isArray(p.gensenPicks.fukuSets) || Array.isArray(p.gensenPicks.sets))){
+        if(p.gensenPicks && (p.gensenPicks.method === 'D' || p.gensenPicks.gensenV2) && (Array.isArray(p.gensenPicks.fukuSets) || Array.isArray(p.gensenPicks.sets))){
           const fukuSrc = Array.isArray(p.gensenPicks.fukuSets) ? p.gensenPicks.fukuSets : p.gensenPicks.sets;
           const fuku4 = fukuSrc.filter(s=>s && typeof s.key === 'string').map(s=>({ key: normC(s.key), portion: s.portion }));
           if(fuku4.length){
             const fuku4Hit = fuku4.some(s=>hitPuku(s.key));
             html += '<div class="gensen-box">' +
               '<div class="gensen-title">✦ 厳選・三連複（4点）' + (fuku4Hit ? ' <span class="hit-badge hit">🎯 的中</span>' : '') + '</div>' +
-              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : s.portion === 'outside' ? 'プール外最安' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : s.portion === 'outside' ? 'プール外最安' : s.portion === 'market' ? '市場最安' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
               '</div>';
           }
         }
       }
-      html += '<div style="font-size:12px;color:var(--sub);margin-top:6px">鉄板は穴候補を中心にした買い目（全点に穴候補入り、9車立ては6点）。バランスは補助層とGAUDI純正を足したもの、勝負は中核5人（9車立ては6人）のボックスと併合したものです。三連単も穴候補を3着内に入れています。三連単・勝負は「厳選セット版」：鉄板とバランス追加分から、展開の軸（本線ラインの先頭車と番手）を含む組を低オッズの中で優先して2組を選び、その全ての並び（12点）です。勝負追加分が「選定」（3区分で平均オッズ最小）のレースでは、鉄板の組の代わりに勝負追加分の組が入ります（常に2組12点）。オッズ未取得のレースは本命頭フォーメーションで代用し、厳選セットの並びを併記します。' + (r.odds ? '買い目横の数字は三連複オッズ（取得時点）です。' : '') + '</div>';
+      html += '<div style="font-size:12px;color:var(--sub);margin-top:6px">鉄板は穴候補を中心にした買い目（全点に穴候補入り、9車立ては6点）。バランスは補助層とGAUDI純正を足したもの、勝負は中核5人（9車立ては6人）のボックスと併合したものです。三連単も穴候補を3着内に入れています。' + (gensenTanOrdersOf(p) ? '三連単・勝負は「厳選セット版」（的中重視の12点）です。厳選セットカードでは、的中重視／回収重視の2案を切り替えて表示できます。' : '三連単・勝負は「厳選セット版」：鉄板とバランス追加分から、展開の軸（本線ラインの先頭車と番手）を含む組を低オッズの中で優先して2組を選び、その全ての並び（12点）です。勝負追加分が「選定」（3区分で平均オッズ最小）のレースでは、鉄板の組の代わりに勝負追加分の組が入ります（常に2組12点）。オッズ未取得のレースは本命頭フォーメーションで代用し、厳選セットの並びを併記します。') + (r.odds ? '買い目横の数字は三連複オッズ（取得時点）です。' : '') + '</div>';
     }
 
     // 裏三連単・裏三連複（荒れ候補レースのみ: ライン4本以上 かつ 信頼度★3以下。通常のプランとは別枠で、▼で開く）
