@@ -755,7 +755,8 @@ function renderRaces(){
       if(h.tanTeppan||h.tanBalance||h.tanShoubu) chips += '<span class="hit-chip chip-tan">単</span>';
     }
     const rk = recTierKey(r.prediction, r);
-    const recMark = rk ? '<span class="rec-mark">⭐' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rk] + '</span>' : '';
+    const rkT = recTierKeyTan(r.prediction, r);
+    const recMark = rk ? '<span class="rec-mark">⭐複' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rk] + (rkT ? '単' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rkT] : '') + '</span>' : '';
     b.innerHTML = r.no + 'R' + (manHit?'💴':'') + chips + recMark + (r.startTime? '<span class="rt">'+r.startTime+'</span>' : '');
     b.onclick = ()=>{ state.raceIdx=i; renderRaces(); renderContent(); };
     el.appendChild(b);
@@ -953,40 +954,84 @@ function scenarioSim(race){
 // 表示用推奨: 生成側 recommendFor (scripts/fetch-and-build.mjs) と同一ロジックで、表示時に
 // riders の得点と prediction.balance から再計算する (過去日にも鉄板・バランス推奨が出る)。
 // 保存データは一切書き換えない。再計算できない場合のみ保存済み recommend (buy のみ) を使う。
-function computeRecommend(race){
+// 券種別推奨 (2026-12-06 採用): 土台は従来HYBRID。バランス推奨レースだけ
+// 三連複は Hnorm>=0.88、三連単は CV>=0.02 で勝負へ格上げする (生成側と同一)。
+function entropyNormFor(riders){
+  const SP = { '逃':5, '両':3, '追':1 };
+  const scored = (riders || []).filter(x => typeof x.tokuten === 'number');
+  if(scored.length < 3) return null;
+  const s = scored.map(x => x.tokuten + (SP[x.style] ?? 0) * 0.5);
+  const mean = s.reduce((a, x) => a + x, 0) / s.length;
+  const sd = Math.sqrt(s.reduce((a, x) => a + (x - mean) ** 2, 0) / s.length) || 1;
+  const st = s.map(x => Math.exp(0.696 * ((x - mean) / sd)));
+  const tot = st.reduce((a, x) => a + x, 0);
+  const h = -st.reduce((a, x) => { const p = x / tot; return a + (p > 0 ? p * Math.log2(p) : 0); }, 0);
+  return h / Math.log2(scored.length);
+}
+function computeRecommendSplit(race){
   const p = (race && race.prediction) || {};
   const m = String(p.balance || '').match(/([\d.]+)/);
-  if(m){
-    const b = Number(m[1]);
-    if(b >= 1 && b < 4) return { verdict:'buy', label:'勝負推奨', reason:'配当妙味ゾーン（均衡' + b + '）' };
-  }
   const tk = ((race && race.riders) || []).map(x => x.tokuten).filter(x => typeof x === 'number');
-  if(tk.length < 3) return null;
-  const mean = tk.reduce((a, b) => a + b, 0) / tk.length;
-  if(!(mean > 0)) return null;
-  const sd = Math.sqrt(tk.reduce((a, b) => a + (b - mean) ** 2, 0) / tk.length);
-  const cv = sd / mean;
-  const cvs = cv.toFixed(3);
-  if(cv < 0.04) return { verdict:'buy', label:'バランス推奨', reason:'得点が揃う混戦（CV ' + cvs + '）— 鉄板は弱くバランスの回収が最良' };
-  if(cv < 0.055) return { verdict:'buy', label:'バランス推奨', reason:'得点の開きは中程度（CV ' + cvs + '）— バランスの回収が最良' };
-  return { verdict:'buy', label:'鉄板推奨', reason:'得点の散らばり大（CV ' + cvs + '）— 鉄板が最も来る' };
+  let cv = null;
+  if(tk.length >= 3){
+    const mean = tk.reduce((a, b) => a + b, 0) / tk.length;
+    if(mean > 0) cv = Math.sqrt(tk.reduce((a, b) => a + (b - mean) ** 2, 0) / tk.length) / mean;
+  }
+  let base = null, baseReason = '';
+  if(m && Number(m[1]) >= 1 && Number(m[1]) < 4){
+    base = 'shoubu'; baseReason = '配当妙味ゾーン（均衡' + Number(m[1]) + '）';
+  } else if(cv == null){
+    return null;
+  } else if(cv >= 0.055){
+    base = 'teppan'; baseReason = '得点の散らばり大（CV ' + cv.toFixed(3) + '）— 鉄板が最も来る';
+  } else {
+    base = 'balance';
+    baseReason = cv < 0.04
+      ? '得点が揃う混戦（CV ' + cv.toFixed(3) + '）— 鉄板は弱くバランスの回収が最良'
+      : '得点の開きは中程度（CV ' + cv.toFixed(3) + '）— バランスの回収が最良';
+  }
+  const label = t => ({ teppan:'鉄板推奨', balance:'バランス推奨', shoubu:'勝負推奨' })[t];
+  let pukuTier = base, pukuReason = baseReason, tanTier = base, tanReason = baseReason;
+  if(base === 'balance'){
+    const h = entropyNormFor(race && race.riders);
+    if(h != null && h >= 0.88){ pukuTier = 'shoubu'; pukuReason = '三連複は勝負向き（散らばりH ' + h.toFixed(3) + '）— 勝負追加分の回収が良い'; }
+    if(cv != null && cv >= 0.02){ tanTier = 'shoubu'; tanReason = '三連単は勝負向き（CV ' + cv.toFixed(3) + '）— 勝負追加分の回収が良い'; }
+  }
+  return {
+    puku: { verdict:'buy', label:label(pukuTier), reason:pukuReason, tier:pukuTier },
+    tan: { verdict:'buy', label:label(tanTier), reason:tanReason, tier:tanTier },
+  };
 }
-function displayRecommend(race){
-  const rec = computeRecommend(race);
-  if(rec) return rec;
+function displayRecommendSplit(race){
+  const s = computeRecommendSplit(race);
+  if(s) return s;
   const st = race && race.prediction && race.prediction.recommend;
-  if(st && st.verdict === 'buy') return st;
+  const stT = race && race.prediction && race.prediction.recommendTan;
+  if(st && st.verdict === 'buy') return { puku: st, tan: (stT && stT.verdict === 'buy') ? stT : st };
   return null;
 }
-// 推奨プランの段キー: 表示用推奨の label から teppan/balance/shoubu を返す。無ければ null
-function recTierKey(p, race){
-  const rec = race ? displayRecommend(race) : (p && p.recommend && p.recommend.verdict === 'buy' ? p.recommend : null);
+function displayRecommend(race){
+  const s = displayRecommendSplit(race);
+  return s ? s.puku : null;
+}
+// 推奨プランの段キー (三連複用 / 三連単用): teppan/balance/shoubu。無ければ null
+function tierKeyOf(rec){
   if(!rec) return null;
+  if(rec.tier) return rec.tier;
   const L = String(rec.label || '');
   if(L.indexOf('鉄板') >= 0) return 'teppan';
   if(L.indexOf('バランス') >= 0) return 'balance';
   if(L.indexOf('勝負') >= 0) return 'shoubu';
   return null;
+}
+function recTierKey(p, race){
+  if(race){ const s = displayRecommendSplit(race); return s ? tierKeyOf(s.puku) : null; }
+  return (p && p.recommend && p.recommend.verdict === 'buy') ? tierKeyOf(p.recommend) : null;
+}
+function recTierKeyTan(p, race){
+  if(race){ const s = displayRecommendSplit(race); return s ? tierKeyOf(s.tan) : null; }
+  const st = p && ((p.recommendTan && p.recommendTan.verdict === 'buy') ? p.recommendTan : (p.recommend && p.recommend.verdict === 'buy' ? p.recommend : null));
+  return tierKeyOf(st);
 }
 
 // 見落とし注意: 単騎×捲り>=2 で、5パターン全ての想定上位に入っていない選手 (先行測定 896レースで3着内率32.6%)
@@ -1150,9 +1195,11 @@ function renderContent(){
   if(lu && state.data.date === todayStrJST()) vid += '<a class="vid-btn live" target="_blank" rel="noopener" href="' + lu + '">📺 ライブ映像</a>';
   if(r.voteUrl && !r.result){ vid += '<a class="vid-btn buy-btn" target="_blank" rel="noopener" data-vote="' + KJ_TOP_URL + '" href="' + kjUrl(KJ_TOP_URL) + '">KEIRIN.JPで買う</a>'; }
   if(v.cd && v.gradeCd && r.result) vid += '<a class="vid-btn" target="_blank" rel="noopener" href="https://keirin.kdreams.jp/stadium/digest/?kyogijoCd=' + v.cd + '&kaisaiDate=' + ymd + '&gradeCd=' + v.gradeCd + '&raceNo=' + r.no + '">🎬 ダイジェスト</a>';
-  const dispRec = displayRecommend(r);
+  const dispSplit = displayRecommendSplit(r);
+  const dispRec = dispSplit ? dispSplit.puku : null;
   const recK = dispRec ? recTierKey(r.prediction, r) : null;
-  if(recK) vid += '<span class="osusume-chip">⭐ おすすめ：' + ({teppan:'鉄板', balance:'バランス', shoubu:'勝負'})[recK] + '</span>';
+  const recKTan = dispSplit ? recTierKeyTan(r.prediction, r) : null;
+  if(recK) vid += '<span class="osusume-chip">⭐ おすすめ：複 ' + ({teppan:'鉄板', balance:'バランス', shoubu:'勝負'})[recK] + (recKTan ? '／単 ' + ({teppan:'鉄板', balance:'バランス', shoubu:'勝負'})[recKTan] : '') + '</span>';
   else if(dispRec) vid += '<span class="osusume-chip">⭐ ' + esc(dispRec.label) + '</span>';
   else vid += '<span class="osusume-none">推奨なし</span>';
   if(vid) html += '<div class="vid-row">' + vid + '</div>';
@@ -1264,9 +1311,9 @@ function renderContent(){
         });
       }
       html += tiers.map(([k])=>
-        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(k===recK?'<span class="rec-tag">⭐ おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+p.plans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(c)); }).join(' ／ ')+'</div>' +
-        (p.plansTan && p.plansTan[k] ? '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">三連単</div><div class="combos" style="font-size:15px">'+p.plansTan[k].map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div>' : '') +
-        (k==='shoubu' && dispRec ? '<div class="rec-chip rec-buy">判定：'+esc(dispRec.label)+'（'+esc(dispRec.reason)+'）</div>' : '') +
+        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(k===recK?'<span class="rec-tag">⭐ 複おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+p.plans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(c)); }).join(' ／ ')+'</div>' +
+        (p.plansTan && p.plansTan[k] ? '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">三連単'+(k===recKTan?'<span class="rec-tag">⭐ 単おすすめ</span>':'')+'</div><div class="combos" style="font-size:15px">'+p.plansTan[k].map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div>' : '') +
+        (k==='shoubu' && dispSplit ? '<div class="rec-chip rec-buy">判定：複 '+esc(dispSplit.puku.label)+'（'+esc(dispSplit.puku.reason)+'）／単 '+esc(dispSplit.tan.label)+'（'+esc(dispSplit.tan.reason)+'）</div>' : '') +
         (k==='shoubu' && p.ana ? '<div class="ana">穴候補: '+p.ana.num+'番 '+esc(p.ana.name)+'（'+esc(p.ana.reason)+'）</div>' : '') +
         '</div>').join('');
       // 厳選セット（三連単・勝負が実際に使った組。非gensenレースは保存オッズから算出して併記）
