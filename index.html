@@ -230,6 +230,8 @@
     <button id="todayBtn">今日</button>
     <button id="fetchBtn" style="background:var(--accent2);color:#06121f">出走表を取得</button>
     <button id="resultsBtn">更新</button>
+    <a id="liveBtn" class="vid-btn live" target="_blank" rel="noopener" style="display:none">📺 ライブ映像</a>
+    <button id="jumpResultBtn" type="button">🏁 結果へ</button>
   </div>
   <div class="kj-toggle" role="group" aria-label="KEIRIN.JPの表示切替">
     <span class="kj-label">公式サイト</span>
@@ -1220,13 +1222,14 @@ function renderContent(){
   else if(dispRec) vid += '<span class="osusume-chip">⭐ ' + esc(dispRec.label) + '</span>';
   else vid += '<span class="osusume-none">推奨なし</span>';
   if(vid) html += '<div class="vid-row">' + vid + '</div>';
+  updateHeaderLive();
 
   // 結果 (確定していれば)
   if(r.result){
     const z = r.result;
     const nameOf = (n)=>{ const rd = (r.riders||[]).find(x=>x.num===n); return rd ? rd.name : ''; };
     const medals = ['1着','2着','3着'];
-    html += '<div class="card result-card' + (isManHit(r)?' man-card':'') + '"><h4>結果</h4><div class="result-top">' +
+    html += '<div id="resultCard" class="card result-card' + (isManHit(r)?' man-card':'') + '"><h4>結果</h4><div class="result-top">' +
       z.top3.map((n,i)=>medals[i]+' '+n+'番 '+esc(nameOf(n))).join(' ／ ') + '</div>';
     html += '<div style="margin-top:6px;font-size:14.5px">';
     if(z.sanrenpuku) html += '三連複 ' + esc(z.sanrenpuku.combo) + ' ／ ' + (z.sanrenpuku.payout!=null ? z.sanrenpuku.payout.toLocaleString()+'円' : '-') + '　';
@@ -2090,16 +2093,38 @@ async function fetchData(){
     btn.textContent = old;
   }
 }
+
+// ヘッダーのライブ映像リンクを現在の場・日付に合わせて更新する
+function updateHeaderLive(){
+  const a = $('liveBtn'); if(!a) return;
+  const v = state.data && state.data.venues[state.venueIdx];
+  const lu = v ? liveUrl(v) : '';
+  if(lu && state.data.date === todayStrJST()){ a.href = lu; a.style.display=''; a.textContent = '📺 ライブ映像（' + v.name + '）'; }
+  else { a.removeAttribute('href'); a.style.display='none'; }
+}
+// 結果へジャンプ: 現在の場の最新終了レース（無ければ全場の最新終了レース）の結果欄へ飛ぶ
+function jumpToResult(){
+  if(!state.data) return;
+  let best = null;
+  state.data.venues.forEach((v,vi)=>{ v.races.forEach((r,ri)=>{ if(r.result){ const t = r.startTime || ''; if(!best || vi===state.venueIdx && best.vi!==state.venueIdx || (vi===state.venueIdx)===(best.vi===state.venueIdx) && t>=best.t) best={vi,ri,t}; } }); });
+  if(!best){ $('metaLine').textContent = '終了したレースの結果はまだありません。'; return; }
+  state.venueIdx = best.vi; state.raceIdx = best.ri;
+  renderVenues(); renderRaces(); renderContent(); saveSel();
+  const rc = document.getElementById('resultCard');
+  if(rc) rc.scrollIntoView({behavior:'smooth', block:'start'});
+}
 $('kjSp').addEventListener('click', ()=>setKjMode('sp'));
 $('kjPc').addEventListener('click', ()=>setKjMode('pc'));
 applyKjMode();
 $('fetchBtn').addEventListener('click', fetchData);
+$('jumpResultBtn').addEventListener('click', jumpToResult);
 $('resultsBtn').addEventListener('click', ()=>updateResults($('dateInput').value || todayStr(), false));
 $('dateInput').addEventListener('change', e=>{ if(e.target.value) load(e.target.value); });
 $('todayBtn').addEventListener('click', ()=>{ const t=todayStr(); $('dateInput').value=t; load(t); });
 const startSel = readSel();
-$('dateInput').value = startSel ? startSel.date : todayStr();
-load(startSel ? startSel.date : todayStr());
+const startDate = (startSel && startSel.date === todayStr()) ? startSel.date : todayStr();
+$('dateInput').value = startDate;
+load(startDate);
 </script>
 </body>
 </html>
