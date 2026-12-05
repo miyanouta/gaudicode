@@ -1503,25 +1503,60 @@ function audioCtx(){
   if(AUDIO.ctx && AUDIO.ctx.state === 'suspended') AUDIO.ctx.resume();
   return AUDIO.ctx;
 }
-function bellStrike(t, freq){
+// 打鐘（ジャン）の合成: 録音素材は使わず、金属鐘の非調和倍音＋打撃ノイズで再現する。
+// 本物のジャンは低めの基音に唸り（近接倍音のビート）と長い余韻が乗り、
+// 一定間隔の連打で鳴り続ける。倍音ごとに減衰時間を変え、高次倍音ほど速く消える。
+const BELL_PARTIALS = [ // [基音比, 強さ, 減衰秒]
+  [0.5, 0.30, 2.6], [1.0, 0.55, 2.2], [1.19, 0.34, 1.7], [1.5, 0.24, 1.4],
+  [2.0, 0.30, 1.2], [2.74, 0.19, 0.85], [3.36, 0.13, 0.62], [4.07, 0.10, 0.45],
+  [5.43, 0.055, 0.30], [6.79, 0.032, 0.20], [8.21, 0.018, 0.13],
+];
+let bellNoiseBuf = null;
+function bellStrike(t, freq, vel){
   const ctx = AUDIO.ctx; if(!ctx) return;
+  vel = vel == null ? 1 : vel;
   const master = ctx.createGain(); master.gain.value = 0.5; master.connect(ctx.destination);
-  [[1,.5],[2.02,.28],[2.74,.2],[3.76,.12],[5.4,.05]].forEach(([m, g]) => {
-    const o = ctx.createOscillator(), gn = ctx.createGain();
-    o.type = 'sine'; o.frequency.value = freq * m;
-    gn.gain.setValueAtTime(g * 0.35, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
-    o.connect(gn); gn.connect(master); o.start(t); o.stop(t + 0.45);
-  });
+  for(const [m, g, dec] of BELL_PARTIALS){
+    // 近接した2本を重ねて唸り（ビート）を作る。低次倍音ほど唸りを強くする
+    const detunes = m <= 2.0 ? [-0.0016, 0.0016] : [0];
+    for(const dt2 of detunes){
+      const o = ctx.createOscillator(), gn = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = freq * m * (1 + dt2);
+      const peak = g * 0.30 * vel / detunes.length;
+      gn.gain.setValueAtTime(0, t);
+      gn.gain.linearRampToValueAtTime(peak, t + 0.004); // 打撃の立ち上がり
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+      o.connect(gn); gn.connect(master); o.start(t); o.stop(t + dec + 0.05);
+    }
+  }
+  // 打撃の金属ノイズ（槌が当たる瞬間の「カン」という成分）
+  try{
+    if(!bellNoiseBuf){
+      bellNoiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.08), ctx.sampleRate);
+      const ch = bellNoiseBuf.getChannelData(0);
+      for(let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / ch.length, 2.2);
+    }
+    const src = ctx.createBufferSource(); src.buffer = bellNoiseBuf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq * 3.1; bp.Q.value = 1.1;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.20 * vel, t);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    src.connect(bp); bp.connect(hp); hp.connect(ng); ng.connect(master);
+    src.start(t); src.stop(t + 0.09);
+  }catch(e){}
 }
 function ringBell(){
   if(AUDIO.muted || !audioCtx()) return;
   const t0 = AUDIO.ctx.currentTime + 0.02;
-  for(let i = 0; i < 12; i++) bellStrike(t0 + i * 0.4, 1567.98); // 残り1周半から最終周回に入るまで鳴り続ける
+  // 残り1周半から最終周回に入るまで、強弱を付けた連打で鳴り続ける
+  const accents = [1, 0.72, 0.86, 0.68, 0.92, 0.72, 0.86, 0.68, 0.95, 0.74, 0.88, 0.8];
+  accents.forEach((v, i) => bellStrike(t0 + i * 0.34 + (i % 2 ? 0.012 : 0), 1174.66, v));
 }
 function goalChime(){
   if(AUDIO.muted || !audioCtx()) return;
   const t0 = AUDIO.ctx.currentTime + 0.02;
-  [1318.5, 1567.98, 2093].forEach((f, i) => bellStrike(t0 + i * 0.12, f));
+  [1318.5, 1567.98, 2093].forEach((f, i) => bellStrike(t0 + i * 0.12, f, 0.55));
 }
 function speak(text, force){
   if(AUDIO.muted || !('speechSynthesis' in window)) return;
@@ -1589,7 +1624,16 @@ const ANIM_PATTERNS = [
   { key: 'E', name: '捲り・自力決着', fin: 'finE', goal: 'goalE', top: 'topE' },
 ];
 const ANIM_KF_T = [0, 0.38, 0.68, 1];    // キーフレームの進捗 (先頭の進んだ距離 / 全長)
-const ANIM_KF_GAP = [36, 32, 28, 22];  // 各局面で「順位 × この値 (px)」だけ先頭から遅れる。マーカー直径(27px)より広く取り、並びが読める間隔にする
+const ANIM_KF_GAP = [36, 34, 32, 30];  // 各局面で「順位 × この値 (px)」だけ先頭から遅れる。マーカー直径(27px)より広く取り、並びが読める間隔にする
+// 仕掛けの窓 (各区間内の相対位置): 順位変動を区間全体に薄く広げず、
+// ここに集中させて加速バーストとして見せる。区間0=隊列形成、1=打鐘〜最終周回、2=最後の直線
+const ANIM_SEG_WIN = [[0.18, 0.82], [0.22, 0.92], [0.30, 0.99]];
+function easeInOutCubic(x){ x = Math.min(1, Math.max(0, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function bumpCurve(u, peak){ // 0→1→0 の山。peak で最大になる非対称カーブ
+  u = Math.min(1, Math.max(0, u));
+  const x = u < peak ? u / peak : 1 - (u - peak) / (1 - peak);
+  return Math.sin(Math.PI * Math.min(1, Math.max(0, x)) / 2) ** 2;
+}
 
 function buildScenAnim(race){
   if(typeof scenarioSim !== 'function') return null;
@@ -1625,24 +1669,79 @@ function baseAnim(ctx, total, L, V, race){
 
 function setupScenAnim(race, scen, patKey, ctx, total, L, V){
   const pat = scen.patterns.find(p => p.key === patKey) || scen.patterns.find(p => p.key === scen.defKey);
+  const sim = scen.sim;
   const byNum = new Map(race.riders.map(r => [r.num, r]));
   const lineIdxOf = {}, lineIdOf = {};
   (race.lineup || []).forEach((g, gi) => g.forEach((n, i) => { lineIdxOf[n] = i; lineIdOf[n] = gi; }));
+  const rankAt = (k, num) => pat.orders[k].indexOf(num);
+  // パターンの物語: キーフレーム順序がほぼ変わらない局面でも、
+  // 「別線が捲りに来て本線が振り払う」「番手が内を差しに来る」等の
+  // 一時的な仕掛け (excursion) を入れて、展開として読める動きにする。
+  // excursion は区間の中で山なりに前へ出て、区間終わりには元の順序へ戻る。
+  const excursions = {}; // num -> [{seg, amp(px), peak, laneAmp}]
+  const addExc = (num, seg, amp, peak, laneAmp) => {
+    if(num == null || !byNum.has(num) || amp <= 0) return;
+    (excursions[num] = excursions[num] || []).push({ seg, amp, peak, laneAmp: laneAmp || 0 });
+  };
+  const gap = ANIM_KF_GAP[1];
+  const mainLine = sim.line || [];
+  const rivalLine = sim.rivLine || [];
+  // 区間0 (隊列形成): 各ライン先頭が前を取り合う小競り合い。本線が前に出て隊列が決まる
+  (race.lineup || []).forEach(g => {
+    if(!g.length) return;
+    const isMain = g === mainLine || g[0] === mainLine[0];
+    addExc(g[0], 0, isMain ? gap * 0.7 : Math.min(gap * 2.4, Math.max(gap * 0.9, (rankAt(0, g[0]) - 0.8) * gap)), isMain ? 0.62 : 0.42, isMain ? 0.15 : 0.85);
+    if(g[1] != null) addExc(g[1], 0, gap * 0.45, 0.55, 0.4);
+  });
+  // 区間1 (打鐘〜最終周回): パターンごとの主攻撃
+  if(pat.key === 'A'){
+    // 別線の捲り攻撃 → 本線先頭が振り払って守り切る (攻撃側は並びかけて失速し下がる)
+    rivalLine.slice(0, 2).forEach((n, i) => {
+      const r0 = rankAt(1, n);
+      const target = i === 0 ? 0.3 : 2.2; // 先頭に並びかける / 3番手付近まで
+      addExc(n, 1, Math.max(0, (r0 - target)) * gap, 0.58 + i * 0.07, 1.35);
+    });
+  } else if(pat.key === 'B'){
+    // 番手が内をうかがって差しに来る前兆 (本番の差しは区間2)
+    if(mainLine[1] != null) addExc(mainLine[1], 1, gap * 0.85, 0.78, -0.95);
+    if(mainLine[2] != null) addExc(mainLine[2], 1, gap * 0.5, 0.82, -0.5);
+  } else if(pat.key === 'C'){
+    rivalLine.slice(0, 3).forEach((n, i) => addExc(n, 1, gap * (0.9 - i * 0.2), 0.62 + i * 0.06, 1.3));
+  } else if(pat.key === 'D'){
+    (sim.dGrp || []).slice(0, 2).forEach((n, i) => addExc(n, 1, gap * (0.8 - i * 0.15), 0.6 + i * 0.07, i === 0 ? 1.25 : -0.7));
+  } else if(pat.key === 'E'){
+    if(sim.eAxis != null) addExc(sim.eAxis, 1, gap * 1.0, 0.6, 1.45);
+    const eg = (race.lineup || []).find(g => g[0] === sim.eAxis);
+    if(eg && eg[1] != null) addExc(eg[1], 1, gap * 0.6, 0.68, 0.9);
+  }
+  // 区間2 (最後の直線): 4〜5番手の追い上げ (届かずに終わる伸び) と上位の競り合い
+  pat.orders[2].slice(3, 5).forEach((n, i) => {
+    addExc(n, 2, gap * (0.85 - i * 0.25), 0.82, i === 0 ? 0.9 : -0.6);
+  });
   const state = pat.orders[0].map(num => {
     const r = byNum.get(num) || { name: '', gaudiMark: '' };
     const offs = pat.orders.map((order, k) => order.indexOf(num) * ANIM_KF_GAP[k]);
-    // 局面の間に2つ以上順位を上げる選手 = その局面の「仕掛け役」。
-    // 番手・差しタイプは内を、捲りタイプは外を回る動きを付ける。
-    const movers = [];
+    // 区間ごとの動き計画: 順位を上げる=仕掛け (加速バースト＋外/内への進路変更)、
+    // 順位を落とす=抜かれる (遅れて失速し内へ下がる)、上位で守る=振り払う素振り
+    const plans = [];
     for(let k = 0; k < 3; k++){
-      const gain = pat.orders[k].indexOf(num) - pat.orders[k + 1].indexOf(num);
-      if(gain >= 2){
-        const inside = lineIdxOf[num] === 1 || (((r.sashi || 0) > (r.makuri || 0)) && !(r.nige || 0));
-        movers.push({ seg: k, amp: inside ? -0.7 : 1.1 });
-      }
+      const gain = rankAt(k, num) - rankAt(k + 1, num);
+      const inside = lineIdxOf[num] === 1 || (((r.sashi || 0) > (r.makuri || 0)) && !(r.nige || 0));
+      const win = ANIM_SEG_WIN[k].slice();
+      // ライン単位で仕掛けが揃うよう、先頭→番手→3番手の順に少しずらす
+      const shift = (lineIdxOf[num] || 0) * 0.045 + ((num * 37) % 5) * 0.012;
+      win[0] = Math.min(0.8, win[0] + shift); win[1] = Math.min(1, win[1] + shift * 0.5);
+      plans.push({
+        gain, win,
+        laneAmp: gain >= 1 ? (inside ? -1.15 : 1.35) : gain <= -1 ? -0.55 : 0,
+        surge: gain >= 2 ? 15 : gain === 1 ? 9 : 0,          // 仕掛けの加速オーバーシュート (px)
+        fade: gain <= -2 ? 13 : gain === -1 ? 8 : 0,          // 抜かれて下がる量 (px)
+        defend: (rankAt(k, num) <= 2 && gain <= 0 && (lineIdxOf[num] || 0) === 0) ? 1 : 0,
+      });
     }
     const laneBase = 0.15 + Math.min(1.35, (lineIdxOf[num] || 0) * 0.45);
-    return { num, name: r.name, mark: r.gaudiMark || '', dist: -offs[0], lane: laneBase, laneBase, offs, movers, lineId: lineIdOf[num], lineIdx: lineIdxOf[num] || 0, done: false };
+    return { num, name: r.name, mark: r.gaudiMark || '', dist: -offs[0], lane: laneBase, laneBase, offs, plans,
+      excursions: excursions[num] || [], burst: 0, lineId: lineIdOf[num], lineIdx: lineIdxOf[num] || 0, done: false };
   });
   ANIM = Object.assign(baseAnim(ctx, total, L, V, race), { mode: 'scen', patKey: pat.key, pat, scen, state });
 }
@@ -1663,13 +1762,16 @@ function setupLegacyAnim(race, ctx, total, L, V){
     const r = byNum.get(num);
     const sn = 0.55 * (markW[r.gaudiMark] ?? 0.25) + 0.45 * ((r.tokuten - tMin) / Math.max(1e-6, tMax - tMin));
     const style = r.style || '';
-    const early = ((r.nige || 0) >= 1 || (r.b || 0) >= 3 || style.includes('逃')) ? 0.055 : 0.015;
-    const bellA = (r.makuri || 0) >= 2 ? 0.06 : (r.makuri || 0) >= 1 ? 0.038 : 0.01;
-    const late = ((r.sashi || 0) + (r.mark || 0)) >= 3 ? 0.058 : ((r.sashi || 0) + (r.mark || 0)) >= 1 ? 0.032 : 0.012;
-    const fade = (early > 0.03 && sn < 0.45) ? 0.05 : 0.012;
-    const chase = (early > 0.03 ? 0.008 : 0.02 + 0.014 * sn) * (0.7 + 0.6 * rand()); // 鐘の後、後方から上がってくる動き
-    return { num, name: r.name, mark: r.gaudiMark || '', dist: -idx * 36, lane: (idx % 3) * 0.75, laneT: (idx % 3) * 0.75,
-      lineId: lineIdOf[num], lineIdx: lineIdxOf[num] || 0, fb: 0.962 + 0.06 * sn + (rand() - 0.5) * 0.05, early, bellA: bellA * (0.7 + 0.6 * rand()), chase, late: late * (0.7 + 0.6 * rand()), fade, done: false };
+    const early = ((r.nige || 0) >= 1 || (r.b || 0) >= 3 || style.includes('逃')) ? 0.14 : 0.03;
+    const bellA = (r.makuri || 0) >= 2 ? 0.17 : (r.makuri || 0) >= 1 ? 0.10 : 0.02;
+    const late = ((r.sashi || 0) + (r.mark || 0)) >= 3 ? 0.16 : ((r.sashi || 0) + (r.mark || 0)) >= 1 ? 0.09 : 0.025;
+    const fade = (early > 0.08 && sn < 0.45) ? 0.15 : 0.03;
+    const chase = (early > 0.08 ? 0.015 : 0.05 + 0.04 * sn) * (0.7 + 0.6 * rand()); // 鐘の後、後方から上がってくる動き
+    const laneBase = 0.15 + Math.min(1.35, (lineIdxOf[num] || 0) * 0.45);
+    return { num, name: r.name, mark: r.gaudiMark || '', dist: -idx * 36, lane: laneBase, laneBase, burst: 0,
+      makuriType: (r.makuri || 0) >= 1 && (lineIdxOf[num] || 0) === 0,
+      sashiType: (lineIdxOf[num] || 0) === 1 || ((r.sashi || 0) > (r.makuri || 0) && !(r.nige || 0)),
+      lineId: lineIdOf[num], lineIdx: lineIdxOf[num] || 0, fb: 0.935 + 0.11 * sn + (rand() - 0.5) * 0.06, early, bellA: bellA * (0.7 + 0.6 * rand()), chase, late: late * (0.7 + 0.6 * rand()), fade, done: false };
   });
   ANIM = Object.assign(baseAnim(ctx, total, L, V, race), { mode: 'legacy', state });
 }
@@ -1734,21 +1836,54 @@ function initAnim(race, patKey){
 
 function stepScenAnim(dt){
   const { state, total, V } = ANIM;
-  ANIM.D += V * dt;
+  // 全体のペース配分: 序盤は牽制で緩み、打鐘と最後の直線で一気に上がる
+  const p0 = Math.min(1, ANIM.D / total);
+  const pace = 0.94 + 0.24 * gauss(p0, 0.56, 0.09) + 0.22 * smoothstep(p0, 0.84, 1) - 0.07 * gauss(p0, 0.2, 0.12);
+  ANIM.D += V * pace * dt;
   const p = Math.min(1, ANIM.D / total);
   let seg = 0;
   while(seg < 2 && p > ANIM_KF_T[seg + 1]) seg++;
   const span = ANIM_KF_T[seg + 1] - ANIM_KF_T[seg];
   const rawU = Math.min(1, Math.max(0, (p - ANIM_KF_T[seg]) / span));
-  const u = smoothstep(rawU, 0, 1);
+  // 集団の伸縮: 打鐘前は詰まり、最後の直線で隊列が伸びる (間隔の下限は読める範囲に保つ)
+  const gapScale = 1 - 0.10 * gauss(p, 0.52, 0.10) + 0.16 * smoothstep(p, 0.82, 1);
   const newly = [];
   for(const s of state){
     if(s.done) continue;
-    const off = s.offs[seg] + (s.offs[seg + 1] - s.offs[seg]) * u;
-    s.dist = ANIM.D - off + Math.sin(ANIM.D * 0.015 + s.num * 1.7) * 0.5;
+    const plan = s.plans[seg];
+    // 順位変動は仕掛けの窓に集中させ、加速カーブで一気に抜く/抜かれる
+    const wu = Math.min(1, Math.max(0, (rawU - plan.win[0]) / (plan.win[1] - plan.win[0])));
+    const u = plan.gain !== 0 ? easeInOutCubic(wu) : smoothstep(rawU, 0, 1);
+    let off = (s.offs[seg] + (s.offs[seg + 1] - s.offs[seg]) * u) * gapScale;
     let lane = s.laneBase;
-    for(const m of s.movers) if(m.seg === seg) lane += Math.sin(Math.PI * rawU) * m.amp;
-    s.lane = Math.max(0, Math.min(2.1, lane));
+    let burst = 0;
+    if(plan.surge > 0){
+      // 仕掛け: 窓の前半で加速して相手に並び、後半で間隔が落ち着く
+      const b = bumpCurve(wu, 0.55);
+      off -= plan.surge * b; burst = Math.max(burst, b);
+      // 進路変更: 捲りは外へ張り出してから戻り、差しは内へ潜り込む
+      lane += plan.laneAmp * (smoothstep(wu, 0.02, 0.4) - 0.55 * smoothstep(wu, 0.72, 1));
+    }
+    if(plan.fade > 0){
+      // 抜かれる側: 並ばれた直後に失速して内へ下がっていく
+      const b = bumpCurve(Math.min(1, Math.max(0, (wu - 0.12) / 0.88)), 0.6);
+      off += plan.fade * b;
+      lane += plan.laneAmp * smoothstep(wu, 0.25, 0.9);
+    }
+    if(plan.defend){
+      // 振り払う素振り: 追走が来る前に外へ牽制して加速し、並ばせない
+      const b = gauss(wu, 0.42, 0.20);
+      off -= 8 * b; lane += 0.6 * b; burst = Math.max(burst, b * 0.8);
+    }
+    for(const ex of s.excursions){
+      if(ex.seg !== seg) continue;
+      const b = bumpCurve(rawU, ex.peak);
+      off -= ex.amp * b; burst = Math.max(burst, Math.min(1, b * ex.amp / 40));
+      lane += ex.laneAmp * b;
+    }
+    s.burst = burst;
+    s.lane = Math.max(-0.95, Math.min(2.45, lane));
+    s.dist = ANIM.D - off + Math.sin(ANIM.D * 0.02 + s.num * 1.7) * 1.1;
     if(s.dist >= total) newly.push(s);
   }
   // 同一フレームで複数人がゴールしても、着順はその瞬間の距離順 (速い再生速度でも崩さない)
@@ -1763,12 +1898,16 @@ function stepLegacyAnim(dt){
     const ph = Math.min(1, Math.max(0, s.dist / total));
     const f = 1 + s.early * gauss(ph, 0.16, 0.09) + s.bellA * gauss(ph, 0.60, 0.07) + s.chase * gauss(ph, 0.74, 0.11) + s.late * gauss(ph, 0.93, 0.05) - s.fade * smoothstep(ph, 0.78, 1);
     s.dist += V * s.fb * f * dt;
+    s.burst = Math.min(1, Math.max(0, (f - 1) * 5));
+    // 進路変更: 捲りは打鐘で外へ張り出し、差しは直線で内へ潜り込む。失速する先行は内へ下がる
+    let lane = s.laneBase;
+    if(s.makuriType) lane += 1.3 * gauss(ph, 0.62, 0.10);
+    if(s.sashiType) lane -= 1.0 * gauss(ph, 0.93, 0.06);
+    if(s.fade > 0.08) lane -= 0.5 * smoothstep(ph, 0.8, 1);
+    s.lane += (Math.max(-0.95, Math.min(2.45, lane)) - s.lane) * Math.min(1, dt * 4);
     if(s.dist >= total) newlyL.push(s);
   }
   newlyL.sort((a, b) => b.dist - a.dist).forEach(s => { s.dist = total; s.done = true; ANIM.finished.push(s); });
-  const order = [...state].sort((a, b) => b.dist - a.dist);
-  order.forEach((s, i) => { s.laneT = (i % 3) * 0.75; });
-  for(const s of state) s.lane += (s.laneT - s.lane) * Math.min(1, dt * 3);
 }
 
 function scenPhaseText(leader){
@@ -1778,6 +1917,16 @@ function scenPhaseText(leader){
   else if(p >= 0.68) ph = '最終周回';
   else if(p >= 0.5) ph = '仕掛けどころ';
   else if(p >= 0.3) ph = '中盤';
+  // パターンごとの展開の見どころを局面に添える
+  const story = {
+    A: [null, '別線の捲りを本線が振り払う', '本線が押し切る'],
+    B: [null, '番手が内をうかがう', '番手の差し'],
+    C: [null, '別線が捲って出る', '別線決着'],
+    D: [null, '別線が仕掛ける', '別線番手の差し'],
+    E: [null, '捲り一発', '自力が押し切る'],
+  }[ANIM.patKey] || [];
+  const seg = p < 0.38 ? 0 : p < 0.68 ? 1 : 2;
+  if(story[seg]) ph += '（' + story[seg] + '）';
   return ph + ' ・ 先頭 ' + leader.num + '番 ' + leader.name;
 }
 
@@ -1887,6 +2036,14 @@ function drawAnim(now){
   for(const s of sorted){
     const p = posOf.get(s.num);
     const [bg, fg] = CAR_COLORS[s.num] || ['#999', '#111'];
+    // 仕掛け中の選手には進行方向と逆向きの残像を付け、加速が見えるようにする
+    if(s.burst > 0.25 && !s.done){
+      for(let i = 1; i <= 3; i++){
+        ctx.beginPath();
+        ctx.arc(p.x - p.tx * i * 11 * s.burst, p.y - p.ty * i * 11 * s.burst, 13.5 - i * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = bg; ctx.globalAlpha = 0.16 * s.burst * (4 - i) / 3; ctx.fill(); ctx.globalAlpha = 1;
+      }
+    }
     ctx.beginPath(); ctx.ellipse(p.x, p.y + 5, 14, 6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
     ctx.beginPath(); ctx.arc(p.x, p.y, 13.5, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
     ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.stroke();
