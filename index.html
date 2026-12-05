@@ -1589,7 +1589,7 @@ const ANIM_PATTERNS = [
   { key: 'E', name: '捲り・自力決着', fin: 'finE', goal: 'goalE', top: 'topE' },
 ];
 const ANIM_KF_T = [0, 0.38, 0.68, 1];    // キーフレームの進捗 (先頭の進んだ距離 / 全長)
-const ANIM_KF_GAP = [7, 6.5, 5.5, 3.4];  // 各局面で「順位 × この値 (m)」だけ先頭から遅れる
+const ANIM_KF_GAP = [36, 32, 28, 22];  // 各局面で「順位 × この値 (px)」だけ先頭から遅れる。マーカー直径(27px)より広く取り、並びが読める間隔にする
 
 function buildScenAnim(race){
   if(typeof scenarioSim !== 'function') return null;
@@ -1626,8 +1626,8 @@ function baseAnim(ctx, total, L, V, race){
 function setupScenAnim(race, scen, patKey, ctx, total, L, V){
   const pat = scen.patterns.find(p => p.key === patKey) || scen.patterns.find(p => p.key === scen.defKey);
   const byNum = new Map(race.riders.map(r => [r.num, r]));
-  const lineIdxOf = {};
-  (race.lineup || []).forEach(g => g.forEach((n, i) => { lineIdxOf[n] = i; }));
+  const lineIdxOf = {}, lineIdOf = {};
+  (race.lineup || []).forEach((g, gi) => g.forEach((n, i) => { lineIdxOf[n] = i; lineIdOf[n] = gi; }));
   const state = pat.orders[0].map(num => {
     const r = byNum.get(num) || { name: '', gaudiMark: '' };
     const offs = pat.orders.map((order, k) => order.indexOf(num) * ANIM_KF_GAP[k]);
@@ -1638,11 +1638,11 @@ function setupScenAnim(race, scen, patKey, ctx, total, L, V){
       const gain = pat.orders[k].indexOf(num) - pat.orders[k + 1].indexOf(num);
       if(gain >= 2){
         const inside = lineIdxOf[num] === 1 || (((r.sashi || 0) > (r.makuri || 0)) && !(r.nige || 0));
-        movers.push({ seg: k, amp: inside ? -0.55 : 1.5 });
+        movers.push({ seg: k, amp: inside ? -0.7 : 1.1 });
       }
     }
-    const laneBase = 0.3 + Math.min(0.9, (lineIdxOf[num] || 0) * 0.3);
-    return { num, name: r.name, mark: r.gaudiMark || '', dist: -offs[0], lane: laneBase, laneBase, offs, movers, done: false };
+    const laneBase = 0.15 + Math.min(1.35, (lineIdxOf[num] || 0) * 0.45);
+    return { num, name: r.name, mark: r.gaudiMark || '', dist: -offs[0], lane: laneBase, laneBase, offs, movers, lineId: lineIdOf[num], lineIdx: lineIdxOf[num] || 0, done: false };
   });
   ANIM = Object.assign(baseAnim(ctx, total, L, V, race), { mode: 'scen', patKey: pat.key, pat, scen, state });
 }
@@ -1657,6 +1657,8 @@ function setupLegacyAnim(race, ctx, total, L, V){
   let startOrder = [];
   if(Array.isArray(race.lineup)) for(const g of race.lineup) for(const n of g) if(byNum.has(n) && !startOrder.includes(n)) startOrder.push(n);
   for(const r of [...riders].sort((a,b)=>a.num-b.num)) if(!startOrder.includes(r.num)) startOrder.push(r.num);
+  const lineIdOf = {}, lineIdxOf = {};
+  (race.lineup || []).forEach((g, gi) => g.forEach((n, i) => { lineIdOf[n] = gi; lineIdxOf[n] = i; }));
   const state = startOrder.map((num, idx) => {
     const r = byNum.get(num);
     const sn = 0.55 * (markW[r.gaudiMark] ?? 0.25) + 0.45 * ((r.tokuten - tMin) / Math.max(1e-6, tMax - tMin));
@@ -1666,8 +1668,8 @@ function setupLegacyAnim(race, ctx, total, L, V){
     const late = ((r.sashi || 0) + (r.mark || 0)) >= 3 ? 0.058 : ((r.sashi || 0) + (r.mark || 0)) >= 1 ? 0.032 : 0.012;
     const fade = (early > 0.03 && sn < 0.45) ? 0.05 : 0.012;
     const chase = (early > 0.03 ? 0.008 : 0.02 + 0.014 * sn) * (0.7 + 0.6 * rand()); // 鐘の後、後方から上がってくる動き
-    return { num, name: r.name, mark: r.gaudiMark || '', dist: -idx * 7, lane: idx % 3, laneT: idx % 3,
-      fb: 0.962 + 0.06 * sn + (rand() - 0.5) * 0.05, early, bellA: bellA * (0.7 + 0.6 * rand()), chase, late: late * (0.7 + 0.6 * rand()), fade, done: false };
+    return { num, name: r.name, mark: r.gaudiMark || '', dist: -idx * 36, lane: (idx % 3) * 0.75, laneT: (idx % 3) * 0.75,
+      lineId: lineIdOf[num], lineIdx: lineIdxOf[num] || 0, fb: 0.962 + 0.06 * sn + (rand() - 0.5) * 0.05, early, bellA: bellA * (0.7 + 0.6 * rand()), chase, late: late * (0.7 + 0.6 * rand()), fade, done: false };
   });
   ANIM = Object.assign(baseAnim(ctx, total, L, V, race), { mode: 'legacy', state });
 }
@@ -1746,7 +1748,7 @@ function stepScenAnim(dt){
     s.dist = ANIM.D - off + Math.sin(ANIM.D * 0.015 + s.num * 1.7) * 0.5;
     let lane = s.laneBase;
     for(const m of s.movers) if(m.seg === seg) lane += Math.sin(Math.PI * rawU) * m.amp;
-    s.lane = Math.max(0, Math.min(2.4, lane));
+    s.lane = Math.max(0, Math.min(2.1, lane));
     if(s.dist >= total) newly.push(s);
   }
   // 同一フレームで複数人がゴールしても、着順はその瞬間の距離順 (速い再生速度でも崩さない)
@@ -1765,7 +1767,7 @@ function stepLegacyAnim(dt){
   }
   newlyL.sort((a, b) => b.dist - a.dist).forEach(s => { s.dist = total; s.done = true; ANIM.finished.push(s); });
   const order = [...state].sort((a, b) => b.dist - a.dist);
-  order.forEach((s, i) => { s.laneT = (i % 4) * 0.55; });
+  order.forEach((s, i) => { s.laneT = (i % 3) * 0.75; });
   for(const s of state) s.lane += (s.laneT - s.lane) * Math.min(1, dt * 3);
 }
 
@@ -1869,17 +1871,29 @@ function drawAnim(now){
     ctx.fillStyle = 'rgba(255,210,60,.92)'; ctx.font = '900 44px sans-serif';
     ctx.fillText('🔔 打鐘', 360, 130);
   }
+  const posOf = new Map(ANIM.state.map(s => [s.num, trackPos(s.dist + ANIM_TRACK.goal, s.lane * 14)]));
+  // 同じラインの選手を薄い線でつなぎ、並び（隊形の塊）が読み取れるようにする
+  const byLine = {};
+  for(const s of ANIM.state) if(s.lineId != null) (byLine[s.lineId] = byLine[s.lineId] || []).push(s);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for(const gid in byLine){
+    const members = byLine[gid].sort((a, b) => (a.lineIdx || 0) - (b.lineIdx || 0));
+    if(members.length < 2) continue;
+    ctx.beginPath();
+    members.forEach((s, i) => { const p = posOf.get(s.num); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
+    ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.lineWidth = 7; ctx.stroke();
+  }
   const sorted = [...ANIM.state].sort((a, b) => a.dist - b.dist); // 後方から描く
   for(const s of sorted){
-    const p = trackPos(s.dist + ANIM_TRACK.goal, s.lane * 10);
+    const p = posOf.get(s.num);
     const [bg, fg] = CAR_COLORS[s.num] || ['#999', '#111'];
-    ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 12, 5, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
-    ctx.beginPath(); ctx.arc(p.x, p.y, 11.5, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + 5, 14, 6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 13.5, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
     ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.stroke();
-    ctx.fillStyle = fg; ctx.font = '800 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = fg; ctx.font = '800 14px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(s.num), p.x, p.y + 0.5);
     if(s.mark === '◎' || s.mark === '○' || s.mark === '▲'){
-      ctx.fillStyle = '#ffd23e'; ctx.font = '900 11px sans-serif'; ctx.fillText(s.mark, p.x + 11, p.y - 11);
+      ctx.fillStyle = '#ffd23e'; ctx.font = '900 12px sans-serif'; ctx.fillText(s.mark, p.x + 13, p.y - 13);
     }
     ctx.textBaseline = 'alphabetic';
   }
