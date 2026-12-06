@@ -239,6 +239,9 @@
   .res-mark.miss{opacity:.75}
   .res-group{font-size:11px;color:var(--sub);font-weight:800;margin:0 1px 0 6px;white-space:nowrap}
   .res-group:first-child{margin-left:0}
+  .res-venue-head{position:sticky;top:-8px;z-index:1;display:flex;align-items:baseline;gap:8px;background:var(--panel);padding:10px 4px 6px;border-bottom:1px solid var(--accent);margin:2px 0 8px}
+  .res-venue-name{font-weight:900;font-size:16px;color:var(--accent)}
+  .res-venue-sum{font-size:11.5px;color:var(--sub);font-weight:700}
   .results-empty{padding:22px;text-align:center;color:var(--sub);font-weight:700}
   .ticker{flex:none;overflow:hidden;background:linear-gradient(90deg,rgba(255,176,32,.16),rgba(255,176,32,.04));border-bottom:1px solid var(--line);white-space:nowrap}
   .ticker-inner{display:inline-block;padding:7px 0;font-size:13.5px;font-weight:700;animation:tickmove 40s linear infinite;will-change:transform}
@@ -2179,30 +2182,43 @@ function resMark(label, hit){
 }
 function renderResultsPanel(){
   const list = $('resultsList'), sum = $('resultsSummary'); if(!list || !sum) return;
-  const d = state.data; const fin = [];
-  if(d) d.venues.forEach((v, vi) => v.races.forEach((r, ri) => { if(r.result) fin.push({ v, r, vi, ri }); }));
-  fin.sort((a, b) => String(a.r.startTime || '').localeCompare(String(b.r.startTime || '')) || a.vi - b.vi || a.r.no - b.r.no);
-  sum.textContent = d ? ((d.date || '') + ' 終了' + fin.length + 'R') : '';
-  if(!fin.length){ list.innerHTML = '<div class="results-empty">まだ結果はありません</div>'; return; }
+  const d = state.data;
   const tiers = [['teppan', '鉄'], ['balance', 'バ'], ['shoubu', '勝']];
-  list.innerHTML = fin.map(({ v, r, vi, ri }) => {
-    const wk = resWinKeys(r); const p = r.prediction || {};
-    const top3 = (wk && wk.top3) ? wk.top3.join('→') : '';
-    const pay = [];
-    if(r.result.sanrenpuku && r.result.sanrenpuku.payout) pay.push('複¥' + Number(r.result.sanrenpuku.payout).toLocaleString());
-    if(r.result.sanrentan && r.result.sanrentan.payout) pay.push('単¥' + Number(r.result.sanrentan.payout).toLocaleString());
-    const pukuMarks = tiers.map(([k, l]) => resMark(l, p.plans ? resPlanHit(p.plans[k], wk && wk.puku, resNormPuku) : null)).join('');
-    const tanMarks = tiers.map(([k, l]) => resMark(l, p.plansTan ? resPlanHit(p.plansTan[k], wk && wk.tan, resNormTan) : null)).join('');
-    const gh = wk ? resGensenHits(r, wk) : null;
-    const gMarks = gh
-      ? '<span class="res-group">厳選</span>' + resMark('複', gh.fuku) + (gh.v2 ? resMark('単・的中重視', gh.tanHitMode) + resMark('単・回収重視', gh.tanRecMode) : resMark('単', gh.tan))
-      : '<span class="res-group">厳選</span><span class="res-mark">—</span>';
-    return '<button type="button" class="res-row" onclick="goToRaceResult(' + vi + ',' + ri + ')">' +
-      '<span class="res-top"><span class="res-venue">' + esc(v.name) + ' ' + r.no + 'R</span>' +
-      (r.startTime ? '<span class="res-pay">' + esc(r.startTime) + '</span>' : '') +
-      '<span class="res-top3">' + esc(top3) + '</span>' +
-      (pay.length ? '<span class="res-pay">' + esc(pay.join(' ／ ')) + '</span>' : '') + '</span>' +
-      '<span class="res-marks"><span class="res-group">三連複</span>' + pukuMarks + '<span class="res-group">三連単</span>' + tanMarks + gMarks + '</span></button>';
+  const groups = [];
+  if(d) d.venues.forEach((v, vi) => {
+    const rows = [];
+    v.races.forEach((r, ri) => { if(r.result) rows.push({ v, r, vi, ri }); });
+    if(rows.length){ rows.sort((a, b) => a.r.no - b.r.no); groups.push({ v, vi, rows }); }
+  });
+  const total = groups.reduce((n, g) => n + g.rows.length, 0);
+  sum.textContent = d ? ((d.date || '') + ' 終了' + total + 'R（' + groups.length + '会場）') : '';
+  if(!total){ list.innerHTML = '<div class="results-empty">まだ結果はありません</div>'; return; }
+  list.innerHTML = groups.map(g => {
+    let hitRaces = 0;
+    const rowsHtml = g.rows.map(({ v, r, vi, ri }) => {
+      const wk = resWinKeys(r); const p = r.prediction || {};
+      const top3 = (wk && wk.top3) ? wk.top3.join('→') : '';
+      const pay = [];
+      if(r.result.sanrenpuku && r.result.sanrenpuku.payout) pay.push('複¥' + Number(r.result.sanrenpuku.payout).toLocaleString());
+      if(r.result.sanrentan && r.result.sanrentan.payout) pay.push('単¥' + Number(r.result.sanrentan.payout).toLocaleString());
+      const pukuHits = tiers.map(([k]) => p.plans ? resPlanHit(p.plans[k], wk && wk.puku, resNormPuku) : null);
+      const tanHits = tiers.map(([k]) => p.plansTan ? resPlanHit(p.plansTan[k], wk && wk.tan, resNormTan) : null);
+      const pukuMarks = tiers.map(([k, l], i) => resMark(l, pukuHits[i])).join('');
+      const tanMarks = tiers.map(([k, l], i) => resMark(l, tanHits[i])).join('');
+      const gh = wk ? resGensenHits(r, wk) : null;
+      const gHits = gh ? [gh.fuku, gh.v2 ? gh.tanHitMode : gh.tan, gh.v2 ? gh.tanRecMode : null] : [];
+      const gMarks = gh
+        ? '<span class="res-group">厳選</span>' + resMark('複', gh.fuku) + (gh.v2 ? resMark('単・的中重視', gh.tanHitMode) + resMark('単・回収重視', gh.tanRecMode) : resMark('単', gh.tan))
+        : '<span class="res-group">厳選</span><span class="res-mark">—</span>';
+      if([...pukuHits, ...tanHits, ...gHits].some(h => h === true)) hitRaces++;
+      return '<button type="button" class="res-row" onclick="goToRaceResult(' + vi + ',' + ri + ')">' +
+        '<span class="res-top"><span class="res-venue">' + r.no + 'R</span>' +
+        (r.startTime ? '<span class="res-pay">' + esc(r.startTime) + '</span>' : '') +
+        '<span class="res-top3">' + esc(top3) + '</span>' +
+        (pay.length ? '<span class="res-pay">' + esc(pay.join(' ／ ')) + '</span>' : '') + '</span>' +
+        '<span class="res-marks"><span class="res-group">三連複</span>' + pukuMarks + '<span class="res-group">三連単</span>' + tanMarks + gMarks + '</span></button>';
+    }).join('');
+    return '<div class="res-venue-head"><span class="res-venue-name">' + esc(g.v.name) + '</span><span class="res-venue-sum">終了' + g.rows.length + 'R ・ 的中' + hitRaces + 'R</span></div>' + rowsHtml;
   }).join('');
 }
 function openResultsPanel(){ renderResultsPanel(); const ov = $('resultsOverlay'); if(ov) ov.classList.add('open'); }
