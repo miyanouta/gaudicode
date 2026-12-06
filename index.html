@@ -217,6 +217,29 @@
   .kj-toggle .kj-label{font-size:12px;color:var(--sub);font-weight:700;padding:0 2px 0 8px;white-space:nowrap}
   .kj-toggle button{border:0;background:transparent;color:var(--sub);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-weight:800;transition:.15s;white-space:nowrap}
   .kj-toggle button.active{background:var(--gold-grad);color:#191102;box-shadow:0 3px 10px rgba(255,157,0,.3)}
+
+  .results-overlay{position:fixed;inset:0;background:rgba(3,6,14,.72);z-index:80;display:none;align-items:flex-start;justify-content:center;padding:14px}
+  .results-overlay.open{display:flex}
+  .results-panel{background:var(--panel);border:1px solid var(--accent);border-radius:14px;max-width:720px;width:100%;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .results-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .results-head h3{margin:0;font-size:17px}
+  .results-head .sum{font-size:12px;color:var(--sub);font-weight:700}
+  .results-close{margin-left:auto;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer}
+  .results-note{padding:8px 14px 2px;font-size:11.5px;color:var(--sub);line-height:1.5}
+  .results-list{overflow-y:auto;padding:8px}
+  .res-row{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px;color:var(--text);cursor:pointer;font:inherit}
+  .res-row:hover{border-color:var(--accent)}
+  .res-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .res-venue{font-weight:900;font-size:15px}
+  .res-top3{font-weight:800;color:var(--accent)}
+  .res-pay{font-size:11.5px;color:var(--sub)}
+  .res-marks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+  .res-mark{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:#232a42;color:var(--sub);border:1px solid #333d63;white-space:nowrap}
+  .res-mark.hit{background:var(--gold-grad);color:#191102;border-color:transparent}
+  .res-mark.miss{opacity:.75}
+  .res-group{font-size:11px;color:var(--sub);font-weight:800;margin:0 1px 0 6px;white-space:nowrap}
+  .res-group:first-child{margin-left:0}
+  .results-empty{padding:22px;text-align:center;color:var(--sub);font-weight:700}
   .ticker{flex:none;overflow:hidden;background:linear-gradient(90deg,rgba(255,176,32,.16),rgba(255,176,32,.04));border-bottom:1px solid var(--line);white-space:nowrap}
   .ticker-inner{display:inline-block;padding:7px 0;font-size:13.5px;font-weight:700;animation:tickmove 40s linear infinite;will-change:transform}
   @keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -241,6 +264,14 @@
   <div class="meta" id="metaLine">データを読み込んでいます…</div>
 </header>
 <div class="ticker" id="ticker" style="display:none"><div class="ticker-inner" id="tickerInner"></div></div>
+<div class="results-overlay" id="resultsOverlay" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+  <div class="results-panel">
+    <div class="results-head"><h3 id="resultsTitle">🏁 結果一覧</h3><span class="sum" id="resultsSummary"></span><button type="button" class="results-close" id="resultsCloseBtn">閉じる ✕</button></div>
+    <div class="results-note">🎯＝的中（結果と買い目の直接照合）。行を押すとそのレースの結果へ移動します。厳選・三連単は的中重視／回収重視の両方を表示します。</div>
+    <div class="results-list" id="resultsList"></div>
+  </div>
+</div>
+
 
 <div class="layout">
   <aside class="venues">
@@ -2110,21 +2141,88 @@ function updateHeaderLive(){
   else { a.removeAttribute('href'); a.style.display='none'; }
 }
 // 結果へジャンプ: 現在の場の最新終了レース（無ければ全場の最新終了レース）の結果欄へ飛ぶ
-function jumpToResult(){
-  if(!state.data) return;
-  let best = null;
-  state.data.venues.forEach((v,vi)=>{ v.races.forEach((r,ri)=>{ if(r.result){ const t = r.startTime || ''; if(!best || vi===state.venueIdx && best.vi!==state.venueIdx || (vi===state.venueIdx)===(best.vi===state.venueIdx) && t>=best.t) best={vi,ri,t}; } }); });
-  if(!best){ $('metaLine').textContent = '終了したレースの結果はまだありません。'; return; }
-  state.venueIdx = best.vi; state.raceIdx = best.ri;
+// 結果一覧パネル: 表示中日付の終了レースを一覧し、的中印を結果と買い目の直接照合で付ける (保存フラグは使わない)
+function resNormPuku(c){ const a = Array.isArray(c) ? c : String(c == null ? '' : c).replace(/→/g, '-').split('-'); return a.map(Number).filter(n => Number.isFinite(n)).sort((x, y) => x - y).join('-'); }
+function resNormTan(c){ const a = Array.isArray(c) ? c : String(c == null ? '' : c).replace(/→/g, '-').split('-'); return a.map(Number).filter(n => Number.isFinite(n)).join('-'); }
+function resWinKeys(r){
+  const z = r && r.result; if(!z) return null;
+  const top3 = (Array.isArray(z.top3) && z.top3.length === 3) ? z.top3.map(Number) : null;
+  const puku = top3 ? resNormPuku(top3) : (z.sanrenpuku ? resNormPuku(z.sanrenpuku.combo) : null);
+  const tan = top3 ? resNormTan(top3) : (z.sanrentan ? resNormTan(z.sanrentan.combo) : null);
+  return { top3, puku, tan };
+}
+function resPlanHit(combos, key, norm){ return (Array.isArray(combos) && !!key) ? combos.some(c => norm(c) === key) : null; }
+function resGensenHits(r, wk){
+  const p = (r && r.prediction) || {}; const gp = p.gensenPicks || {};
+  const t = gp.tanOrders;
+  const tanOrders = (typeof gensenTanOrdersOf === 'function') ? gensenTanOrdersOf(p) : ((t && Array.isArray(t.hit) && Array.isArray(t.rec)) ? t : null);
+  if(tanOrders){
+    const sets = (Array.isArray(gp.fukuSets) ? gp.fukuSets : []).map(s => s && s.key).filter(Boolean);
+    return { fuku: sets.length ? resPlanHit(sets, wk.puku, resNormPuku) : null,
+      tanHitMode: resPlanHit(tanOrders.hit, wk.tan, resNormTan),
+      tanRecMode: resPlanHit(tanOrders.rec, wk.tan, resNormTan), v2: true };
+  }
+  if(Array.isArray(gp.fukuSets) && gp.fukuSets.length){
+    const sets = gp.fukuSets.map(s => s && s.key).filter(Boolean);
+    const orders = (p.plansTan && p.plansTan.shoubu) || [];
+    return { fuku: resPlanHit(sets, wk.puku, resNormPuku), tan: orders.length ? resPlanHit(orders, wk.tan, resNormTan) : null };
+  }
+  if(p.tanBasis === 'gensen' && p.plansTan && Array.isArray(p.plansTan.shoubu) && p.plansTan.shoubu.length){
+    const sets = [...new Set(p.plansTan.shoubu.map(o => resNormPuku(o)))];
+    return { fuku: resPlanHit(sets, wk.puku, resNormPuku), tan: resPlanHit(p.plansTan.shoubu, wk.tan, resNormTan) };
+  }
+  return null;
+}
+function resMark(label, hit){
+  if(hit == null) return '<span class="res-mark">' + label + ' —</span>';
+  return '<span class="res-mark ' + (hit ? 'hit' : 'miss') + '">' + label + (hit ? ' 🎯' : ' ×') + '</span>';
+}
+function renderResultsPanel(){
+  const list = $('resultsList'), sum = $('resultsSummary'); if(!list || !sum) return;
+  const d = state.data; const fin = [];
+  if(d) d.venues.forEach((v, vi) => v.races.forEach((r, ri) => { if(r.result) fin.push({ v, r, vi, ri }); }));
+  fin.sort((a, b) => String(a.r.startTime || '').localeCompare(String(b.r.startTime || '')) || a.vi - b.vi || a.r.no - b.r.no);
+  sum.textContent = d ? ((d.date || '') + ' 終了' + fin.length + 'R') : '';
+  if(!fin.length){ list.innerHTML = '<div class="results-empty">まだ結果はありません</div>'; return; }
+  const tiers = [['teppan', '鉄'], ['balance', 'バ'], ['shoubu', '勝']];
+  list.innerHTML = fin.map(({ v, r, vi, ri }) => {
+    const wk = resWinKeys(r); const p = r.prediction || {};
+    const top3 = (wk && wk.top3) ? wk.top3.join('→') : '';
+    const pay = [];
+    if(r.result.sanrenpuku && r.result.sanrenpuku.payout) pay.push('複¥' + Number(r.result.sanrenpuku.payout).toLocaleString());
+    if(r.result.sanrentan && r.result.sanrentan.payout) pay.push('単¥' + Number(r.result.sanrentan.payout).toLocaleString());
+    const pukuMarks = tiers.map(([k, l]) => resMark(l, p.plans ? resPlanHit(p.plans[k], wk && wk.puku, resNormPuku) : null)).join('');
+    const tanMarks = tiers.map(([k, l]) => resMark(l, p.plansTan ? resPlanHit(p.plansTan[k], wk && wk.tan, resNormTan) : null)).join('');
+    const gh = wk ? resGensenHits(r, wk) : null;
+    const gMarks = gh
+      ? '<span class="res-group">厳選</span>' + resMark('複', gh.fuku) + (gh.v2 ? resMark('単・的中重視', gh.tanHitMode) + resMark('単・回収重視', gh.tanRecMode) : resMark('単', gh.tan))
+      : '<span class="res-group">厳選</span><span class="res-mark">—</span>';
+    return '<button type="button" class="res-row" onclick="goToRaceResult(' + vi + ',' + ri + ')">' +
+      '<span class="res-top"><span class="res-venue">' + esc(v.name) + ' ' + r.no + 'R</span>' +
+      (r.startTime ? '<span class="res-pay">' + esc(r.startTime) + '</span>' : '') +
+      '<span class="res-top3">' + esc(top3) + '</span>' +
+      (pay.length ? '<span class="res-pay">' + esc(pay.join(' ／ ')) + '</span>' : '') + '</span>' +
+      '<span class="res-marks"><span class="res-group">三連複</span>' + pukuMarks + '<span class="res-group">三連単</span>' + tanMarks + gMarks + '</span></button>';
+  }).join('');
+}
+function openResultsPanel(){ renderResultsPanel(); const ov = $('resultsOverlay'); if(ov) ov.classList.add('open'); }
+function closeResultsPanel(){ const ov = $('resultsOverlay'); if(ov) ov.classList.remove('open'); }
+function goToRaceResult(vi, ri){
+  closeResultsPanel();
+  state.venueIdx = vi; state.raceIdx = ri;
   renderVenues(); renderRaces(); renderContent(); saveSel();
   const rc = document.getElementById('resultCard');
-  if(rc) rc.scrollIntoView({behavior:'smooth', block:'start'});
+  if(rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+function jumpToResult(){ openResultsPanel(); }
 $('kjSp').addEventListener('click', ()=>setKjMode('sp'));
 $('kjPc').addEventListener('click', ()=>setKjMode('pc'));
 applyKjMode();
 $('fetchBtn').addEventListener('click', fetchData);
 $('jumpResultBtn').addEventListener('click', jumpToResult);
+$('resultsCloseBtn').addEventListener('click', closeResultsPanel);
+$('resultsOverlay').addEventListener('click', e=>{ if(e.target.id === 'resultsOverlay') closeResultsPanel(); });
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeResultsPanel(); });
 $('resultsBtn').addEventListener('click', ()=>updateResults($('dateInput').value || todayStr(), false));
 $('dateInput').addEventListener('change', e=>{ if(e.target.value) load(e.target.value); });
 $('todayBtn').addEventListener('click', ()=>{ const t=todayStr(); $('dateInput').value=t; load(t); });
