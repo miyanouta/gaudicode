@@ -226,6 +226,11 @@
   .results-head .sum{font-size:12px;color:var(--sub);font-weight:700}
   .results-close{margin-left:auto;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer}
   .results-note{padding:8px 14px 2px;font-size:11.5px;color:var(--sub);line-height:1.5}
+  .results-venuebar{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .res-vchip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font:inherit;white-space:nowrap}
+  .res-vchip .n{font-size:10.5px;color:var(--sub);font-weight:700;margin-left:4px}
+  .res-vchip.active{background:var(--accent);border-color:transparent;color:#06121f}
+  .res-vchip.active .n{color:#06121f;opacity:.75}
   .results-list{overflow-y:auto;padding:8px}
   .res-row{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px;color:var(--text);cursor:pointer;font:inherit}
   .res-row:hover{border-color:var(--accent)}
@@ -270,7 +275,8 @@
 <div class="results-overlay" id="resultsOverlay" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
   <div class="results-panel">
     <div class="results-head"><h3 id="resultsTitle">🏁 結果一覧</h3><span class="sum" id="resultsSummary"></span><button type="button" class="results-close" id="resultsCloseBtn">閉じる ✕</button></div>
-    <div class="results-note">🎯＝的中（結果と買い目の直接照合）。行を押すとそのレースの結果へ移動します。厳選・三連単は的中重視／回収重視の両方を表示します。</div>
+    <div class="results-note">🎯＝的中（結果と買い目の直接照合）。行を押すとそのレースの結果へ移動します。厳選・三連単は的中重視／回収重視の両方を表示します。会場チップで絞り込めます。</div>
+    <div class="results-venuebar" id="resultsVenueBar" role="group" aria-label="会場選択"></div>
     <div class="results-list" id="resultsList"></div>
   </div>
 </div>
@@ -2180,8 +2186,10 @@ function resMark(label, hit){
   if(hit == null) return '<span class="res-mark">' + label + ' —</span>';
   return '<span class="res-mark ' + (hit ? 'hit' : 'miss') + '">' + label + (hit ? ' 🎯' : ' ×') + '</span>';
 }
+let resultsVenueFilter = 'all';
+function setResultsVenueFilter(v){ resultsVenueFilter = v; renderResultsPanel(); }
 function renderResultsPanel(){
-  const list = $('resultsList'), sum = $('resultsSummary'); if(!list || !sum) return;
+  const list = $('resultsList'), sum = $('resultsSummary'), bar = $('resultsVenueBar'); if(!list || !sum) return;
   const d = state.data;
   const tiers = [['teppan', '鉄'], ['balance', 'バ'], ['shoubu', '勝']];
   const groups = [];
@@ -2192,8 +2200,8 @@ function renderResultsPanel(){
   });
   const total = groups.reduce((n, g) => n + g.rows.length, 0);
   sum.textContent = d ? ((d.date || '') + ' 終了' + total + 'R（' + groups.length + '会場）') : '';
-  if(!total){ list.innerHTML = '<div class="results-empty">まだ結果はありません</div>'; return; }
-  list.innerHTML = groups.map(g => {
+  if(!total){ if(bar) bar.innerHTML = ''; list.innerHTML = '<div class="results-empty">まだ結果はありません</div>'; return; }
+  const ginfo = groups.map(g => {
     let hitRaces = 0;
     const rowsHtml = g.rows.map(({ v, r, vi, ri }) => {
       const wk = resWinKeys(r); const p = r.prediction || {};
@@ -2218,10 +2226,21 @@ function renderResultsPanel(){
         (pay.length ? '<span class="res-pay">' + esc(pay.join(' ／ ')) + '</span>' : '') + '</span>' +
         '<span class="res-marks"><span class="res-group">三連複</span>' + pukuMarks + '<span class="res-group">三連単</span>' + tanMarks + gMarks + '</span></button>';
     }).join('');
-    return '<div class="res-venue-head"><span class="res-venue-name">' + esc(g.v.name) + '</span><span class="res-venue-sum">終了' + g.rows.length + 'R ・ 的中' + hitRaces + 'R</span></div>' + rowsHtml;
-  }).join('');
+    return { v: g.v, vi: g.vi, count: g.rows.length, hitRaces, rowsHtml };
+  });
+  const totalHits = ginfo.reduce((n, g) => n + g.hitRaces, 0);
+  if(resultsVenueFilter !== 'all' && !ginfo.some(g => g.vi === resultsVenueFilter)) resultsVenueFilter = 'all';
+  if(bar){
+    const chip = (val, label, cnt, hits) => '<button type="button" class="res-vchip' + (resultsVenueFilter === val ? ' active' : '') + '" onclick="setResultsVenueFilter(' + (val === 'all' ? "'all'" : val) + ')">' + esc(label) + '<span class="n">' + cnt + 'R・的中' + hits + '</span></button>';
+    bar.innerHTML = chip('all', '全会場', total, totalHits) + ginfo.map(g => chip(g.vi, g.v.name, g.count, g.hitRaces)).join('');
+  }
+  const visible = resultsVenueFilter === 'all' ? ginfo : ginfo.filter(g => g.vi === resultsVenueFilter);
+  list.innerHTML = visible.map(g =>
+    '<div class="res-venue-head"><span class="res-venue-name">' + esc(g.v.name) + '</span><span class="res-venue-sum">終了' + g.count + 'R ・ 的中' + g.hitRaces + 'R</span></div>' + g.rowsHtml
+  ).join('');
+  list.scrollTop = 0;
 }
-function openResultsPanel(){ renderResultsPanel(); const ov = $('resultsOverlay'); if(ov) ov.classList.add('open'); }
+function openResultsPanel(){ resultsVenueFilter = 'all'; renderResultsPanel(); const ov = $('resultsOverlay'); if(ov) ov.classList.add('open'); }
 function closeResultsPanel(){ const ov = $('resultsOverlay'); if(ov) ov.classList.remove('open'); }
 function goToRaceResult(vi, ri){
   closeResultsPanel();
