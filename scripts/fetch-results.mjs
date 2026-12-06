@@ -210,7 +210,7 @@ async function main() {
           const odds = parseSanrenpukuOdds(oh);
           if (odds) {
             r.odds = odds; r.oddsAt = new Date().toISOString();
-            applyGensenTan(r);
+            applyGensenTan(r, dateStr);
           }
         } catch { /* オッズ更新失敗は無視 */ }
       }

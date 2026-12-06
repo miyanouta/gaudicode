@@ -300,7 +300,283 @@ function buildGensenDOrders(pool, riders, anaNum) {
   const orders = dRanked.slice(0, 12).map((o) => o.order);
   return new Set(orders).size === 12 ? orders : null;
 }
-export function buildGensen(plans, oddsMap, axis = null, riders = null, anaNum = null) {
+// ---- 厳選セット新構造 V2 (2026-12-06 ユーザー承認、2026-12-06 朝生成から) ----
+// opts.gensenV2 のときだけ、方式Dプール4組が完備し、プール外セット
+// (oddsMap 全キーのうちプールに無いもの、オッズ昇順・同点はキー列挙順の
+// 安定ソート) が2組以上あり、関係する選手が riders に揃うレースで:
+//   三連複 F13: fill4([鉄板#1, バランス追加#1, プール外最安,
+//     市場最安4組のうち前3組に含まれない最先]) の4点。fill4 は重複を除き、
+//     不足分をプール外→市場最安4組の順で補充して4点固定。
+//     picks.fukuSets に portion 'teppan'/'balance'/'outside'/'market'
+//     (位置順) で保存する (R1 の fukuSets を置き換える)。
+//   三連単 T10 (的中重視): 拡張5組 (プール4定義順＋プール外最安) の
+//     全順列 (各組 [abc,acb,bac,bca,cab,cba] の生成順) を R2キー辞書式
+//     降順 (同点は生成順を保つ安定ソート) で並べた上位12点。
+//   三連単 T16 (回収重視): 拡張6組 (プール4＋プール外最安2組) で同様に
+//     上位12点。
+//   picks.gensenV2=true、picks.tanOrders={hit:T10, rec:T16} を保存し、
+//   buildGensen の戻り orders は T10 (plansTan.shoubu は的中重視)。
+//   既存フィールド (set1/set2/set3/selectedPortion/method:'D'/sets) は保持。
+// 条件を満たさない場合は現行方式 (方式D＋R1、または従来フォールバック)
+// に落とし、picks.fallback='gensen-v2-odds-insufficient' を残す。
+// 現行方式自体が作れない場合は従来どおり null。
+// 定義は測定スクリプト theory-set/keirin-gensen-narrowing-20261206/
+// measure-structure.mjs の F13/T10/T16 と完全一致。測定 (凍結
+// 2026-11-09〜12-04、プール4完備1,908レース): F13 的中57.3%・回収75.0% /
+// T10 40.4%・74.7% / T16 39.3%・75.4%。
+const gensenPerms = ([a, b, c]) => [[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]];
+function topOrdersR2(sets, riders) {
+  const r2 = new Map(riders.map((r) => [r.num, gensenR2Key(r)]));
+  return sets.flatMap((k) => gensenPerms(k.split('-').map(Number)))
+    .sort((x, y) => {
+      for (let i = 0; i < 3; i++) { const d = r2.get(y[i]) - r2.get(x[i]); if (d !== 0) return d; }
+      return 0;
+    })
+    .slice(0, 12).map((o) => o.join('→'));
+}
+// ---- UT2 (2026-12-06 ユーザー承認、2026-12-07 朝生成から) ----
+// 厳選・三連単 T10 (的中重視) の改良。シミュレーション和集合が5人以下
+// のレースだけ、拡張5組の R2 順位上位12点のうちシミュレーション想定
+// 上位の順序 (完全一致) でない下位順列を、13〜24位の完全一致順列と
+// 最大4点まで入れ替える。和集合6人以上・シミュレーション取得不可は
+// 現行 T10 のまま。T16 (回収重視) には入れない。12点固定。
+// 定義は測定スクリプト theory-set/keirin-gensen-sim-narrowing-20261206/
+// measure.mjs の UT2 (boostExact) と完全一致。測定 (凍結 2026-11-09〜
+// 12-04、1,908レース): T10 的中40.36%・回収74.73% → UT2 40.78%・
+// 76.96% (最大除外73.27→75.50%、前後半とも両指標アップ)。発火は
+// 和集合≤5 のうち完全一致順列が13〜24位にあるレース (測定では584R)。
+// シミュレーションは表示側 scenarioSim と同一ロジックの複製
+// (fetch-and-build.mjs / apply-correction.mjs の複製とも同一)。生成時点
+// の riders + lineup だけで計算でき、朝生成時に確定する。
+function gensenScenarioSim(race){
+  const rs = race.riders || [];
+  if(rs.length < 3 || !(race.lineup || []).length) return null;
+  const byNum = {}; rs.forEach(x => { byNum[x.num] = x; });
+  let top = null;
+  rs.forEach(x => { if(!top || (x.tokuten || 0) > (top.tokuten || 0)) top = x; });
+  if(!top) return null;
+  let line = null;
+  (race.lineup || []).forEach(L => { if(!line && L.includes(top.num)) line = L; });
+  if(!line) line = [top.num];
+  const lead = byNum[line[0]];
+  if(!lead) return null;
+  const ban = line.length >= 2 ? byNum[line[1]] : null;
+  const third = line.length >= 3 ? byNum[line[2]] : null;
+  const atk = (lead.nige || 0) + (lead.makuri || 0);
+  const sashi = ban ? (ban.sashi || 0) : 0;
+  let rivLine = null, riv = 0;
+  (race.lineup || []).forEach(L => {
+    if(L === line) return;
+    const x = byNum[L[0]]; if(!x) return;
+    const a = (x.nige || 0) + (x.makuri || 0);
+    if(rivLine === null || a > riv){ riv = a; rivLine = L; }
+  });
+  // 別線のライン構成 (D/E の軸選出に使う)。mainEntry は本線グループそのもの。
+  const grpPairs = (race.lineup || []).map(L => ({ raw: L, nums: L.filter(n => byNum[n]) })).filter(x => x.nums.length);
+  const mainEntry = grpPairs.find(x => x.raw === line) || grpPairs.find(x => x.nums.includes(line[0]));
+  const nonMainGrps = grpPairs.filter(x => x !== mainEntry).map(x => x.nums);
+  const bestByNum = (cands, fn) => {
+    let best = null, bv = -Infinity;
+    for(const n of cands){ const x = byNum[n]; if(!x) continue; const v = fn(x); if(v > bv || (v === bv && best != null && (x.tokuten || 0) > (byNum[best].tokuten || 0))){ bv = v; best = n; } }
+    return best;
+  };
+  // D軸 = 別線の番手のうち差し回数最上位 (タイは得点)。E軸 = 別線の先頭・単騎のうち捲り回数最上位 (タイは逃+捲、次いで得点)。
+  let dAxis = null, dGrp = null;
+  {
+    const bans = nonMainGrps.filter(g => g.length >= 2).map(g => g[1]);
+    if(bans.length){
+      dAxis = bestByNum(bans, x => (x.sashi || 0) * 1000 + (x.tokuten || 0));
+      dGrp = nonMainGrps.find(g => g[1] === dAxis) || null;
+    }
+  }
+  let eAxis = null, eGrp = null;
+  {
+    const leaders = nonMainGrps.map(g => g[0]);
+    if(leaders.length){
+      eAxis = bestByNum(leaders, x => (x.makuri || 0) * 100000 + ((x.nige || 0) + (x.makuri || 0)) * 100 + (x.tokuten || 0));
+      eGrp = nonMainGrps.find(g => g[0] === eAxis) || null;
+    }
+  }
+  const dLeadAtk = dGrp ? ((byNum[dGrp[0]] || {}).nige || 0) + ((byNum[dGrp[0]] || {}).makuri || 0) : null;
+  const eMakuri = eAxis != null ? (byNum[eAxis].makuri || 0) : null;
+  let A = 35.1, B = 19.4, C = 15.1, D = 12.4, E = 18.0;
+  if(atk <= 2){ A *= 0.55; E *= 1.55; }
+  else if(atk <= 4){ A *= 0.80; }
+  else if(atk <= 6){ A *= 0.85; }
+  else { A *= 1.20; E *= 0.80; }
+  if(!ban){ B = 0; }
+  else if(sashi >= 4){ B *= 1.30; A *= 0.92; }
+  else if(sashi <= 1){ B *= 0.95; }
+  if(riv <= 2){ A *= 1.25; C *= 0.50; }
+  else if(riv <= 4){ A *= 1.10; C *= 0.90; }
+  else if(riv <= 6){ C *= 0.95; }
+  else { A *= 0.90; C *= 1.15; }
+  if(dAxis == null){ D = 0; }
+  else if(dLeadAtk != null){
+    if(dLeadAtk >= 3 && dLeadAtk <= 6) D *= 1.15;
+    else if(dLeadAtk >= 7) D *= 1.10;
+    else D *= 0.95;
+  }
+  if(eAxis == null){ E = 0; }
+  else if(eMakuri != null){
+    if(eMakuri <= 1) E *= 0.85;
+    else if(eMakuri <= 3) E *= 1.15;
+  }
+  const tot = A + B + C + D + E;
+  const raw = [A / tot * 100, B / tot * 100, C / tot * 100, D / tot * 100, E / tot * 100];
+  const pct = raw.map(v => Math.floor(v));
+  let rest = 100 - pct.reduce((a, b) => a + b, 0);
+  raw.map((v, i) => [v - pct[i], i]).sort((a, b) => b[0] - a[0]).forEach(([ , i]) => { if(rest > 0){ pct[i]++; rest--; } });
+  // 想定上位と隊列
+  // 選出ルールは 2026-11-23 の測定 (968レース) で最良だった組み合わせ:
+  //   A = 本線の先頭・番手 + 3人目は別線のR2最上位 (完全一致 28.6%→37.2%、前半/後半とも改善)
+  //   B = 従来どおり (番手・3番手・先頭)
+  //   C = 対抗ラインの並び順3人
+  // R2キー = 得点 + 脚質点 (逃5・両3・追1)×0.5 + ギア補正 (3.93以上で+1.0)
+  const inLine = new Set(line);
+  const byTk = rs.slice().sort((a, b) => (b.tokuten || 0) - (a.tokuten || 0)).map(x => x.num);
+  const fill = arr => {
+    const out = [];
+    arr.forEach(n => { if(n != null && byNum[n] && !out.includes(n)) out.push(n); });
+    for(const n of byTk){ if(out.length >= 3) break; if(!out.includes(n)) out.push(n); }
+    return out.slice(0, 3);
+  };
+  const SCEN_STYLE_PTS = { '逃': 5, '両': 3, '追': 1 };
+  const r2Of = x => (x.tokuten || 0) + (SCEN_STYLE_PTS[x.style] || 0) * 0.5 + ((x.gear != null && x.gear >= 3.93) ? 1.0 : 0);
+  const byR2 = rs.slice().sort((a, b) => r2Of(b) - r2Of(a) || (b.tokuten || 0) - (a.tokuten || 0) || a.num - b.num).map(x => x.num);
+  const byTkN = rs.slice().sort((a, b) => (b.tokuten || 0) - (a.tokuten || 0) || a.num - b.num).map(x => x.num);
+  const fillBy = (seeds, sortedNums) => {
+    const out = [];
+    seeds.forEach(n => { if(n != null && byNum[n] && !out.includes(n)) out.push(n); });
+    for(const n of sortedNums){ if(out.length >= 3) break; if(!out.includes(n)) out.push(n); }
+    return out.slice(0, 3);
+  };
+  const lineNums = line.filter(n => byNum[n]);
+  const outByR2 = byR2.filter(n => !lineNums.includes(n));
+  const topA = fillBy([lineNums[0], lineNums[1], outByR2[0]], byR2);
+  const topB = ban ? fill([line[1], line[2] != null ? line[2] : line[0], line[0]]) : null;
+  const rivLead = rivLine ? rivLine[0] : null;
+  const topC = rivLine
+    ? fillBy([rivLine[0], rivLine[1], rivLine[2]], byTkN)
+    : fill([byTk.find(n => !inLine.has(n)), line[0], line[1]]);
+  // D = 別線の差し最上位の番手 + そのラインの先頭 + 本線先頭 (補充は得点順)
+  // E = 別線の捲り最上位の先頭・単騎 + その番手 (いれば) + 本線先頭 (補充はR2順)
+  // D/E とも 2026-11-23 の測定 (968レース) で追加効果を確認: 完全一致 37.2%→43.0%、勝者入り 90.9%→95.5%
+  // D/E フォールバック (想定上位・隊列図の表示専用。%モデルには使わない):
+  //   D: 別線に番手のいるラインが無い場合、別線の単騎で差し最上位を軸にする (C のフォールバックと同方針)
+  //   E: 別線グループが無い場合、本線以外の選手で捲り最上位を軸にする
+  //   それでも軸が無い場合 (全員が本線の1ラインのみ等) は null のまま (説明文のみ)。
+  let dTopAxis = dAxis, dTopGrp = dGrp, dFallback = false;
+  if(dTopAxis == null){
+    const restNums = nonMainGrps.flat();
+    if(restNums.length){
+      dTopAxis = bestByNum(restNums, x => (x.sashi || 0) * 1000 + (x.tokuten || 0));
+      dTopGrp = nonMainGrps.find(g => g.includes(dTopAxis)) || null;
+      dFallback = dTopAxis != null;
+    }
+  }
+  let eTopAxis = eAxis, eTopGrp = eGrp, eFallback = false;
+  if(eTopAxis == null){
+    const restNums = rs.filter(x => !inLine.has(x.num)).map(x => x.num);
+    if(restNums.length){
+      eTopAxis = bestByNum(restNums, x => (x.makuri || 0) * 100000 + ((x.nige || 0) + (x.makuri || 0)) * 100 + (x.tokuten || 0));
+      eTopGrp = null;
+      eFallback = eTopAxis != null;
+    }
+  }
+  const topD = dTopAxis != null ? fillBy([dTopAxis, dTopGrp && dTopGrp[0] !== dTopAxis ? dTopGrp[0] : null, lineNums[0]], byTkN) : null;
+  const topE = eTopAxis != null ? fillBy([eTopAxis, eTopGrp ? eTopGrp[1] : null, lineNums[0]], byR2) : null;
+  const others = (race.lineup || []).filter(L => L !== line);
+  const atkOf = L => { const x = byNum[L[0]]; return x ? (x.nige || 0) + (x.makuri || 0) : 0; };
+  const midOrder = line.concat(others.slice().sort((a, b) => atkOf(b) - atkOf(a)).flat());
+  const startOrder = (race.lineup || []).flat().filter(n => byNum[n]);
+  const goalOrder = t => t.concat(midOrder.filter(n => !t.includes(n)));
+  const finA = midOrder.slice();
+  const finB = topB ? goalOrder(topB) : midOrder.slice();
+  const finC = rivLead != null ? [rivLead].concat(midOrder.filter(n => n !== rivLead)) : midOrder.slice();
+  const finD = topD ? goalOrder(topD) : midOrder.slice();
+  const finE = eTopAxis != null ? [eTopAxis].concat(midOrder.filter(n => n !== eTopAxis)) : midOrder.slice();
+  return { line, lead, ban, third, atk, sashi, riv, rivLine, rivLead, pct, topA, topB, topC, topD, topE,
+           dAxis, eAxis, dGrp, eGrp, dAxisTop: dTopAxis, dGrpTop: dTopGrp, dFallback, eAxisTop: eTopAxis, eFallback,
+           startOrder, midOrder, finA, finB, finC, finD, finE, goalA: goalOrder(topA), goalB: finB, goalC: goalOrder(topC),
+           goalD: topD ? goalOrder(topD) : midOrder.slice(), goalE: topE ? goalOrder(topE) : midOrder.slice() };
+}
+
+function gensenSimTops(riders, lineup) {
+  try {
+    const s = gensenScenarioSim({ riders, lineup });
+    if (!s) return null;
+    const tops = [s.topA, s.topB, s.topC, s.topD, s.topE].filter((t) => t && t.length === 3);
+    return tops.length ? tops : null;
+  } catch { return null; }
+}
+function rankedOrdersR2(sets, riders) {
+  const r2 = new Map(riders.map((r) => [r.num, gensenR2Key(r)]));
+  return sets.flatMap((k) => gensenPerms(k.split('-').map(Number)))
+    .sort((x, y) => {
+      for (let i = 0; i < 3; i++) { const d = r2.get(y[i]) - r2.get(x[i]); if (d !== 0) return d; }
+      return 0;
+    });
+}
+function applyUt2(exp5, riders, lineup) {
+  const tops = gensenSimTops(riders, lineup);
+  if (!tops) return { applied: false, swaps: 0, unionSize: null, orders: null };
+  const union = new Set(tops.flat());
+  if (union.size > 5) return { applied: false, swaps: 0, unionSize: union.size, orders: null };
+  const ordered = new Set(tops.map((t) => t.join('→')));
+  const ordExact = (o) => ordered.has(o.join('→'));
+  const ranked = rankedOrdersR2(exp5, riders);
+  const out = ranked.slice(0, 12);
+  const rest = ranked.slice(12, 24).filter(ordExact);
+  let swaps = 0;
+  for (let i = 11; i >= 0 && swaps < rest.length && swaps < 4; i--) {
+    if (!ordExact(out[i])) { out[i] = rest[swaps++]; }
+  }
+  return { applied: swaps > 0, swaps, unionSize: union.size, orders: out.map((o) => o.join('→')) };
+}
+function buildGensenV2(pool, oddsMap, riders, opts = {}) {
+  if (pool.length !== 4 || !Array.isArray(riders) || !riders.length) return null;
+  const poolKeys = pool.map((s) => s.key);
+  if (new Set(poolKeys).size !== 4) return null;
+  const poolSet = new Set(poolKeys);
+  const outside = Object.keys(oddsMap).filter((k) => !poolSet.has(k) && oddsMap[k] != null)
+    .sort((a, b) => oddsMap[a] - oddsMap[b]);
+  if (outside.length < 2) return null;
+  const marketPool = Object.keys(oddsMap).filter((k) => oddsMap[k] != null)
+    .sort((a, b) => oddsMap[a] - oddsMap[b]).slice(0, 4);
+  const fill4 = (list) => {
+    const out = [...new Set(list.filter(Boolean))];
+    for (const c of [...outside, ...marketPool]) { if (out.length >= 4) break; if (!out.includes(c)) out.push(c); }
+    return out.slice(0, 4);
+  };
+  const fukuKeys = fill4([poolKeys[0], poolKeys[2], outside[0],
+    marketPool.find((k) => ![poolKeys[0], poolKeys[2], outside[0]].includes(k))]);
+  if (fukuKeys.length !== 4) return null;
+  const exp5 = [...poolKeys, outside[0]];
+  const exp6 = [...exp5, outside[1]];
+  // 関係する全セットの選手が riders に揃っていること (不正なキーも不可)
+  const riderNums = new Set(riders.map((r) => r.num));
+  for (const k of [...fukuKeys, ...exp6]) {
+    const ns = k.split('-').map(Number);
+    if (ns.length !== 3 || new Set(ns).size !== 3 || ns.some((n) => !riderNums.has(n))) return null;
+  }
+  let hit = topOrdersR2(exp5, riders);
+  const rec = topOrdersR2(exp6, riders);
+  if (hit.length !== 12 || rec.length !== 12) return null;
+  // UT2: T10 (hit) だけを改良する。発火しないレースは hit が現行と同一。
+  let ut2 = null;
+  if (opts && opts.ut2) {
+    const u = applyUt2(exp5, riders, opts.lineup || null);
+    if (u.orders && u.orders.length === 12 && new Set(u.orders).size === 12) hit = u.orders;
+    ut2 = { applied: u.applied, swaps: u.swaps, unionSize: u.unionSize };
+  }
+  const portions = ['teppan', 'balance', 'outside', 'market'];
+  return {
+    fukuSets: fukuKeys.map((key, i) => ({ key, portion: portions[i] })),
+    hit, rec, ut2,
+  };
+}
+export function buildGensen(plans, oddsMap, axis = null, riders = null, anaNum = null, opts = {}) {
   if (!plans || !oddsMap) return null;
   const tep = [...new Set((plans.teppan || []).map(norm))];
   const tepSet = new Set(tep);
@@ -322,17 +598,47 @@ export function buildGensen(plans, oddsMap, axis = null, riders = null, anaNum =
   ];
   const pool = [];
   defs.forEach((d, i) => { if (d.key != null) pool.push({ key: d.key, portion: d.portion, odds: oddsMap[d.key], defIdx: i }); });
+  const gensenV2 = !!(opts && opts.gensenV2);
   const dOrders = buildGensenDOrders(pool, riders, anaNum);
   if (dOrders) {
-    return {
-      orders: dOrders,
-      picks: {
-        set1: tepSorted.length ? tepSorted[0] : null,
-        set2: balAddSorted.length ? balAddSorted[0] : null,
-        set3: null, selectedPortion: 'teppan', method: 'D',
-        sets: pool.map((s) => ({ key: s.key, portion: s.portion })),
-      },
+    const picks = {
+      set1: tepSorted.length ? tepSorted[0] : null,
+      set2: balAddSorted.length ? balAddSorted[0] : null,
+      set3: null, selectedPortion: 'teppan', method: 'D',
+      sets: pool.map((s) => ({ key: s.key, portion: s.portion })),
     };
+    // 厳選セット新構造 V2 (上記 buildGensenV2 参照)。成立すれば三連複は
+    // F13、三連単は T10 (orders) ＋ T16 (tanOrders.rec) になる。
+    // 不成立なら現行方式 (方式D＋R1) のまま fallback を残す。
+    if (gensenV2) {
+      const v2 = buildGensenV2(pool, oddsMap, riders, { ut2: !!(opts && opts.ut2), lineup: opts ? opts.lineup : null });
+      if (v2) {
+        picks.fukuSets = v2.fukuSets;
+        picks.gensenV2 = true;
+        picks.tanOrders = { hit: v2.hit, rec: v2.rec };
+        if (v2.ut2) picks.ut2 = v2.ut2;
+        return { orders: v2.hit, picks };
+      }
+      picks.fallback = 'gensen-v2-odds-insufficient';
+    }
+    // 厳選・三連複 R1 (2026-12-03 採用、2026-12-04 朝生成から。opts.fukuR1
+    // のときだけ保存): 三連複専用セット fukuSets。プール4セットの4枠目
+    // (勝負追加#1) を「プール外で三連複オッズ最安のセット」に差し替える。
+    // 定義は測定 (theory-set/keirin-gensen-fuku4-20261202/measure-slots.mjs)
+    // と同一: oddsMap の全キーのうちプールに無いものをオッズ昇順 (同点は
+    // キー列挙順 = 安定ソート) に並べた先頭。候補が無い場合はプールのまま。
+    // 方式Dプール (sets) と三連単の並び (orders) は一切変更しない。
+    // 測定 (凍結 2026-11-09〜12-01、1,701レース): 的中53.5%・回収74.6%
+    // (現行のプールそのまま 49.2%・72.6%)。
+    if (opts && opts.fukuR1 && pool.length === 4) {
+      const poolKeys = new Set(pool.map((s) => s.key));
+      const outside = Object.keys(oddsMap).filter((k) => !poolKeys.has(k) && oddsMap[k] != null)
+        .sort((a, b) => oddsMap[a] - oddsMap[b]);
+      const fukuSets = pool.map((s) => ({ key: s.key, portion: s.portion }));
+      if (outside.length) fukuSets[3] = { key: outside[0], portion: 'outside' };
+      picks.fukuSets = fukuSets;
+    }
+    return { orders: dOrders, picks };
   }
   // フォールバック: 従来ルール (鉄板#1＋バランス追加#1)
   const set1 = tepSorted.length ? tepSorted[0] : null;
@@ -341,7 +647,9 @@ export function buildGensen(plans, oddsMap, axis = null, riders = null, anaNum =
   const out = [];
   for (const s of [set1, set2]) for (const t of expandGensenSet(s)) if (!out.includes(t)) out.push(t);
   if (!out.length) return null;
-  return { orders: out, picks: { set1, set2, set3: null, selectedPortion: 'teppan' } };
+  const picks = { set1, set2, set3: null, selectedPortion: 'teppan' };
+  if (gensenV2) picks.fallback = 'gensen-v2-odds-insufficient';
+  return { orders: out, picks };
 }
 export function buildGensenTanShoubu(plans, oddsMap, axis = null) {
   const g = buildGensen(plans, oddsMap, axis);
@@ -359,10 +667,30 @@ export function buildGensenTanShoubu(plans, oddsMap, axis = null) {
 // カードが消えてしまっていた。ピックを構築時点の値で保存しておけば、
 // その後のオッズ差し替えや再保存でカードが消えることはない。
 // gensenPicks は追加フィールドであり、plansTan の内容は従来と同一。
-export function applyGensenTan(race) {
+// 2026-12-04 朝生成からは picks に三連複専用セット fukuSets (R1) も
+// 加わる。表示側は fukuSets があるレースだけそれを使い、無いレース
+// (2026-12-03 以前) は従来どおり sets (プール4セット) で描画する。
+// 2026-12-06 朝生成からは厳選セット新構造 V2 (上記 buildGensenV2):
+// fukuSets は F13、plansTan.shoubu は T10、picks.tanOrders={hit,rec} と
+// picks.gensenV2=true が加わる。V2 不成立時は現行方式＋picks.fallback。
+// 厳選・三連複 R1 の有効化日 (朝生成の対象日がこの日付以降のときだけ
+// fukuSets を保存する)。2026-12-03 の朝生成には絶対に入れないための
+// 日付ゲートで、呼び出し側は対象日の日付文字列 (YYYY-MM-DD) を渡す。
+const GENSEN_FUKU_R1_FROM = '2026-12-04';
+// 厳選セット新構造 V2 の有効化日 (朝生成の対象日がこの日付以降のときだけ
+// gensenV2 を渡す。fukuR1 も従来どおり併せて渡し、V2 不成立時の
+// フォールバックは方式D＋R1 になる)。
+const GENSEN_V2_FROM = '2026-12-06';
+// UT2 の有効化日 (朝生成の対象日がこの日付以降のときだけ ut2 を渡す。
+// 2026-12-06 の朝生成には絶対に入れないための日付ゲート)。
+const GENSEN_UT2_FROM = '2026-12-07';
+export function applyGensenTan(race, dateStr = null) {
   const p = race && race.prediction;
   if (!p || !p.plans || !p.plansTan) return false;
-  const g = buildGensen(p.plans, race.odds, axisPairOf(race), race.riders, p.ana ? p.ana.num : null);
+  const fukuR1 = typeof dateStr === 'string' && dateStr >= GENSEN_FUKU_R1_FROM;
+  const gensenV2 = typeof dateStr === 'string' && dateStr >= GENSEN_V2_FROM;
+  const ut2 = typeof dateStr === 'string' && dateStr >= GENSEN_UT2_FROM;
+  const g = buildGensen(p.plans, race.odds, axisPairOf(race), race.riders, p.ana ? p.ana.num : null, { fukuR1, gensenV2, ut2, lineup: race.lineup || null });
   if (!g) return false;
   p.plansTan.shoubu = g.orders;
   p.tanBasis = 'gensen';
