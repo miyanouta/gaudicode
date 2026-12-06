@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "generatedAt": "2026-12-05T22:02:58.317Z",
+  "generatedAt": "2026-12-06T02:46:03.700Z",
   "source": "楽天Kドリームス",
   "venues": [
     {
@@ -26267,7 +26267,7 @@
               "sashi": 3,
               "mark": 1,
               "gaudiMark": "▲",
-              "gscore": 11.26
+              "gscore": 10.64
             },
             {
               "waku": 2,
@@ -26287,7 +26287,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 8.91
+              "gscore": 7.9
             },
             {
               "waku": 3,
@@ -26307,7 +26307,7 @@
               "sashi": 1,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 6.86
+              "gscore": 21.1
             },
             {
               "waku": 4,
@@ -26327,27 +26327,7 @@
               "sashi": 0,
               "mark": 3,
               "gaudiMark": "○",
-              "gscore": 6.37
-            },
-            {
-              "waku": 5,
-              "num": 5,
-              "name": "渡辺 ゆかり",
-              "pref": "山 梨",
-              "age": 45,
-              "term": 102,
-              "class": "L1",
-              "style": "追",
-              "tokuten": 46.77,
-              "gear": 3.71,
-              "s": 1,
-              "b": 0,
-              "nige": 0,
-              "makuri": 0,
-              "sashi": 0,
-              "mark": 0,
-              "gaudiMark": "△",
-              "gscore": 9.68
+              "gscore": 5.8
             },
             {
               "waku": 6,
@@ -26366,8 +26346,8 @@
               "makuri": 3,
               "sashi": 0,
               "mark": 6,
-              "gaudiMark": "◎",
-              "gscore": 10.66
+              "gscore": 10.26,
+              "gaudiMark": "◎"
             },
             {
               "waku": 7,
@@ -26387,7 +26367,7 @@
               "sashi": 3,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 10.49
+              "gscore": 14.73
             }
           ],
           "lineup": [
@@ -32970,9 +32950,15 @@
     }
   ],
   "quality": {
-    "errors": [],
+    "errors": [
+      "高知6R: balanceに不正な買い目 1-6-5",
+      "高知6R: balanceに不正な買い目 1-7-5",
+      "高知6R: shoubuに不正な買い目 1-6-5",
+      "高知6R: shoubuに不正な買い目 1-7-5",
+      "高知6R: 三連単balanceに不正な買い目 1→6→5",
+      "高知6R: 三連単balanceに不正な買い目 1→5→6"
+    ],
     "warnings": 0,
-    "checkedAt": "2026-12-05T22:02:58.337Z"
-  },
-  "resultsUpdatedAt": "2026-12-06T02:15:11.501Z"
+    "checkedAt": "2026-12-06T02:46:03.723Z"
+  }
 }
