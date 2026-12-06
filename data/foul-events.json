@@ -1,0 +1,149 @@
+{
+  "updatedAt": "2026-12-06T08:41:32.061Z",
+  "note": "失格(失)・落車(落)イベントの日次蓄積。期は当日出走表で照合済み。表示専用 (予想には不使用)。直近6ヶ月分を保持。",
+  "events": [
+    {
+      "date": "2026-12-05",
+      "venueSlug": "beppu",
+      "venue": "別府",
+      "raceNo": 7,
+      "num": 4,
+      "rank": "落",
+      "reason": "",
+      "name": "原田 亮太",
+      "term": 115
+    },
+    {
+      "date": "2026-12-05",
+      "venueSlug": "beppu",
+      "venue": "別府",
+      "raceNo": 7,
+      "num": 5,
+      "rank": "落",
+      "reason": "",
+      "name": "嶋田 誠也",
+      "term": 109
+    },
+    {
+      "date": "2026-12-05",
+      "venueSlug": "beppu",
+      "venue": "別府",
+      "raceNo": 7,
+      "num": 3,
+      "rank": "失",
+      "reason": "蛇行し失格",
+      "name": "横関 裕樹",
+      "term": 99
+    },
+    {
+      "date": "2026-12-05",
+      "venueSlug": "seibuen",
+      "venue": "西武園",
+      "raceNo": 6,
+      "num": 3,
+      "rank": "落",
+      "reason": "",
+      "name": "西村 行貴",
+      "term": 92
+    },
+    {
+      "date": "2026-12-05",
+      "venueSlug": "seibuen",
+      "venue": "西武園",
+      "raceNo": 6,
+      "num": 5,
+      "rank": "落",
+      "reason": "",
+      "name": "山本 奨",
+      "term": 94
+    },
+    {
+      "date": "2026-12-05",
+      "venueSlug": "toride",
+      "venue": "取手",
+      "raceNo": 5,
+      "num": 1,
+      "rank": "落",
+      "reason": "",
+      "name": "連佛 康浩",
+      "term": 93
+    },
+    {
+      "date": "2026-12-05",
+      "venueSlug": "toride",
+      "venue": "取手",
+      "raceNo": 5,
+      "num": 3,
+      "rank": "落",
+      "reason": "",
+      "name": "吉永 好宏",
+      "term": 80
+    },
+    {
+      "date": "2026-12-06",
+      "venueSlug": "beppu",
+      "venue": "別府",
+      "raceNo": 8,
+      "num": 2,
+      "rank": "落",
+      "reason": "",
+      "name": "山田 庸平",
+      "term": 94
+    },
+    {
+      "date": "2026-12-06",
+      "venueSlug": "beppu",
+      "venue": "別府",
+      "raceNo": 8,
+      "num": 4,
+      "rank": "落",
+      "reason": "",
+      "name": "甲斐 俊祐",
+      "term": 121
+    },
+    {
+      "date": "2026-12-06",
+      "venueSlug": "beppu",
+      "venue": "別府",
+      "raceNo": 9,
+      "num": 9,
+      "rank": "失",
+      "reason": "",
+      "name": "柏野 智典",
+      "term": 88
+    },
+    {
+      "date": "2026-12-06",
+      "venueSlug": "tamano",
+      "venue": "玉野",
+      "raceNo": 4,
+      "num": 6,
+      "rank": "失",
+      "reason": "",
+      "name": "高尾 剛文",
+      "term": 66
+    },
+    {
+      "date": "2026-12-06",
+      "venueSlug": "wakayama",
+      "venue": "和歌山",
+      "raceNo": 7,
+      "num": 5,
+      "rank": "失",
+      "reason": "",
+      "name": "高久保 雄介",
+      "term": 100
+    }
+  ],
+  "unresolved": [],
+  "scanned": {
+    "2026-12-05": {
+      "races": 82,
+      "at": "2026-12-06T08:41:31.978Z"
+    },
+    "2026-12-06": {
+      "races": 46,
+      "at": "2026-12-06T08:41:32.061Z"
+    }
+  }
+}

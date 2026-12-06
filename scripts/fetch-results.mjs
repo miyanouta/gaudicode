@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { parseSanrenpukuOdds, applyGensenTan } from './odds-lib.mjs';
+import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -154,6 +155,11 @@ async function main() {
   const byKey = new Map(links.map((l) => [`${l.venueSlug}:${l.raceNo}`, l]));
 
   let updated = 0, pending = 0, failed = 0;
+  // 失格・落車イベントの蓄積 (表示専用)。結果取得のついでに全着順表から
+  // 抜き出し、期は当日出走表で照合する。失敗しても結果取得は止めない。
+  const foulEvents = [];
+  const foulUnresolved = [];
+  let foulScanned = 0;
   for (const v of data.venues) {
     for (const r of v.races) {
       const link = byKey.get(`${v.id}:${r.no}`);
@@ -167,6 +173,12 @@ async function main() {
           r.result = { ...result, hits: evaluate(r, result) };
           updated++;
         }
+        try {
+          const fe = extractFoulEvents(html, dateStr, v, r);
+          if (fe.scanned) foulScanned++;
+          foulEvents.push(...fe.events);
+          foulUnresolved.push(...fe.unresolved);
+        } catch { /* 失格蓄積の失敗は無視 (結果の記録自体は済んでいる) */ }
       } catch (e) {
         failed++;
         console.log(`[results] ${v.id} ${r.no}R 取得失敗: ${e.message || e}`);
@@ -208,6 +220,12 @@ async function main() {
   data.resultsUpdatedAt = new Date().toISOString();
   fs.writeFileSync(dataPath, JSON.stringify(data, null, 2), 'utf8');
   console.log(`[done] 結果を記録: ${updated}レース / 未確定: ${pending} / 失敗: ${failed}`);
+  try {
+    const m = mergeFoulEventsFile(path.join(ROOT, 'data'), dateStr, foulEvents, foulUnresolved, foulScanned);
+    console.log(`[foul] 失格・落車イベント蓄積: 追加${m.added}件 / 累計${m.total}件 / 照合不可${m.unresolved}件 (走査${foulScanned}レース)`);
+  } catch (e) {
+    console.log(`[foul] 蓄積に失敗 (結果取得には影響なし): ${e.message || e}`);
+  }
 }
 
 main().catch((e) => { console.error('[fatal]', e); process.exit(1); });
