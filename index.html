@@ -1211,7 +1211,7 @@ function renderContent(){
   const ymd = (state.data.date || '').replace(/-/g, '');
   let vid = '';
   const lu = liveUrl(v);
-  if(lu && state.data.date === todayStrJST()) vid += '<a class="vid-btn live" target="_blank" rel="noopener" href="' + lu + '">📺 ライブ映像</a>';
+  if(lu && !r.result && state.data.date === todayStrJST()) vid += '<a class="vid-btn live" target="_blank" rel="noopener" href="' + lu + '">📺 ライブ映像</a>';
   if(r.voteUrl && !r.result){ vid += '<a class="vid-btn buy-btn" target="_blank" rel="noopener" data-vote="' + KJ_TOP_URL + '" href="' + kjUrl(KJ_TOP_URL) + '">KEIRIN.JPで買う</a>'; }
   if(v.cd && v.gradeCd && r.result) vid += '<a class="vid-btn" target="_blank" rel="noopener" href="https://keirin.kdreams.jp/stadium/digest/?kyogijoCd=' + v.cd + '&kaisaiDate=' + ymd + '&gradeCd=' + v.gradeCd + '&raceNo=' + r.no + '">🎬 ダイジェスト</a>';
   const dispSplit = displayRecommendSplit(r);
@@ -2098,6 +2098,13 @@ async function fetchData(){
 function updateHeaderLive(){
   const a = $('liveBtn'); if(!a) return;
   const v = state.data && state.data.venues[state.venueIdx];
+  const r = v && v.races[state.raceIdx];
+  const ymd = state.data ? (state.data.date || '').replace(/-/g, '') : '';
+  if(v && r && r.result && v.cd && v.gradeCd){
+    a.href = 'https://keirin.kdreams.jp/stadium/digest/?kyogijoCd=' + v.cd + '&kaisaiDate=' + ymd + '&gradeCd=' + v.gradeCd + '&raceNo=' + r.no;
+    a.style.display=''; a.textContent = '🎬 ダイジェスト（' + v.name + ' ' + r.no + 'R）';
+    return;
+  }
   const lu = v ? liveUrl(v) : '';
   if(lu && state.data.date === todayStrJST()){ a.href = lu; a.style.display=''; a.textContent = '📺 ライブ映像（' + v.name + '）'; }
   else { a.removeAttribute('href'); a.style.display='none'; }
