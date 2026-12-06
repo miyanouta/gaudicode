@@ -534,6 +534,54 @@ function applyUt2(exp5, riders, lineup) {
   }
   return { applied: swaps > 0, swaps, unionSize: union.size, orders: out.map((o) => o.join('→')) };
 }
+// ---- F3 (2026-12-06 ユーザー承認、2026-12-07 朝生成から) ----
+// 厳選・三連単 T10 (UT2 適用後) の改良。UT2 が発火しない和集合6人以上
+// のレースだけ、現行12点のうち PL 確率が最も低い1点を、拡張5組の外に
+// ある順列の PL 確率最上位 (ただし外す順列の PL 確率の1.5倍以上ある
+// 場合のみ) と入れ替える。和集合5人以下・シミュレーション取得不可は
+// UT2 適用後のまま。T16 (回収重視)・三連複には入れない。12点固定。
+// PL 確率: selKey (得点+脚質点×0.5) を標準化し exp(0.696z) を正規化
+// した勝率から Plackett-Luce で順列確率を出す。定義は測定スクリプト
+// theory-set/keirin-tan-payout-20261206/measure3.mjs の F3 (E4系・
+// 比率1.5) と同一。測定 (凍結 2026-11-09〜12-04、V2成立1,899レース):
+// UT2 的中40.81%・回収76.80% → F3 41.02%・79.72% (最大除外
+// 75.33→78.06%、前後半とも両指標アップ)。発火は和集合≥6 のうち条件
+// を満たすレース (測定では908R)。万車券的中は20件で不変 (中配当帯の
+// 効率化であり、万車券を取り込む候補ではない)。
+// 測定との差異: オッズ表にあって riders に無い選手を含む組は候補から
+// 除外する (測定では確率 NaN として並びに残り、2レースで候補選択が
+// 変わったが的中・回収は同一。名簿外選手の順列を本番に入れないため)。
+function applyF3(hitOrders, exp5, oddsMap, riders, lineup) {
+  const tops = gensenSimTops(riders, lineup);
+  if (!tops) return { applied: false, unionSize: null, orders: null, dropped: null, added: null };
+  const union = new Set(tops.flat());
+  if (union.size < 6) return { applied: false, unionSize: union.size, orders: null, dropped: null, added: null };
+  const keys = riders.map(gensenSelKey);
+  const mean = keys.reduce((a, x) => a + x, 0) / keys.length;
+  const sd = Math.sqrt(keys.reduce((a, x) => a + (x - mean) ** 2, 0) / keys.length) || 1;
+  const ex = new Map(riders.map((r, i) => [r.num, Math.exp(0.696 * (keys[i] - mean) / sd)]));
+  const tot = [...ex.values()].reduce((a, x) => a + x, 0);
+  const pw = new Map([...ex].map(([n, x]) => [n, x / tot]));
+  const plProb = ([a, b, c]) => {
+    const pa = pw.get(a), pb = pw.get(b), pc = pw.get(c);
+    if (pa == null || pb == null || pc == null) return null;
+    return pa * (pb / (1 - pa)) * (pc / (1 - pa - pb));
+  };
+  const exp5Set = new Set(exp5);
+  const plOutside = Object.keys(oddsMap).filter((k) => !exp5Set.has(k))
+    .flatMap((k) => gensenPerms(k.split('-').map(Number)).map((o) => ({ o: o.join('→'), p: plProb(o) })))
+    .filter((x) => x.p != null)
+    .sort((a, b) => b.p - a.p);
+  const out = [...hitOrders];
+  const addX = plOutside.find((x) => !out.includes(x.o));
+  if (!addX) return { applied: false, unionSize: union.size, orders: null, dropped: null, added: null };
+  let dropIdx = -1, dropP = Infinity;
+  out.forEach((o, i) => { const p = plProb(o.split('→').map(Number)) ?? 0; if (p < dropP) { dropP = p; dropIdx = i; } });
+  if (dropIdx < 0 || addX.p < dropP * 1.5) return { applied: false, unionSize: union.size, orders: null, dropped: null, added: null };
+  const dropped = out[dropIdx];
+  out[dropIdx] = addX.o;
+  return { applied: true, unionSize: union.size, orders: out, dropped, added: addX.o };
+}
 function buildGensenV2(pool, oddsMap, riders, opts = {}) {
   if (pool.length !== 4 || !Array.isArray(riders) || !riders.length) return null;
   const poolKeys = pool.map((s) => s.key);
@@ -570,10 +618,18 @@ function buildGensenV2(pool, oddsMap, riders, opts = {}) {
     if (u.orders && u.orders.length === 12 && new Set(u.orders).size === 12) hit = u.orders;
     ut2 = { applied: u.applied, swaps: u.swaps, unionSize: u.unionSize };
   }
+  // F3: UT2 適用後の hit を、和集合6人以上のレースだけ改良する。
+  // 発火しないレースは hit が UT2 適用後と同一。
+  let f3 = null;
+  if (opts && opts.f3) {
+    const f = applyF3(hit, exp5, oddsMap, riders, opts.lineup || null);
+    if (f.orders && f.orders.length === 12 && new Set(f.orders).size === 12) hit = f.orders;
+    f3 = { applied: f.applied, unionSize: f.unionSize, dropped: f.dropped, added: f.added };
+  }
   const portions = ['teppan', 'balance', 'outside', 'market'];
   return {
     fukuSets: fukuKeys.map((key, i) => ({ key, portion: portions[i] })),
-    hit, rec, ut2,
+    hit, rec, ut2, f3,
   };
 }
 export function buildGensen(plans, oddsMap, axis = null, riders = null, anaNum = null, opts = {}) {
@@ -611,12 +667,13 @@ export function buildGensen(plans, oddsMap, axis = null, riders = null, anaNum =
     // F13、三連単は T10 (orders) ＋ T16 (tanOrders.rec) になる。
     // 不成立なら現行方式 (方式D＋R1) のまま fallback を残す。
     if (gensenV2) {
-      const v2 = buildGensenV2(pool, oddsMap, riders, { ut2: !!(opts && opts.ut2), lineup: opts ? opts.lineup : null });
+      const v2 = buildGensenV2(pool, oddsMap, riders, { ut2: !!(opts && opts.ut2), f3: !!(opts && opts.f3), lineup: opts ? opts.lineup : null });
       if (v2) {
         picks.fukuSets = v2.fukuSets;
         picks.gensenV2 = true;
         picks.tanOrders = { hit: v2.hit, rec: v2.rec };
         if (v2.ut2) picks.ut2 = v2.ut2;
+        if (v2.f3) picks.f3 = v2.f3;
         return { orders: v2.hit, picks };
       }
       picks.fallback = 'gensen-v2-odds-insufficient';
@@ -684,13 +741,17 @@ const GENSEN_V2_FROM = '2026-12-06';
 // UT2 の有効化日 (朝生成の対象日がこの日付以降のときだけ ut2 を渡す。
 // 2026-12-06 の朝生成には絶対に入れないための日付ゲート)。
 const GENSEN_UT2_FROM = '2026-12-07';
+// F3 の有効化日 (UT2 と同日開始。朝生成の対象日がこの日付以降のとき
+// だけ f3 を渡す)。
+const GENSEN_F3_FROM = '2026-12-07';
 export function applyGensenTan(race, dateStr = null) {
   const p = race && race.prediction;
   if (!p || !p.plans || !p.plansTan) return false;
   const fukuR1 = typeof dateStr === 'string' && dateStr >= GENSEN_FUKU_R1_FROM;
   const gensenV2 = typeof dateStr === 'string' && dateStr >= GENSEN_V2_FROM;
   const ut2 = typeof dateStr === 'string' && dateStr >= GENSEN_UT2_FROM;
-  const g = buildGensen(p.plans, race.odds, axisPairOf(race), race.riders, p.ana ? p.ana.num : null, { fukuR1, gensenV2, ut2, lineup: race.lineup || null });
+  const f3 = typeof dateStr === 'string' && dateStr >= GENSEN_F3_FROM;
+  const g = buildGensen(p.plans, race.odds, axisPairOf(race), race.riders, p.ana ? p.ana.num : null, { fukuR1, gensenV2, ut2, f3, lineup: race.lineup || null });
   if (!g) return false;
   p.plansTan.shoubu = g.orders;
   p.tanBasis = 'gensen';

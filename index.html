@@ -1388,13 +1388,15 @@ function renderContent(){
           gsOrders = gsTanOrders[gensenTanMode].slice();
           const portionOf = {};
           (Array.isArray(p.gensenPicks.sets) ? p.gensenPicks.sets : []).forEach(s=>{ if(s && typeof s.key === 'string') portionOf[normC(s.key)] = s.portion; });
+          // F3 (2026-12-07 朝生成から): 的中重視で発火したレースは拡張5組外の組が1組混ざる。その組は「F3追加」と表示する
+          const f3Trio = (gensenTanMode === 'hit' && p.gensenPicks.f3 && p.gensenPicks.f3.applied && typeof p.gensenPicks.f3.added === 'string') ? normC(p.gensenPicks.f3.added.replace(/→/g,'-')) : null;
           const seenV2 = new Set(); gsSets = []; gsLabels = [];
           gsOrders.forEach(o=>{
             const s = normC(String(o).replace(/→/g,'-'));
             if(seenV2.has(s)) return;
             seenV2.add(s); gsSets.push(s);
             const portion = portionOf[s];
-            gsLabels.push(portion === 'teppan' ? '鉄板' : portion === 'balance' ? 'バランス追加' : portion === 'shoubu' ? '勝負追加' : 'プール外最安');
+            gsLabels.push(portion === 'teppan' ? '鉄板' : portion === 'balance' ? 'バランス追加' : portion === 'shoubu' ? '勝負追加' : (f3Trio && s === f3Trio ? 'F3追加' : 'プール外最安'));
           });
           gsD = true; // 並びは保存値そのまま (組チップのオッズ順ソートで並びを作り直さない)
         } else if(p.tanBasis === 'gensen' && p.plansTan && p.plansTan.shoubu && p.plansTan.shoubu.length){
