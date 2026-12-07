@@ -758,3 +758,63 @@ export function applyGensenTan(race, dateStr = null) {
   p.gensenPicks = g.picks;
   return true;
 }
+
+// F6d (2026-12-07 週次見直し候補、ユーザー承認「案Bで入れる」):
+// 三連複・バランスの1点入替。バランス追加層 (鉄板に含まれない組) の
+// うちオッズ最高の1点を外し、勝負追加層 (勝負にあってバランスに
+// ない組) のうちオッズ最低の1点をバランスへ繰り上げる。点数不変、
+// 鉄板・勝負の組は不変、鉄板⊆バランス⊆勝負を維持する。
+// 測定 (保存オッズ再計算・参考値、正規化判定): 後半 的中55.10→
+// 60.38% / 回収58.58→63.02%。保存オッズの約6割は発走後更新分を
+// 含むため、本番は朝生成時点のオッズで判定し、ライブ実績で判定する。
+// 案B: 厳選 (F13/T10/T16) の導出を先に行い、候補プールは入替前の
+// プラン基準で取る。その後に本関数でバランスを入替える。入替を
+// プール導出の前に行うと繰り上げ対象 (= 勝負追加#1) が必ずプールを
+// 変えて T10 が両指標ダウンするため (keirin-f6d-20261207 レポート)。
+// 呼び出し側は必ず applyGensenTan の後に呼ぶこと。厳選プールの
+// 区分所属は入替前プラン基準になるため、validate-lib は
+// prediction.f6d から入替前バランスを復元して検証する。
+// オッズが無い・入替候補が無いレースは現行のまま、理由を
+// prediction.f6d={applied:false, reason} に記録する。二重適用は
+// applied フラグで防ぐ (朝に適用済みのレースを結果取得側で再入替
+// しない)。朝にオッズ欠如で未適用だったレースは、結果取得側の
+// 初回適用経路 (厳選の初回適用と同じ場所) で再試行される。
+const F6D_FROM = '2026-12-08';
+export function applyF6dBalance(race, dateStr = null) {
+  const p = race && race.prediction;
+  if (!p || !p.plans) return false;
+  if (typeof dateStr !== 'string' || dateStr < F6D_FROM) return false;
+  if (p.f6d && p.f6d.applied) return false;
+  const plans = p.plans;
+  const tep = plans.teppan || [], bal = plans.balance || [], sho = plans.shoubu || [];
+  if (!tep.length || !bal.length || !sho.length) { p.f6d = { applied: false, reason: 'plans-incomplete' }; return false; }
+  const oddsMap = race.odds;
+  if (!oddsMap) { p.f6d = { applied: false, reason: 'odds-missing' }; return false; }
+  const tepSet = new Set(tep.map(norm));
+  const balNorm = bal.map(norm);
+  const balSet = new Set(balNorm);
+  // 外す組: バランス追加層のうちオッズ最高 (同点は記載順で先勝ち)。
+  // 測定 (candidates3.mjs の f6d) と同一の意味論: バランス追加層に
+  // オッズの無い組が1つでもあると「最高」が定まらないため入替しない。
+  let dropIdx = -1, dropOdds = -Infinity, balAddMissingOdds = false;
+  balNorm.forEach((k, i) => {
+    if (tepSet.has(k)) return;
+    const o = oddsMap[k];
+    if (o == null) { balAddMissingOdds = true; return; }
+    if (o > dropOdds) { dropOdds = o; dropIdx = i; }
+  });
+  if (balAddMissingOdds) { p.f6d = { applied: false, reason: 'odds-insufficient' }; return false; }
+  // 繰り上げる組: 勝負追加層のうちオッズ最低 (同点は記載順で先勝ち)
+  let addRaw = null, addKey = null, addOdds = Infinity;
+  for (const c of sho) {
+    const k = norm(c);
+    if (balSet.has(k)) continue;
+    const o = oddsMap[k];
+    if (o != null && o < addOdds) { addOdds = o; addKey = k; addRaw = c; }
+  }
+  if (dropIdx < 0 || addKey == null) { p.f6d = { applied: false, reason: 'odds-insufficient' }; return false; }
+  const dropped = balNorm[dropIdx];
+  plans.balance = [...bal.filter((_, i) => i !== dropIdx), addRaw];
+  p.f6d = { applied: true, dropped, added: addKey };
+  return true;
+}

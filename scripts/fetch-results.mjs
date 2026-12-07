@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { parseSanrenpukuOdds, applyGensenTan } from './odds-lib.mjs';
+import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -211,6 +211,9 @@ async function main() {
           if (odds) {
             r.odds = odds; r.oddsAt = new Date().toISOString();
             applyGensenTan(r, dateStr);
+            // F6d 案B: 厳選の初回適用と同じタイミングで、導出の後に
+            // バランス入替も初回適用する (朝に適用済みなら二重適用しない)
+            applyF6dBalance(r, dateStr);
           }
         } catch { /* オッズ更新失敗は無視 */ }
       }
