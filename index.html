@@ -502,6 +502,28 @@ async function fallbackToLatest(requested){
   ensureData(requested);
 }
 
+// 会場名の表示補正: 生成側で名前が引けずスラッグのまま入った会場 (name===id) を
+// 場コード(cd)から日本語名に直す。予想データ自体は変更しない表示のみの補正。
+const VENUE_FIX_BY_CD = {
+  '11':'函館','12':'青森','13':'いわき平','21':'弥彦','22':'前橋','23':'取手','24':'宇都宮',
+  '25':'大宮','26':'西武園','27':'京王閣','28':'立川','31':'松戸','32':'千葉','34':'川崎',
+  '35':'平塚','36':'小田原','37':'伊東温泉','38':'静岡','42':'名古屋','43':'岐阜','44':'大垣',
+  '45':'豊橋','46':'富山','47':'松阪','48':'四日市','51':'福井','53':'奈良','54':'向日町',
+  '55':'和歌山','56':'岸和田','61':'玉野','62':'広島','63':'防府','71':'高松','73':'小松島',
+  '74':'高知','75':'松山','81':'小倉','83':'久留米','84':'武雄','85':'佐世保','86':'別府','87':'熊本'
+};
+const VENUE_FIX_BY_ID = { hofu:'防府', bofu:'防府', itoonsen:'伊東温泉' };
+function fixVenueNames(data){
+  if(!data || !Array.isArray(data.venues)) return data;
+  for(const v of data.venues){
+    if(v && v.name === v.id){
+      const fixed = (v.cd && VENUE_FIX_BY_CD[String(v.cd)]) || VENUE_FIX_BY_ID[v.id];
+      if(fixed) v.name = fixed;
+    }
+  }
+  return data;
+}
+
 async function load(dateStr, keepSelection){
   $('metaLine').textContent = 'データを読み込んでいます…';
   if(!fallbackNote || fallbackNote.showing !== dateStr){ const bn0 = $('fallbackBanner'); if(bn0) bn0.style.display = 'none'; }
@@ -513,6 +535,7 @@ async function load(dateStr, keepSelection){
       if(!res.ok) throw new Error('not found');
       state.data = await res.json();
     }
+    fixVenueNames(state.data);
     if(fallbackNote && state.data.date !== fallbackNote.showing){ fallbackNote = null; stopFallbackWatch(); }
     if(!keepSelection){
       state.venueIdx = 0; state.raceIdx = 0;
@@ -623,6 +646,7 @@ async function refreshResultsStatic(dateStr, silent){
   const res = await fetch('data/'+dateStr+'.json?ts='+Date.now(), {cache:'no-store'});
   if(!res.ok) throw new Error('not found');
   const fresh = await res.json();
+  fixVenueNames(fresh);
   const after = sig(fresh);
   const stampSrc = fresh ? (fresh.resultsUpdatedAt || fresh.generatedAt || null) : null;
   const stamp = stampSrc ? new Date(stampSrc).toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'}) : null;
