@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "generatedAt": "2026-12-07T22:03:39.035Z",
+  "generatedAt": "2026-12-08T07:19:46.500Z",
   "source": "楽天Kドリームス",
   "venues": [
     {
@@ -5339,7 +5339,7 @@
               "sashi": 1,
               "mark": 7,
               "gaudiMark": "○",
-              "gscore": 19.32,
+              "gscore": 16.61,
               "foul": {
                 "disq": 1,
                 "fall": 0,
@@ -5369,7 +5369,7 @@
               "sashi": 2,
               "mark": 5,
               "gaudiMark": "◎",
-              "gscore": 14.99
+              "gscore": 18.84
             },
             {
               "waku": 3,
@@ -5389,7 +5389,7 @@
               "sashi": 3,
               "mark": 4,
               "gaudiMark": "△",
-              "gscore": 12.52
+              "gscore": 28.3
             },
             {
               "waku": 4,
@@ -5409,7 +5409,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "▲",
-              "gscore": 12.5
+              "gscore": 30.03
             },
             {
               "waku": 5,
@@ -5429,7 +5429,7 @@
               "sashi": 2,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 19.21
+              "gscore": 22.03
             },
             {
               "waku": 6,
@@ -5449,7 +5449,7 @@
               "sashi": 3,
               "mark": 3,
               "gaudiMark": "△",
-              "gscore": 14.91
+              "gscore": 22.63
             },
             {
               "waku": 7,
@@ -5469,10 +5469,24 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 13.19
+              "gscore": 15.48
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6,
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 2,
@@ -5742,7 +5756,7 @@
               "sashi": 3,
               "mark": 3,
               "gaudiMark": "◎",
-              "gscore": 23.59
+              "gscore": 21.54
             },
             {
               "waku": 2,
@@ -5761,8 +5775,8 @@
               "makuri": 0,
               "sashi": 1,
               "mark": 1,
-              "gaudiMark": "▲",
-              "gscore": 9.59
+              "gscore": 12.61,
+              "gaudiMark": "▲"
             },
             {
               "waku": 3,
@@ -5782,7 +5796,7 @@
               "sashi": 2,
               "mark": 5,
               "gaudiMark": "△",
-              "gscore": 10.16
+              "gscore": 14.02
             },
             {
               "waku": 4,
@@ -5802,7 +5816,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 17.6
+              "gscore": 24.6
             },
             {
               "waku": 5,
@@ -5822,7 +5836,7 @@
               "sashi": 1,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 12.95
+              "gscore": 11.92
             },
             {
               "waku": 6,
@@ -5842,7 +5856,7 @@
               "sashi": 1,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 17.73
+              "gscore": 13.8
             },
             {
               "waku": 7,
@@ -5862,10 +5876,26 @@
               "sashi": 0,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 15.95
+              "gscore": 16.03
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              2
+            ],
+            [
+              5
+            ],
+            [
+              4,
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -6138,7 +6168,7 @@
               "sashi": 4,
               "mark": 3,
               "gaudiMark": "◎",
-              "gscore": 14.64
+              "gscore": 15.87
             },
             {
               "waku": 2,
@@ -6158,7 +6188,7 @@
               "sashi": 2,
               "mark": 1,
               "gaudiMark": "○",
-              "gscore": 18.14
+              "gscore": 22.16
             },
             {
               "waku": 3,
@@ -6178,7 +6208,7 @@
               "sashi": 1,
               "mark": 4,
               "gaudiMark": "▲",
-              "gscore": 10.29
+              "gscore": 16.04
             },
             {
               "waku": 4,
@@ -6198,7 +6228,7 @@
               "sashi": 2,
               "mark": 3,
               "gaudiMark": "△",
-              "gscore": 15.77
+              "gscore": 22.13
             },
             {
               "waku": 5,
@@ -6218,7 +6248,7 @@
               "sashi": 2,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 18.25
+              "gscore": 22.93
             },
             {
               "waku": 6,
@@ -6238,7 +6268,7 @@
               "sashi": 0,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 10.94
+              "gscore": 17.37
             },
             {
               "waku": 7,
@@ -6258,10 +6288,22 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 17.17
+              "gscore": 18.91
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              6,
+              2,
+              3,
+              5
+            ],
+            [
+              1,
+              4,
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -6536,7 +6578,7 @@
               "sashi": 2,
               "mark": 2,
               "gaudiMark": "◎",
-              "gscore": 10.56
+              "gscore": 11.24
             },
             {
               "waku": 2,
@@ -6556,7 +6598,7 @@
               "sashi": 1,
               "mark": 2,
               "gaudiMark": "○",
-              "gscore": 10.18
+              "gscore": 8.7
             },
             {
               "waku": 3,
@@ -6576,7 +6618,7 @@
               "sashi": 1,
               "mark": 2,
               "gaudiMark": "▲",
-              "gscore": 8.21
+              "gscore": 5.69
             },
             {
               "waku": 4,
@@ -6596,7 +6638,7 @@
               "sashi": 0,
               "mark": 3,
               "gaudiMark": "△",
-              "gscore": 7.4
+              "gscore": 4.88
             },
             {
               "waku": 5,
@@ -6616,7 +6658,7 @@
               "sashi": 0,
               "mark": 3,
               "gaudiMark": "△",
-              "gscore": 7.16
+              "gscore": 8.68
             },
             {
               "waku": 6,
@@ -6636,7 +6678,7 @@
               "sashi": 1,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 6.01
+              "gscore": 7.47
             },
             {
               "waku": 7,
@@ -6656,10 +6698,28 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 4.54
+              "gscore": 2.03
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              6,
+              1,
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -6926,7 +6986,7 @@
               "sashi": 4,
               "mark": 3,
               "gaudiMark": "◎",
-              "gscore": 11.8
+              "gscore": 15.13
             },
             {
               "waku": 2,
@@ -6945,8 +7005,8 @@
               "makuri": 0,
               "sashi": 1,
               "mark": 5,
-              "gaudiMark": "○",
-              "gscore": 9.39
+              "gscore": 9.14,
+              "gaudiMark": "○"
             },
             {
               "waku": 3,
@@ -6966,7 +7026,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 7.78
+              "gscore": 5.85
             },
             {
               "waku": 4,
@@ -6986,7 +7046,7 @@
               "sashi": 3,
               "mark": 0,
               "gaudiMark": "▲",
-              "gscore": 7.65
+              "gscore": 9.79
             },
             {
               "waku": 5,
@@ -7006,7 +7066,7 @@
               "sashi": 3,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 6.67
+              "gscore": 11.48
             },
             {
               "waku": 6,
@@ -7026,7 +7086,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 6.25
+              "gscore": 6.82
             },
             {
               "waku": 7,
@@ -7046,10 +7106,26 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 4.74
+              "gscore": 12.45
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              5,
+              7
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -7315,8 +7391,8 @@
               "makuri": 0,
               "sashi": 3,
               "mark": 4,
-              "gaudiMark": "◎",
-              "gscore": 12.1
+              "gscore": 10.65,
+              "gaudiMark": "◎"
             },
             {
               "waku": 2,
@@ -7336,7 +7412,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 15.09,
+              "gscore": 18.76,
               "foul": {
                 "disq": 1,
                 "fall": 0,
@@ -7366,7 +7442,7 @@
               "sashi": 2,
               "mark": 3,
               "gaudiMark": "△",
-              "gscore": 8.1
+              "gscore": 14.25
             },
             {
               "waku": 4,
@@ -7386,7 +7462,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "▲",
-              "gscore": 8.68
+              "gscore": 12.72
             },
             {
               "waku": 5,
@@ -7406,7 +7482,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 12.35
+              "gscore": 11.35
             },
             {
               "waku": 6,
@@ -7426,7 +7502,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 7.35
+              "gscore": 9.61
             },
             {
               "waku": 7,
@@ -7446,10 +7522,24 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 3.34
+              "gscore": 7.88
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1
+            ],
+            [
+              5,
+              2,
+              3
+            ],
+            [
+              4,
+              6,
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -7716,7 +7806,7 @@
               "sashi": 3,
               "mark": 1,
               "gaudiMark": "○",
-              "gscore": 15.01
+              "gscore": 20.46
             },
             {
               "waku": 2,
@@ -7736,7 +7826,7 @@
               "sashi": 3,
               "mark": 2,
               "gaudiMark": "▲",
-              "gscore": 10.37
+              "gscore": 13.63
             },
             {
               "waku": 3,
@@ -7756,7 +7846,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "◎",
-              "gscore": 10.74
+              "gscore": 11.92
             },
             {
               "waku": 4,
@@ -7776,7 +7866,7 @@
               "sashi": 1,
               "mark": 3,
               "gaudiMark": "△",
-              "gscore": 10.1
+              "gscore": 10.53
             },
             {
               "waku": 5,
@@ -7796,7 +7886,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 9.7,
+              "gscore": 10.36,
               "foul": {
                 "disq": 1,
                 "fall": 1,
@@ -7826,7 +7916,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 7.7
+              "gscore": 7.31
             },
             {
               "waku": 7,
@@ -7846,10 +7936,26 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 6.55
+              "gscore": 9.17
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 3,
@@ -8116,7 +8222,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "◎",
-              "gscore": 24.22
+              "gscore": 23.26
             },
             {
               "waku": 2,
@@ -8136,7 +8242,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 19.08
+              "gscore": 25.82
             },
             {
               "waku": 3,
@@ -8156,7 +8262,7 @@
               "sashi": 4,
               "mark": 10,
               "gaudiMark": "▲",
-              "gscore": 17.89
+              "gscore": 18.14
             },
             {
               "waku": 4,
@@ -8176,7 +8282,7 @@
               "sashi": 1,
               "mark": 5,
               "gaudiMark": "△",
-              "gscore": 10.21
+              "gscore": 27.62
             },
             {
               "waku": 5,
@@ -8196,7 +8302,7 @@
               "sashi": 5,
               "mark": 4,
               "gaudiMark": "△",
-              "gscore": 20.33
+              "gscore": 14.3
             },
             {
               "waku": 6,
@@ -8216,7 +8322,7 @@
               "sashi": 3,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 18.08
+              "gscore": 23.77
             },
             {
               "waku": 7,
@@ -8236,10 +8342,24 @@
               "sashi": 0,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 27.52
+              "gscore": 33.33
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              7,
+              6
+            ],
+            [
+              2,
+              4,
+              3
+            ],
+            [
+              5
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -8511,7 +8631,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "◎",
-              "gscore": 19.2
+              "gscore": 17.63
             },
             {
               "waku": 2,
@@ -8531,7 +8651,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 18.34
+              "gscore": 24.21
             },
             {
               "waku": 3,
@@ -8551,7 +8671,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "▲",
-              "gscore": 11.38
+              "gscore": 12.75
             },
             {
               "waku": 4,
@@ -8571,7 +8691,7 @@
               "sashi": 4,
               "mark": 5,
               "gaudiMark": "△",
-              "gscore": 7.51
+              "gscore": 9.68
             },
             {
               "waku": 5,
@@ -8591,7 +8711,7 @@
               "sashi": 5,
               "mark": 5,
               "gaudiMark": "△",
-              "gscore": 7.29
+              "gscore": 17.88
             },
             {
               "waku": 6,
@@ -8611,7 +8731,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 8.91
+              "gscore": 7.67
             },
             {
               "waku": 7,
@@ -8631,10 +8751,24 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 11.82
+              "gscore": 10.25
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              7,
+              3,
+              4
+            ],
+            [
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -13518,7 +13652,7 @@
               "sashi": 7,
               "mark": 4,
               "gaudiMark": "◎",
-              "gscore": 17.21
+              "gscore": 20.17
             },
             {
               "waku": 2,
@@ -13538,27 +13672,7 @@
               "sashi": 2,
               "mark": 2,
               "gaudiMark": "○",
-              "gscore": 11.69
-            },
-            {
-              "waku": 3,
-              "num": 3,
-              "name": "川上 修平",
-              "pref": "高 知",
-              "age": 48,
-              "term": 99,
-              "class": "A3",
-              "style": "追",
-              "tokuten": 71.61,
-              "gear": 3.86,
-              "s": 3,
-              "b": 0,
-              "nige": 0,
-              "makuri": 0,
-              "sashi": 0,
-              "mark": 3,
-              "gaudiMark": "▲",
-              "gscore": 9.1
+              "gscore": 17.54
             },
             {
               "waku": 4,
@@ -13577,8 +13691,8 @@
               "makuri": 0,
               "sashi": 4,
               "mark": 3,
-              "gaudiMark": "△",
-              "gscore": 16.2
+              "gaudiMark": "▲",
+              "gscore": 18.97
             },
             {
               "waku": 5,
@@ -13598,7 +13712,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 14.5
+              "gscore": 16.63
             },
             {
               "waku": 6,
@@ -13618,7 +13732,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 17.99
+              "gscore": 16.88
             },
             {
               "waku": 7,
@@ -13638,10 +13752,23 @@
               "sashi": 1,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 16.11
+              "gscore": 13.18
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              2,
+              1,
+              6,
+              5
+            ],
+            [
+              4
+            ],
+            [
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -13916,7 +14043,7 @@
               "sashi": 2,
               "mark": 6,
               "gaudiMark": "◎",
-              "gscore": 12.9
+              "gscore": 15.11
             },
             {
               "waku": 2,
@@ -13936,7 +14063,7 @@
               "sashi": 6,
               "mark": 2,
               "gaudiMark": "○",
-              "gscore": 11.91
+              "gscore": 14.45
             },
             {
               "waku": 3,
@@ -13956,7 +14083,7 @@
               "sashi": 3,
               "mark": 3,
               "gaudiMark": "▲",
-              "gscore": 10.61
+              "gscore": 11.79
             },
             {
               "waku": 4,
@@ -13976,7 +14103,7 @@
               "sashi": 3,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 19.95
+              "gscore": 26.6
             },
             {
               "waku": 5,
@@ -13995,8 +14122,7 @@
               "makuri": 0,
               "sashi": 4,
               "mark": 1,
-              "gaudiMark": "△",
-              "gscore": 13.98
+              "gscore": 13.78
             },
             {
               "waku": 6,
@@ -14016,7 +14142,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 17.7
+              "gscore": 15.99
             },
             {
               "waku": 7,
@@ -14036,10 +14162,26 @@
               "sashi": 0,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 15.88
+              "gscore": 9.63
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              4,
+              2,
+              6
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              5
+            ],
+            [
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -14313,7 +14455,7 @@
               "sashi": 0,
               "mark": 1,
               "gaudiMark": "○",
-              "gscore": 20.49
+              "gscore": 24.9
             },
             {
               "waku": 2,
@@ -14333,7 +14475,7 @@
               "sashi": 10,
               "mark": 8,
               "gaudiMark": "▲",
-              "gscore": 13.47
+              "gscore": 25
             },
             {
               "waku": 3,
@@ -14353,7 +14495,7 @@
               "sashi": 3,
               "mark": 1,
               "gaudiMark": "◎",
-              "gscore": 16.83
+              "gscore": 19.17
             },
             {
               "waku": 4,
@@ -14373,7 +14515,7 @@
               "sashi": 1,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 20.36,
+              "gscore": 18.56,
               "foul": {
                 "disq": 1,
                 "fall": 0,
@@ -14403,7 +14545,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 27.07
+              "gscore": 27.89
             },
             {
               "waku": 6,
@@ -14423,7 +14565,7 @@
               "sashi": 0,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 25.85
+              "gscore": 27.05
             },
             {
               "waku": 7,
@@ -14443,10 +14585,24 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 18.49
+              "gscore": 24.76
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              5,
+              4
+            ],
+            [
+              3,
+              7,
+              2
+            ],
+            [
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 3,
@@ -14723,7 +14879,7 @@
               "sashi": 4,
               "mark": 2,
               "gaudiMark": "◎",
-              "gscore": 13.23
+              "gscore": 13.64
             },
             {
               "waku": 2,
@@ -14743,7 +14899,7 @@
               "sashi": 5,
               "mark": 4,
               "gaudiMark": "▲",
-              "gscore": 11.65
+              "gscore": 14.45
             },
             {
               "waku": 3,
@@ -14763,7 +14919,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 16.41
+              "gscore": 14.73
             },
             {
               "waku": 4,
@@ -14782,8 +14938,7 @@
               "makuri": 2,
               "sashi": 7,
               "mark": 0,
-              "gaudiMark": "△",
-              "gscore": 8.84
+              "gscore": 5.84
             },
             {
               "waku": 5,
@@ -14803,7 +14958,7 @@
               "sashi": 3,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 7.35,
+              "gscore": 3.29,
               "foul": {
                 "disq": 1,
                 "fall": 0,
@@ -14833,7 +14988,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 7.68
+              "gscore": 6.9
             },
             {
               "waku": 7,
@@ -14853,10 +15008,26 @@
               "sashi": 1,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 6.14
+              "gscore": 8.97
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              6,
+              1
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              3,
+              2,
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -15123,7 +15294,7 @@
               "sashi": 3,
               "mark": 2,
               "gaudiMark": "◎",
-              "gscore": 19.51
+              "gscore": 18.11
             },
             {
               "waku": 2,
@@ -15142,8 +15313,8 @@
               "makuri": 1,
               "sashi": 3,
               "mark": 5,
-              "gaudiMark": "○",
-              "gscore": 9.84
+              "gscore": 8.61,
+              "gaudiMark": "○"
             },
             {
               "waku": 3,
@@ -15163,7 +15334,7 @@
               "sashi": 1,
               "mark": 1,
               "gaudiMark": "▲",
-              "gscore": 7.92
+              "gscore": 13.74
             },
             {
               "waku": 4,
@@ -15183,7 +15354,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 11.6
+              "gscore": 8.98
             },
             {
               "waku": 5,
@@ -15203,7 +15374,7 @@
               "sashi": 2,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 6.87
+              "gscore": 17.07
             },
             {
               "waku": 6,
@@ -15223,7 +15394,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 5.27
+              "gscore": 2.99
             },
             {
               "waku": 7,
@@ -15243,10 +15414,26 @@
               "sashi": 0,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 5.22
+              "gscore": 5.25
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              2
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -15513,7 +15700,7 @@
               "sashi": 6,
               "mark": 1,
               "gaudiMark": "◎",
-              "gscore": 11.27,
+              "gscore": 12.56,
               "foul": {
                 "disq": 1,
                 "fall": 0,
@@ -15543,7 +15730,7 @@
               "sashi": 2,
               "mark": 4,
               "gaudiMark": "○",
-              "gscore": 9.61
+              "gscore": 11.87
             },
             {
               "waku": 3,
@@ -15563,7 +15750,7 @@
               "sashi": 5,
               "mark": 2,
               "gaudiMark": "▲",
-              "gscore": 8.14
+              "gscore": 14.37
             },
             {
               "waku": 4,
@@ -15583,7 +15770,7 @@
               "sashi": 4,
               "mark": 4,
               "gaudiMark": "△",
-              "gscore": 9.2
+              "gscore": 10.1
             },
             {
               "waku": 5,
@@ -15603,7 +15790,7 @@
               "sashi": 4,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 7.22
+              "gscore": 8.32
             },
             {
               "waku": 6,
@@ -15623,7 +15810,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 7.58
+              "gscore": 12.45
             },
             {
               "waku": 7,
@@ -15643,10 +15830,26 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 4.8
+              "gscore": 4.47
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              6,
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -15913,7 +16116,7 @@
               "sashi": 4,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 10.52
+              "gscore": 13.44
             },
             {
               "waku": 2,
@@ -15933,7 +16136,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "◎",
-              "gscore": 17.03
+              "gscore": 15.8
             },
             {
               "waku": 3,
@@ -15952,8 +16155,8 @@
               "makuri": 0,
               "sashi": 1,
               "mark": 1,
+              "gscore": 6.99,
               "gaudiMark": "▲",
-              "gscore": 8.94,
               "foul": {
                 "disq": 1,
                 "fall": 0,
@@ -15983,7 +16186,7 @@
               "sashi": 5,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 7.5
+              "gscore": 7.9
             },
             {
               "waku": 5,
@@ -16003,7 +16206,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 7.74
+              "gscore": 8.96
             },
             {
               "waku": 6,
@@ -16023,7 +16226,7 @@
               "sashi": 2,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 5.36
+              "gscore": 5.26
             },
             {
               "waku": 7,
@@ -16043,10 +16246,26 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 4.9
+              "gscore": 3.79
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              2,
+              1
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              3
+            ],
+            [
+              5,
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 2,
@@ -16313,7 +16532,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "◎",
-              "gscore": 22.62
+              "gscore": 20.11
             },
             {
               "waku": 2,
@@ -16333,7 +16552,7 @@
               "sashi": 3,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 25.09
+              "gscore": 24.18
             },
             {
               "waku": 3,
@@ -16353,7 +16572,7 @@
               "sashi": 2,
               "mark": 8,
               "gaudiMark": "△",
-              "gscore": 17.78
+              "gscore": 21.48
             },
             {
               "waku": 4,
@@ -16373,7 +16592,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "▲",
-              "gscore": 12.41
+              "gscore": 29.08
             },
             {
               "waku": 5,
@@ -16393,7 +16612,7 @@
               "sashi": 2,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 18.57
+              "gscore": 25.96
             },
             {
               "waku": 6,
@@ -16413,7 +16632,7 @@
               "sashi": 1,
               "mark": 5,
               "gaudiMark": "△",
-              "gscore": 17.04
+              "gscore": 21.57
             },
             {
               "waku": 7,
@@ -16433,10 +16652,24 @@
               "sashi": 4,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 16.78
+              "gscore": 18.84
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6,
+              7
+            ],
+            [
+              4,
+              5
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -16703,7 +16936,7 @@
               "sashi": 0,
               "mark": 2,
               "gaudiMark": "◎",
-              "gscore": 15.22
+              "gscore": 19.3
             },
             {
               "waku": 2,
@@ -16723,7 +16956,7 @@
               "sashi": 5,
               "mark": 1,
               "gaudiMark": "▲",
-              "gscore": 10.48
+              "gscore": 14.22
             },
             {
               "waku": 3,
@@ -16743,7 +16976,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "○",
-              "gscore": 18.06
+              "gscore": 16.56
             },
             {
               "waku": 4,
@@ -16763,7 +16996,7 @@
               "sashi": 2,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 7.65,
+              "gscore": 11.19,
               "foul": {
                 "disq": 1,
                 "fall": 0,
@@ -16793,7 +17026,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 14.04
+              "gscore": 12.41
             },
             {
               "waku": 6,
@@ -16813,7 +17046,7 @@
               "sashi": 1,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 13.14
+              "gscore": 11.75
             },
             {
               "waku": 7,
@@ -16833,10 +17066,26 @@
               "sashi": 1,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 5.67
+              "gscore": 5.92
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              6
+            ],
+            [
+              5,
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -17085,7 +17334,7 @@
     },
     {
       "id": "hofu",
-      "name": "hofu",
+      "name": "防府",
       "grade": "",
       "title": "",
       "category": "モーニング",
@@ -20180,26 +20429,6 @@
           "voteUrl": "https://keirin.jp/pc/top",
           "riders": [
             {
-              "waku": 1,
-              "num": 1,
-              "name": "植草 亮介",
-              "pref": "千 葉",
-              "age": 42,
-              "term": 90,
-              "class": "A1",
-              "style": "追",
-              "tokuten": 87.96,
-              "gear": 3.92,
-              "s": 1,
-              "b": 0,
-              "nige": 0,
-              "makuri": 0,
-              "sashi": 7,
-              "mark": 3,
-              "gscore": 10.06,
-              "gaudiMark": "○"
-            },
-            {
               "waku": 2,
               "num": 2,
               "name": "新垣 慶晃",
@@ -20237,7 +20466,7 @@
               "sashi": 0,
               "mark": 1,
               "gaudiMark": "△",
-              "gscore": 2.88
+              "gscore": 2.29
             },
             {
               "waku": 4,
@@ -20256,8 +20485,8 @@
               "makuri": 0,
               "sashi": 5,
               "mark": 0,
-              "gaudiMark": "▲",
-              "gscore": 6.68
+              "gscore": 7.94,
+              "gaudiMark": "○"
             },
             {
               "waku": 5,
@@ -20277,7 +20506,7 @@
               "sashi": 2,
               "mark": 2,
               "gaudiMark": "△",
-              "gscore": 15.14
+              "gscore": 17.53
             },
             {
               "waku": 6,
@@ -20297,7 +20526,7 @@
               "sashi": 0,
               "mark": 0,
               "gaudiMark": "△",
-              "gscore": 2.51
+              "gscore": 1.82
             },
             {
               "waku": 7,
@@ -20316,8 +20545,8 @@
               "makuri": 0,
               "sashi": 2,
               "mark": 1,
-              "gaudiMark": "△",
-              "gscore": 12.74
+              "gaudiMark": "▲",
+              "gscore": 13.93
             }
           ],
           "lineup": [
@@ -25156,9 +25385,99 @@
     }
   ],
   "quality": {
-    "errors": [],
-    "warnings": 18,
-    "checkedAt": "2026-12-07T22:03:39.053Z"
-  },
-  "resultsUpdatedAt": "2026-12-08T07:10:38.953Z"
+    "errors": [
+      "奈良1R: teppanに不正な買い目 1-3-6",
+      "奈良1R: teppanに不正な買い目 1-3-4",
+      "奈良1R: balanceに不正な買い目 1-3-6",
+      "奈良1R: balanceに不正な買い目 1-3-4",
+      "奈良1R: balanceに不正な買い目 2-3-6",
+      "奈良1R: shoubuに不正な買い目 1-3-6",
+      "奈良1R: shoubuに不正な買い目 1-3-4",
+      "奈良1R: shoubuに不正な買い目 1-2-3",
+      "奈良1R: shoubuに不正な買い目 2-3-6",
+      "奈良1R: shoubuに不正な買い目 2-3-4",
+      "奈良1R: shoubuに不正な買い目 3-4-6",
+      "奈良1R: 三連単shoubuに不正な買い目 1→2→3",
+      "奈良1R: 三連単shoubuに不正な買い目 1→3→2",
+      "奈良1R: 三連単shoubuに不正な買い目 1→3→5",
+      "奈良1R: 三連単shoubuに不正な買い目 1→3→6",
+      "奈良1R: 三連単shoubuに不正な買い目 1→5→3",
+      "奈良1R: 三連単shoubuに不正な買い目 1→6→3",
+      "奈良1R: 三連単shoubuに不正な買い目 2→1→3",
+      "奈良1R: 三連単shoubuに不正な買い目 2→3→1",
+      "奈良1R: 三連単shoubuに不正な買い目 2→3→6",
+      "奈良1R: F6dのadded (2-3-6) が不正な組",
+      "奈良1R: F6dのdropped (1-2-3) が不正な組",
+      "奈良1R: 厳選版(V2)の fukuSets に不正な組 1-2-3",
+      "奈良1R: 厳選版(V2)の fukuSets に不正な組 1-3-5",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→2→3",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→3→2",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→3→5",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→3→6",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→5→3",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→6→3",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 2→1→3",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 2→3→1",
+      "奈良1R: 厳選版(V2)の tanOrders.hit に不正な買い目 2→3→6",
+      "奈良1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→2→3",
+      "奈良1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→3→2",
+      "奈良1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→3→5",
+      "奈良1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→3→6",
+      "奈良1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→5→3",
+      "奈良1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→6→3",
+      "奈良1R: 厳選版(V2)の tanOrders.rec に不正な買い目 2→1→3",
+      "小倉1R: teppanに不正な買い目 1-2-5",
+      "小倉1R: teppanに不正な買い目 1-2-7",
+      "小倉1R: balanceに不正な買い目 1-2-5",
+      "小倉1R: balanceに不正な買い目 1-2-7",
+      "小倉1R: balanceに不正な買い目 1-5-7",
+      "小倉1R: balanceに不正な買い目 1-2-4",
+      "小倉1R: shoubuに不正な買い目 1-2-5",
+      "小倉1R: shoubuに不正な買い目 1-2-7",
+      "小倉1R: shoubuに不正な買い目 1-4-7",
+      "小倉1R: shoubuに不正な買い目 1-5-7",
+      "小倉1R: shoubuに不正な買い目 1-2-4",
+      "小倉1R: shoubuに不正な買い目 1-4-5",
+      "小倉1R: 三連単teppanに不正な買い目 2→1→5",
+      "小倉1R: 三連単teppanに不正な買い目 1→5→2",
+      "小倉1R: 三連単teppanに不正な買い目 5→2→1",
+      "小倉1R: 三連単teppanに不正な買い目 1→2→5",
+      "小倉1R: 三連単balanceに不正な買い目 2→1→5",
+      "小倉1R: 三連単balanceに不正な買い目 1→5→2",
+      "小倉1R: 三連単balanceに不正な買い目 5→2→1",
+      "小倉1R: 三連単balanceに不正な買い目 1→2→5",
+      "小倉1R: 三連単balanceに不正な買い目 2→5→1",
+      "小倉1R: 三連単balanceに不正な買い目 5→1→2",
+      "小倉1R: 三連単shoubuに不正な買い目 2→1→4",
+      "小倉1R: 三連単shoubuに不正な買い目 2→1→5",
+      "小倉1R: 三連単shoubuに不正な買い目 2→4→1",
+      "小倉1R: 三連単shoubuに不正な買い目 2→5→1",
+      "小倉1R: 三連単shoubuに不正な買い目 1→2→4",
+      "小倉1R: 三連単shoubuに不正な買い目 1→2→5",
+      "小倉1R: 三連単shoubuに不正な買い目 1→4→2",
+      "小倉1R: 三連単shoubuに不正な買い目 1→5→2",
+      "小倉1R: F6dのadded (1-2-4) が不正な組",
+      "小倉1R: F6dのdropped (1-4-7) が不正な組",
+      "小倉1R: 厳選版(V2)の fukuSets に不正な組 1-2-5",
+      "小倉1R: 厳選版(V2)の fukuSets に不正な組 1-2-4",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 2→1→4",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 2→1→5",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 2→4→1",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 2→5→1",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→2→4",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→2→5",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→4→2",
+      "小倉1R: 厳選版(V2)の tanOrders.hit に不正な買い目 1→5→2",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 2→1→4",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 2→1→5",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 2→1→3",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 2→4→1",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 2→5→1",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 2→3→1",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→2→4",
+      "小倉1R: 厳選版(V2)の tanOrders.rec に不正な買い目 1→2→5"
+    ],
+    "warnings": 0,
+    "checkedAt": "2026-12-08T07:19:46.516Z"
+  }
 }
