@@ -353,8 +353,32 @@ function setPmMode(m){
   renderContent();
   buildTicker();
 }
-// 生成側 scripts/pm-lib.mjs と同一ロジック (測定値再現済み)
-function computePlansPM(riders, anaNum){
+// 生成側 scripts/pm-lib.mjs と同一ロジック (測定値再現済み)。
+// マーカー補正版 (2026-12-12 朝生成から保存分に適用): 鉄板は素PMのまま、
+// バランス/勝負は強さにマーカー補正 (番手×決まり手先行など) を入れた順位で組む。
+// 過去日の後付け計算も補正版アルゴリズムに揃える。
+function pmMarkerScores(riders, lineup){
+  const by = new Map((riders || []).map(r => [r.num, r]));
+  const pos = new Map(), leader = new Map(), linelen = new Map();
+  for(const L of lineup || []){
+    const LL = (L || []).filter(n => by.has(n));
+    LL.forEach((n,i) => { pos.set(n,i); leader.set(n,LL[0]); linelen.set(n,LL.length); });
+  }
+  const mk = new Map();
+  for(const r of riders || []){
+    const n = r.num; const mkr = r.makuri || 0; let score = 0;
+    if(pos.get(n) === 1){
+      const ld = by.get(leader.get(n)); const atk = (ld.nige || 0) + (ld.makuri || 0);
+      if(atk >= 4) score = 3; else if(atk >= 2) score = 1.5;
+    }
+    if(pos.get(n) === 0 && linelen.get(n) === 1 && mkr >= 2) score = Math.max(score, 2.5);
+    if(pos.get(n) === 0 && mkr >= 3) score = Math.max(score, 2.0);
+    if((pos.get(n) ?? 0) >= 2 && (r.sashi || 0) >= 2) score = Math.max(score, 1.0);
+    mk.set(n, score);
+  }
+  return mk;
+}
+function computePlansPM(riders, anaNum, lineup){
   const SP = { '逃':5, '両':3, '追':1 };
   const scored = (riders || []).filter(r => r && typeof r.num === 'number' && typeof r.tokuten === 'number');
   if(scored.length < 3) return null;
@@ -362,35 +386,44 @@ function computePlansPM(riders, anaNum){
   const keys = scored.map(selKey);
   const mean = keys.reduce((a,x)=>a+x,0) / keys.length;
   const sd = Math.sqrt(keys.reduce((a,x)=>a+(x-mean)**2,0) / keys.length) || 1;
-  const ex = scored.map(r => Math.exp(0.72 * (selKey(r) - mean) / sd));
-  const tot = ex.reduce((a,x)=>a+x,0);
-  const prob = new Map(scored.map((r,i)=>[r.num, ex[i]/tot]));
-  const p3 = (a,b,c) => { const pa=prob.get(a), pb=prob.get(b), pc=prob.get(c); return pa * (pb/(1-pa)) * (pc/(1-pa-pb)); };
   const nums = scored.map(r=>r.num).sort((a,b)=>a-b);
-  const pairProb = new Map();
-  for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++){
-    const a=nums[i], b=nums[j]; let s=0;
-    for(const c of nums){ if(c===a||c===b) continue; s += p3(a,b,c)+p3(a,c,b)+p3(b,a,c)+p3(b,c,a)+p3(c,a,b)+p3(c,b,a); }
-    pairProb.set(a+'-'+b, s);
-  }
-  const pairMin = s => Math.min(pairProb.get(s[0]+'-'+s[1]), pairProb.get(s[0]+'-'+s[2]), pairProb.get(s[1]+'-'+s[2]));
-  const sets = [];
-  for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) for(let k=j+1;k<nums.length;k++) sets.push([nums[i],nums[j],nums[k]]);
-  const ranked = [...sets].sort((x,y)=>pairMin(y)-pairMin(x));
-  const anaRanked = anaNum != null ? ranked.filter(s=>s.includes(anaNum)) : [];
-  const mix = (k, nAna) => {
+  const rankedOf = (corrScale) => {
+    const mk = corrScale > 0 ? pmMarkerScores(scored, lineup) : null;
+    const ex = scored.map(r => {
+      if(!mk) return Math.exp(0.72 * (selKey(r) - mean) / sd);
+      const z = (selKey(r) - mean) / sd;
+      return Math.exp(0.72 * (z + 0.35 * corrScale * (mk.get(r.num) || 0)));
+    });
+    const tot = ex.reduce((a,x)=>a+x,0);
+    const prob = new Map(scored.map((r,i)=>[r.num, ex[i]/tot]));
+    const p3 = (a,b,c) => { const pa=prob.get(a), pb=prob.get(b), pc=prob.get(c); return pa * (pb/(1-pa)) * (pc/(1-pa-pb)); };
+    const pairProb = new Map();
+    for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++){
+      const a=nums[i], b=nums[j]; let s=0;
+      for(const c of nums){ if(c===a||c===b) continue; s += p3(a,b,c)+p3(a,c,b)+p3(b,a,c)+p3(b,c,a)+p3(c,a,b)+p3(c,b,a); }
+      pairProb.set(a+'-'+b, s);
+    }
+    const pairMin = s => Math.min(pairProb.get(s[0]+'-'+s[1]), pairProb.get(s[0]+'-'+s[2]), pairProb.get(s[1]+'-'+s[2]));
+    const sets = [];
+    for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) for(let k=j+1;k<nums.length;k++) sets.push([nums[i],nums[j],nums[k]]);
+    return [...sets].sort((x,y)=>pairMin(y)-pairMin(x));
+  };
+  const mix = (ranked, k, nAna) => {
+    const anaRanked = anaNum != null ? ranked.filter(s=>s.includes(anaNum)) : [];
     const out = anaRanked.slice(0,nAna).map(s=>s.join('-'));
     for(const s of ranked){ if(out.length>=k) break; const key=s.join('-'); if(!out.includes(key)) out.push(key); }
     return out.slice(0,k);
   };
-  return { teppan: mix(4,2), balance: mix(8,2), shoubu: mix(12,3) };
+  const rankedPlain = rankedOf(0);
+  const rankedCorr = rankedOf(0.6);
+  return { teppan: mix(rankedPlain,4,2), balance: mix(rankedCorr,8,2), shoubu: mix(rankedCorr,12,3) };
 }
 function pmPlansOf(r){
   const p = r && r.prediction; if(!p) return null;
   const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
-  if(p.plansPM && ok(p.plansPM.teppan) && ok(p.plansPM.balance) && ok(p.plansPM.shoubu)) return { plans: p.plansPM, retro: false };
-  const c = computePlansPM(r.riders, p.ana ? p.ana.num : null);
-  return c ? { plans: c, retro: true } : null;
+  if(p.plansPM && ok(p.plansPM.teppan) && ok(p.plansPM.balance) && ok(p.plansPM.shoubu)) return { plans: p.plansPM, retro: false, corr: !!(p.pmCorr && p.pmCorr.applied) };
+  const c = computePlansPM(r.riders, p.ana ? p.ana.num : null, r.lineup || null);
+  return c ? { plans: c, retro: true, corr: true } : null;
 }
 
 // V2データ (gensenPicks.tanOrders) が両案12点そろっている場合だけ返す。過去日データでは null
@@ -1456,9 +1489,10 @@ function renderContent(){
       const pmInfo = pmPlansOf(r);
       const usePM = pmMode === 'pm' && !!pmInfo;
       const dispPlans = usePM ? pmInfo.plans : p.plans;
-      html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode!=='pm'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='pm'?' active':'')+'" onclick="setPmMode(\'pm\')">PM版</button>' + (pmMode==='pm' ? '<span class="pm-label">' + (pmInfo && pmInfo.retro ? 'PM版（後付け検証）' : 'PM版（検証中）') + '</span>' : '') + '</div>';
-      if(pmMode === 'pm' && pmInfo && pmInfo.retro) html += '<div class="pm-note">PM版（後付け検証）：当時の公開予想ではありません。保存データから同じ計算で出した検証用の表示です。三連単・厳選・推奨は現行版のままです。</div>';
-      if(pmMode === 'pm' && pmInfo && !pmInfo.retro) html += '<div class="pm-note">PM版（検証中）：ワイドの絡み（pair-min）で組む三連複の代替版です。三連単・厳選・推奨は現行版のままです。</div>';
+      html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode!=='pm'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='pm'?' active':'')+'" onclick="setPmMode(\'pm\')">PM版</button>' + (pmMode==='pm' ? '<span class="pm-label">' + (pmInfo && pmInfo.retro ? 'PM版（後付け検証）' : (pmInfo && pmInfo.corr ? 'PM版（補正・検証中）' : 'PM版（検証中）')) + '</span>' : '') + '</div>';
+      if(pmMode === 'pm' && pmInfo && pmInfo.retro) html += '<div class="pm-note">PM版（後付け検証）：当時の公開予想ではありません。保存データから補正版と同じ計算で出した検証用の表示です。三連単・厳選・推奨は現行版のままです。</div>';
+      if(pmMode === 'pm' && pmInfo && !pmInfo.retro && pmInfo.corr) html += '<div class="pm-note">PM版（補正・検証中）：ワイドの絡み（pair-min）で組む三連複の代替版で、バランス/勝負は強さに型の補正（番手×決まり手先行など）を入れた版です。三連単・厳選・推奨は現行版のままです。</div>';
+      if(pmMode === 'pm' && pmInfo && !pmInfo.retro && !pmInfo.corr) html += '<div class="pm-note">PM版（検証中）：ワイドの絡み（pair-min）で組む三連複の代替版です。三連単・厳選・推奨は現行版のままです。</div>';
       if(pmMode === 'pm' && !pmInfo) html += '<div class="pm-note">このレースはPM版を計算できないため現行版を表示しています。</div>';
       html += '<div class="plan-tabs">' + tiers.map(([k,label])=>
         '<button class="plan-tab'+(k===defaultTier?' active':'')+(k===recK?' rec-tab':'')+'" onclick="switchPlan(this,\''+k+'\')">'+label+'（'+dispPlans[k].length+'点）</button>').join('') + '</div>';
@@ -1589,7 +1623,7 @@ function renderContent(){
           }
         }
       }
-      html += '<div style="font-size:12px;color:var(--sub);margin-top:6px">' + (usePM ? 'PM版の三連複は、ワイドの絡み（組の中で一番弱い組の強さ）が高い組から選んだ代替版です（鉄板4点・バランス8点・勝負12点、穴候補の組を含みます）。以下は現行版の説明です。' : '') + '鉄板は穴候補を中心にした買い目（全点に穴候補入り、9車立ては6点）。バランスは補助層とGAUDI純正を足したもの、勝負は中核5人（9車立ては6人）のボックスと併合したものです。' + ((p.pmTan && p.pmTan.applied) ? '三連単・鉄板/バランスは、PM版の組（絡み上位）の中で順列確率の高い順に選んだ4点/8点です（鉄板は全点に穴候補入り）。' : '三連単も穴候補を3着内に入れています。') + (gensenTanOrdersOf(p) ? '三連単・勝負は「厳選セット版」（的中重視の12点）です。厳選セットカードでは、的中重視／回収重視の2案を切り替えて表示できます。' : '三連単・勝負は「厳選セット版」：鉄板とバランス追加分から、展開の軸（本線ラインの先頭車と番手）を含む組を低オッズの中で優先して2組を選び、その全ての並び（12点）です。勝負追加分が「選定」（3区分で平均オッズ最小）のレースでは、鉄板の組の代わりに勝負追加分の組が入ります（常に2組12点）。オッズ未取得のレースは本命頭フォーメーションで代用し、厳選セットの並びを併記します。') + (r.odds ? '買い目横の数字は三連複オッズ（取得時点）です。' : '') + '</div>';
+      html += '<div style="font-size:12px;color:var(--sub);margin-top:6px">' + (usePM ? 'PM版の三連複は、ワイドの絡み（組の中で一番弱い組の強さ）が高い組から選んだ代替版です（鉄板4点・バランス8点・勝負12点、穴候補の組を含みます）。' + (pmInfo && pmInfo.corr ? '補正版では、バランス/勝負の強さに型の補正（番手×決まり手先行など、得点モデルが過小評価する型への加点）を入れています。' : '') + '以下は現行版の説明です。' : '') + '鉄板は穴候補を中心にした買い目（全点に穴候補入り、9車立ては6点）。バランスは補助層とGAUDI純正を足したもの、勝負は中核5人（9車立ては6人）のボックスと併合したものです。' + ((p.pmTan && p.pmTan.applied) ? '三連単・鉄板/バランスは、PM版の組（絡み上位）の中で順列確率の高い順に選んだ4点/8点です（鉄板は全点に穴候補入り）。' : '三連単も穴候補を3着内に入れています。') + (gensenTanOrdersOf(p) ? '三連単・勝負は「厳選セット版」（的中重視の12点）です。厳選セットカードでは、的中重視／回収重視の2案を切り替えて表示できます。' : '三連単・勝負は「厳選セット版」：鉄板とバランス追加分から、展開の軸（本線ラインの先頭車と番手）を含む組を低オッズの中で優先して2組を選び、その全ての並び（12点）です。勝負追加分が「選定」（3区分で平均オッズ最小）のレースでは、鉄板の組の代わりに勝負追加分の組が入ります（常に2組12点）。オッズ未取得のレースは本命頭フォーメーションで代用し、厳選セットの並びを併記します。') + (r.odds ? '買い目横の数字は三連複オッズ（取得時点）です。' : '') + '</div>';
     }
 
     // 裏三連単・裏三連複（荒れ候補レースのみ: ライン4本以上 かつ 信頼度★3以下。通常のプランとは別枠で、▼で開く）
