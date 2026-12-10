@@ -1803,8 +1803,8 @@ function trackPos(s, lanePx){
 // 各選手の「先頭からの遅れ」を局面ごとに補間して、展開そのものを再生する。
 // (従来の基礎速度方式は、並びが無いレース向けのフォールバックとして残す)
 const ANIM_PATTERNS = [
-  { key: 'A', name: '本線ライン決着', fin: 'finA', goal: 'goalA', top: 'topA' },
-  { key: 'B', name: '番手・差し浮上', fin: 'finB', goal: 'goalB', top: 'topB' },
+  { key: 'A', name: '本線決着・捲り不発', fin: 'finA', goal: 'goalA', top: 'topA' },
+  { key: 'B', name: '番手差し・先頭潰れ', fin: 'finB', goal: 'goalB', top: 'topB' },
   { key: 'C', name: '捲り・別線決着', fin: 'finC', goal: 'goalC', top: 'topC' },
   { key: 'D', name: '別線番手・差し浮上', fin: 'finD', goal: 'goalD', top: 'topD' },
   { key: 'E', name: '捲り・自力決着', fin: 'finE', goal: 'goalE', top: 'topE' },
@@ -1832,24 +1832,101 @@ function buildScenAnim(race){
     allNums.slice().sort((a, b) => a - b).forEach(n => { if(!out.includes(n)) out.push(n); });
     return out;
   };
+  // アニメーション専用の展開派生 (表示のみ。scenarioSim 本体・想定上位・%は不変):
+  // ラインが塊のまま動く隊列ではなく、先頭潰れ・捲り不発・ラインの割れが
+  // 読める最終順序に作り替える。実測ではライン先頭の3着内漏れ52.2%、
+  // 自分の番手に先着される50.6%で、「潰れ」は通常運転に近い。
+  const byNum = {}; (race.riders || []).forEach(r => { byNum[r.num] = r; });
+  const start = complete(sim.startOrder), mid = complete(sim.midOrder);
+  const mainLine = (sim.line || []).filter(n => byNum[n]);
+  const lead = mainLine[0], ban = mainLine[1], third = mainLine[2];
+  const rivLine = (sim.rivLine || []).filter(n => byNum[n]);
+  const rivLead = rivLine[0], rivBan = rivLine[1];
+  const bestOut = (sim.topA || []).find(n => !mainLine.includes(n)); // 別線のR2最上位
+  const moveTo = (order, num, idx) => {
+    const o = order.filter(n => n !== num);
+    if(num == null || !byNum[num]) return o;
+    o.splice(Math.min(idx, o.length), 0, num);
+    return o;
+  };
+  const frontOf = nums => { const o = []; nums.forEach(n => { if(n != null && byNum[n] && !o.includes(n)) o.push(n); }); return o; };
+  const withRest = front => front.concat(mid.filter(n => !front.includes(n)));
+  // ゴール想定の後方をラインの塊でなく入り乱れさせる (ラインごとに1人ずつ交互)
+  const interleave = (front, rest) => {
+    const groups = [];
+    (race.lineup || []).forEach(g => { const m = g.filter(n => rest.includes(n)); if(m.length) groups.push(m.slice()); });
+    const grouped = new Set(groups.flat());
+    const out = front.slice();
+    let added = true;
+    while(added){ added = false; for(const g of groups){ const n = g.shift(); if(n != null){ out.push(n); added = true; } } }
+    rest.forEach(n => { if(!grouped.has(n)) out.push(n); });
+    return out;
+  };
+  // A改 (捲り不発・後方崩れ): 別線が並びかけるが届かず、攻撃したラインが本線3番手の後ろへ下がる
+  const finA2 = moveTo(moveTo(mid, rivBan, 4), rivLead, 2);
+  const frontA = frontOf((sim.topA || []).concat([third]));
+  const restA = mid.filter(n => !frontA.includes(n));
+  const nonRivA = restA.filter(n => !rivLine.includes(n)), rivRestA = restA.filter(n => rivLine.includes(n));
+  const goalA2 = frontA.concat(nonRivA.slice(0, 2), rivRestA.slice(0, 1), nonRivA.slice(2), rivRestA.slice(1));
+  // B改 (番手差し・先頭潰れ): 先頭が4〜6番手まで落ち、3番手は別線の後ろに落ちてラインが割れる
+  const finB2 = ban != null ? withRest(frontOf([ban, lead, bestOut, third])) : complete(sim.finB);
+  let goalB2 = complete(sim.goalB);
+  if(ban != null){
+    const frontB = frontOf([ban, bestOut, rivBan, third]);
+    mid.forEach(n => { if(frontB.length < 3 && n !== lead && !frontB.includes(n)) frontB.push(n); }); // 先頭が最低4着まで落ちるよう前を埋める
+    goalB2 = withRest(frontOf(frontB.concat([lead])));
+  }
+  // C〜E改: 最終順序の後方を他ラインと交錯させる
+  const finC2 = rivLead != null ? withRest(frontOf([rivLead, lead, rivBan, ban])) : complete(sim.finC);
+  const goalC2 = sim.topC ? interleave(sim.topC.slice(), mid.filter(n => !sim.topC.includes(n))) : complete(sim.goalC);
+  const dLead = sim.dGrpTop ? sim.dGrpTop[0] : null;
+  const finD2 = sim.dAxisTop != null ? withRest(frontOf([dLead, lead, sim.dAxisTop, ban])) : complete(sim.finD);
+  const goalD2 = sim.topD ? interleave(sim.topD.slice(), mid.filter(n => !sim.topD.includes(n))) : complete(sim.goalD);
+  const eBan = sim.eGrpTop ? sim.eGrpTop[1] : null;
+  const finE2 = sim.eAxisTop != null ? withRest(frontOf([sim.eAxisTop, lead, eBan, ban])) : complete(sim.finE);
+  const goalE2 = sim.topE ? interleave(sim.topE.slice(), mid.filter(n => !sim.topE.includes(n))) : complete(sim.goalE);
+  // F (ライン崩れ・混戦): 最終周回でラインが解け、個人の強さ＋レース固定シードの揺らぎで入り乱れる
+  const finF = moveTo(moveTo(mid, rivBan, 3), rivLead, 1);
+  const randF = mulberry32(animSeed((race._key || '') + '|' + race.no + '|F'));
+  const STYLE_PTS_F = { '逃': 5, '両': 3, '追': 1 };
+  const goalF = (race.riders || []).map(r => ({
+    num: r.num,
+    v: (r.tokuten || 0) + (STYLE_PTS_F[r.style] || 0) * 0.5 + ((r.gear != null && r.gear >= 3.93) ? 1.0 : 0) + (randF() - 0.5) * 12,
+  })).sort((a, b) => b.v - a.v || a.num - b.num).map(x => x.num);
+  for(let t = 0; t < 3 && goalF.length >= 5 && goalF.filter((n, i) => mid[i] !== n).length < 4; t++){
+    const hi = Math.min(goalF.length - 1, 6);
+    for(let i = hi; i > 1; i--){ const j = 1 + Math.floor(randF() * i); [goalF[i], goalF[j]] = [goalF[j], goalF[i]]; } // 入り乱れが足りなければ交錯を足す
+  }
+  // G (先頭潰れ・番手追い上げ): 先頭が5〜7番手まで落ち、番手が勝ち、3番手も脱落する
+  const finG = withRest(frontOf([lead, ban, bestOut, third]));
+  const gFront = frontOf([ban != null ? ban : bestOut, bestOut, rivBan]);
+  mid.forEach(n => { if(gFront.length < 4 && n !== lead && n !== third && !gFront.includes(n)) gFront.push(n); });
+  const goalG = withRest(frontOf(gFront.concat([third, lead])));
+  const derived = {
+    A: [finA2, goalA2], B: [finB2, goalB2], C: [finC2, goalC2], D: [finD2, goalD2], E: [finE2, goalE2],
+  };
   const patterns = ANIM_PATTERNS.map((p, i) => ({
     key: p.key, name: p.name, pct: sim.pct[i],
-    orders: [complete(sim.startOrder), complete(sim.midOrder), complete(sim[p.fin]), complete(sim[p.goal])],
+    orders: [start, mid, complete(derived[p.key][0]), complete(derived[p.key][1])],
     top: sim[p.top] ? sim[p.top].slice() : null,
   }));
+  patterns.push({ key: 'F', name: 'ライン崩れ・混戦', pct: null, variation: true,
+    orders: [start, mid, complete(finF), complete(goalF)], top: goalF.slice(0, 3) });
+  patterns.push({ key: 'G', name: '先頭潰れ・番手追い上げ', pct: null, variation: true,
+    orders: [start, mid, complete(finG), complete(goalG)], top: goalG.slice(0, 3) });
   let actualKey = null;
   if(race.result && race.result.top3 && race.result.top3.length >= 3){
     const rk = race.result.top3.map(Number).sort((a, b) => a - b).join('-');
-    for(const p of patterns){ if(p.top && p.top.map(Number).sort((a, b) => a - b).join('-') === rk){ actualKey = p.key; break; } }
+    for(const p of patterns){ if(p.pct != null && p.top && p.top.map(Number).sort((a, b) => a - b).join('-') === rk){ actualKey = p.key; break; } }
   }
   let defKey = actualKey, best = -1;
-  if(!defKey) for(const p of patterns){ if(p.pct > best){ best = p.pct; defKey = p.key; } }
+  if(!defKey) for(const p of patterns){ if(p.pct != null && p.pct > best){ best = p.pct; defKey = p.key; } }
   return { sim, patterns, defKey, actualKey };
 }
 
 function baseAnim(ctx, total, L, V, race){
   return { ctx, canvas: ctx.canvas, state: [], total, L, V, playing: false, finished: [], bellRang: false, bellAt: 0, last: 0, raf: 0, done: false,
-    venue: race._venue || '', no: race.no, said: { start: false, final: false, chase: false, move: false }, leaderNum: null, leaderSpokeAt: performance.now(), atBell: null,
+    venue: race._venue || '', no: race.no, said: { start: false, final: false, chase: false, move: false, collapse: false, fail: false, scramble: false }, leaderNum: null, leaderSpokeAt: performance.now(), atBell: null,
     mode: 'legacy', D: 0, patKey: null, pat: null, race: null };
 }
 
@@ -1864,9 +1941,9 @@ function setupScenAnim(race, scen, patKey, ctx, total, L, V){
   // 「別線が捲りに来て本線が振り払う」「番手が内を差しに来る」等の
   // 一時的な仕掛け (excursion) を入れて、展開として読める動きにする。
   // excursion は区間の中で山なりに前へ出て、区間終わりには元の順序へ戻る。
-  const excursions = {}; // num -> [{seg, amp(px), peak, laneAmp}]
+  const excursions = {}; // num -> [{seg, amp(px), peak, laneAmp}] amp負=失速して下がる動き
   const addExc = (num, seg, amp, peak, laneAmp) => {
-    if(num == null || !byNum.has(num) || amp <= 0) return;
+    if(num == null || !byNum.has(num) || !amp) return;
     (excursions[num] = excursions[num] || []).push({ seg, amp, peak, laneAmp: laneAmp || 0 });
   };
   const gap = ANIM_KF_GAP[1];
@@ -1899,14 +1976,72 @@ function setupScenAnim(race, scen, patKey, ctx, total, L, V){
     if(sim.eAxis != null) addExc(sim.eAxis, 1, gap * 1.0, 0.6, 1.45);
     const eg = (race.lineup || []).find(g => g[0] === sim.eAxis);
     if(eg && eg[1] != null) addExc(eg[1], 1, gap * 0.6, 0.68, 0.9);
+  } else if(pat.key === 'F'){
+    // 別線が並びかけてラインが解け始める
+    if(rivalLine[0] != null) addExc(rivalLine[0], 1, gap * 1.1, 0.6, 1.3);
+    if(mainLine[0] != null) addExc(mainLine[0], 1, gap * 0.4, 0.5, 0.3);
+  } else if(pat.key === 'G'){
+    // 最終周回の入りで先頭が失速し始める (潰れの前兆)
+    if(mainLine[0] != null) addExc(mainLine[0], 1, -gap * 0.9, 0.88, 0.5);
+    if(mainLine[1] != null) addExc(mainLine[1], 1, gap * 0.6, 0.8, -0.7);
   }
-  // 区間2 (最後の直線): 4〜5番手の追い上げ (届かずに終わる伸び) と上位の競り合い
-  pat.orders[2].slice(3, 5).forEach((n, i) => {
-    addExc(n, 2, gap * (0.85 - i * 0.25), 0.82, i === 0 ? 0.9 : -0.6);
+  // 区間2 (最後の直線): ライン崩れの動き (失速=負のexcursion) をパターンごとに付ける
+  const leadN = mainLine[0], banN = mainLine[1], thirdN = mainLine[2];
+  if(pat.key === 'A'){
+    // 捲り不発: 攻撃した別線が失速して本線3番手の後ろへ下がり、後方が伸びる
+    if(rivalLine[0] != null) addExc(rivalLine[0], 2, -gap * 1.15, 0.5, 0.55);
+    if(rivalLine[1] != null) addExc(rivalLine[1], 2, -gap * 0.7, 0.58, 0.4);
+    if(thirdN != null) addExc(thirdN, 2, gap * 0.45, 0.7, -0.4);
+  } else if(pat.key === 'B'){
+    // 先頭潰れ: 先頭が外へ膨らみながら失速し、番手が内から差す。3番手も付ききれない
+    if(leadN != null) addExc(leadN, 2, -gap * 1.7, 0.42, 0.8);
+    if(banN != null) addExc(banN, 2, gap * 0.75, 0.55, -0.85);
+    if(thirdN != null) addExc(thirdN, 2, -gap * 0.65, 0.6, 0.3);
+  } else if(pat.key === 'C'){
+    if(leadN != null) addExc(leadN, 2, -gap * 0.95, 0.5, 0.6);
+    if(banN != null) addExc(banN, 2, -gap * 0.5, 0.55, 0.3);
+  } else if(pat.key === 'D'){
+    if(leadN != null) addExc(leadN, 2, -gap * 0.75, 0.5, 0.5);
+  } else if(pat.key === 'E'){
+    if(leadN != null) addExc(leadN, 2, -gap * 0.85, 0.5, 0.6);
+  } else if(pat.key === 'F'){
+    // 混戦: 順位を大きく落とす選手は失速し、上げる選手は外から伸びる
+    pat.orders[2].forEach(n => {
+      const g = rankAt(2, n) - rankAt(3, n);
+      if(g <= -2) addExc(n, 2, -gap * (0.7 + Math.min(1.2, (-g - 2) * 0.3)), 0.5, 0.5);
+      else if(g >= 2) addExc(n, 2, gap * 0.6, 0.55, 0.9);
+    });
+  } else if(pat.key === 'G'){
+    // 先頭が大きく失速して落ち、番手が内から追い上げ、3番手も脱落する
+    if(leadN != null) addExc(leadN, 2, -gap * 2.3, 0.38, 0.9);
+    if(banN != null) addExc(banN, 2, gap * 0.95, 0.5, -0.9);
+    if(thirdN != null) addExc(thirdN, 2, -gap * 1.05, 0.55, 0.45);
+  }
+  // 4〜5番手の追い上げ (届かずに終わる伸び)
+  if(pat.key !== 'F' && pat.key !== 'G'){
+    pat.orders[2].slice(3, 5).forEach((n, i) => {
+      addExc(n, 2, gap * (0.85 - i * 0.25), 0.82, i === 0 ? 0.9 : -0.6);
+    });
+  }
+  // 非均一ギャップ: 順位を大きく落とす (失速する) 選手の前で間隔が開き、隊列が伸びる
+  const offsOf = pat.orders.map((order, k) => {
+    const m = {}; let acc = 0;
+    order.forEach((n, idx) => {
+      if(idx > 0){
+        let extra = 0;
+        if(k >= 2){
+          const loss = rankAt(k, n) - rankAt(k - 1, n); // 正=順位を落とした
+          if(loss >= 2) extra = Math.min(k === 3 ? 48 : 28, (loss - 1) * (k === 3 ? 16 : 10));
+        }
+        acc += ANIM_KF_GAP[k] + extra;
+      }
+      m[n] = acc;
+    });
+    return m;
   });
   const state = pat.orders[0].map(num => {
     const r = byNum.get(num) || { name: '', gaudiMark: '' };
-    const offs = pat.orders.map((order, k) => order.indexOf(num) * ANIM_KF_GAP[k]);
+    const offs = [0, 1, 2, 3].map(k => offsOf[k][num]);
     // 区間ごとの動き計画: 順位を上げる=仕掛け (加速バースト＋外/内への進路変更)、
     // 順位を落とす=抜かれる (遅れて失速し内へ下がる)、上位で守る=振り払う素振り
     const plans = [];
@@ -1919,9 +2054,9 @@ function setupScenAnim(race, scen, patKey, ctx, total, L, V){
       win[0] = Math.min(0.8, win[0] + shift); win[1] = Math.min(1, win[1] + shift * 0.5);
       plans.push({
         gain, win,
-        laneAmp: gain >= 1 ? (inside ? -1.15 : 1.35) : gain <= -1 ? -0.55 : 0,
+        laneAmp: gain >= 1 ? (inside ? -1.15 : 1.35) : gain <= -3 ? 0.65 : gain <= -1 ? -0.55 : 0, // 大きく崩れる選手は外へ膨らみながら下がる
         surge: gain >= 2 ? 15 : gain === 1 ? 9 : 0,          // 仕掛けの加速オーバーシュート (px)
-        fade: gain <= -2 ? 13 : gain === -1 ? 8 : 0,          // 抜かれて下がる量 (px)
+        fade: gain <= -2 ? Math.min(42, 13 + (-gain - 2) * 9) : gain === -1 ? 8 : 0, // 抜かれて下がる量 (px)。落差が大きいほど深く沈む
         defend: (rankAt(k, num) <= 2 && gain <= 0 && (lineIdxOf[num] || 0) === 0) ? 1 : 0,
       });
     }
@@ -2000,7 +2135,7 @@ function initAnim(race, patKey){
   if(patSel && patWrap){
     if(scen){
       patWrap.style.display = '';
-      patSel.innerHTML = scen.patterns.map(p => '<option value="' + p.key + '">パターン' + p.key + ' ' + p.name + '（目安' + p.pct + '%）' + (scen.actualKey === p.key ? '＝実際の展開' : '') + '</option>').join('');
+      patSel.innerHTML = scen.patterns.map(p => '<option value="' + p.key + '">パターン' + p.key + ' ' + p.name + (p.pct != null ? '（目安' + p.pct + '%）' : '（展開バリエーション）') + (scen.actualKey === p.key ? '＝実際の展開' : '') + '</option>').join('');
       patSel.value = ANIM.patKey;
       patSel.onchange = () => initAnim(race, patSel.value);
     } else {
@@ -2011,11 +2146,11 @@ function initAnim(race, patKey){
   }
   const patLabel = document.getElementById('animPatLabel');
   if(patLabel) patLabel.textContent = scen
-    ? '想定展開アニメーション（パターン' + ANIM.patKey + '・' + ANIM.pat.name + '／目安' + ANIM.pat.pct + '%' + (scen.actualKey === ANIM.patKey ? '＝実際の展開' : '') + '）'
+    ? '想定展開アニメーション（パターン' + ANIM.patKey + '・' + ANIM.pat.name + (ANIM.pat.pct != null ? '／目安' + ANIM.pat.pct + '%' : '／展開バリエーション') + (scen.actualKey === ANIM.patKey ? '＝実際の展開' : '') + '）'
     : 'シミュレーション（予想ベース）';
   const noteEl = document.getElementById('animNote');
   if(noteEl) noteEl.textContent = scen
-    ? '展開シミュレーションの隊列（発走→中盤→最終周回→ゴール想定）どおりに動きます。実際の結果とは関係ありません。'
+    ? '展開シミュレーションの隊列（発走→中盤→最終周回→ゴール想定）をもとに、先頭潰れやラインの割れも含めて動きます。F・Gは目安%のない展開バリエーションです。実際の結果とは関係ありません。'
     : '着順は印・脚質・並びから作る想定です。実際の結果とは関係ありません。';
   drawAnim(); updateAnimOrder();
 }
@@ -2064,7 +2199,8 @@ function stepScenAnim(dt){
     for(const ex of s.excursions){
       if(ex.seg !== seg) continue;
       const b = bumpCurve(rawU, ex.peak);
-      off -= ex.amp * b; burst = Math.max(burst, Math.min(1, b * ex.amp / 40));
+      off -= ex.amp * b; // amp負=失速して下がる
+      if(ex.amp > 0) burst = Math.max(burst, Math.min(1, b * ex.amp / 40));
       lane += ex.laneAmp * b;
     }
     s.burst = burst;
@@ -2105,11 +2241,13 @@ function scenPhaseText(leader){
   else if(p >= 0.3) ph = '中盤';
   // パターンごとの展開の見どころを局面に添える
   const story = {
-    A: [null, '別線の捲りを本線が振り払う', '本線が押し切る'],
-    B: [null, '番手が内をうかがう', '番手の差し'],
+    A: [null, '別線の捲りが届かず後方が崩れる', '本線が押し切る'],
+    B: [null, '番手が内をうかがう', '先頭が潰れて番手が差す'],
     C: [null, '別線が捲って出る', '別線決着'],
     D: [null, '別線が仕掛ける', '別線番手の差し'],
     E: [null, '捲り一発', '自力が押し切る'],
+    F: [null, 'ラインが解け始める', '混戦の直線'],
+    G: [null, '先頭に異変', '先頭潰れ、番手が追い上げる'],
   }[ANIM.patKey] || [];
   const seg = p < 0.38 ? 0 : p < 0.68 ? 1 : 2;
   if(story[seg]) ph += '（' + story[seg] + '）';
@@ -2143,6 +2281,25 @@ function animFrame(now){
       const lineIdx = (ANIM.race.lineup || []).reduce((acc, g) => { const i = g.indexOf(winner); return i >= 0 ? i : acc; }, -1);
       if(lineIdx === 1) speak('番手の' + winner + '番、' + (wr ? wr.name : '') + 'が差してきました', true);
       else speak(winner + '番、' + (wr ? wr.name : '') + 'が仕掛けて先頭に立ちました', true);
+    }
+  }
+  // 実況: ライン崩れ (先頭潰れ・捲り不発・混戦)
+  if(ANIM.mode === 'scen' && ANIM.pat && ANIM.scen){
+    const pNow = Math.min(1, ANIM.D / ANIM.total);
+    const mainLead = (ANIM.scen.sim.line || [])[0];
+    const leadRank = order.findIndex(s => s.num === mainLead);
+    if((ANIM.patKey === 'B' || ANIM.patKey === 'G') && !ANIM.said.collapse && pNow > 0.74 && leadRank >= 3){
+      ANIM.said.collapse = true; ANIM.leaderSpokeAt = now;
+      const lr = state.find(s => s.num === mainLead);
+      speak('先頭の' + mainLead + '番、' + (lr ? lr.name : '') + 'が潰れました', true);
+    }
+    if(ANIM.patKey === 'A' && !ANIM.said.fail && pNow > 0.82){
+      ANIM.said.fail = true; ANIM.leaderSpokeAt = now;
+      speak('捲りが届きません。本線が押し切ります', true);
+    }
+    if(ANIM.patKey === 'F' && !ANIM.said.scramble && pNow > 0.72){
+      ANIM.said.scramble = true; ANIM.leaderSpokeAt = now;
+      speak('ラインが崩れて混戦です', true);
     }
   }
   // 実況: 鐘のあと後方から大きく上がってきた選手 (従来方式のみ。シナリオ連動は上の仕掛け実況で代替)
@@ -2214,9 +2371,15 @@ function drawAnim(now){
   for(const gid in byLine){
     const members = byLine[gid].sort((a, b) => (a.lineIdx || 0) - (b.lineIdx || 0));
     if(members.length < 2) continue;
-    ctx.beginPath();
-    members.forEach((s, i) => { const p = posOf.get(s.num); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
-    ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.lineWidth = 7; ctx.stroke();
+    // ラインが割れたら線を切る: 間隔が開くほど薄くし、大きく離れたら描かない
+    for(let i = 1; i < members.length; i++){
+      const a = members[i - 1], b = members[i];
+      const gapPx = Math.abs(a.dist - b.dist);
+      if(gapPx > 170) continue;
+      const pa = posOf.get(a.num), pb = posOf.get(b.num);
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (gapPx > 90 ? 0.16 : 0.38) + ')'; ctx.lineWidth = 7; ctx.stroke();
+    }
   }
   const sorted = [...ANIM.state].sort((a, b) => a.dist - b.dist); // 後方から描く
   for(const s of sorted){
