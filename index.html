@@ -105,6 +105,12 @@
   .scen-pat.fin-match{border:1.5px solid #16a34a;border-radius:10px;padding-left:10px;padding-right:10px;background:rgba(22,163,74,.06)}
   .fin-pat-badge{display:inline-block;background:#16a34a;color:#fff;border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:800}
   .plan-panel .ana{margin-top:8px;font-size:13.5px;color:var(--accent)}
+  .pm-toggle{display:inline-flex;align-items:center;gap:4px;margin:13px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .pm-btn{border:0;background:transparent;color:var(--sub);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;font-weight:800;transition:.15s}
+  .pm-btn.active{background:linear-gradient(135deg,#6db9ff,#2f7fe0);color:#04182e}
+  .pm-label{font-size:12px;color:#a8d4ff;font-weight:800;padding:0 8px}
+  .pm-note{margin:8px 0 0;padding:7px 11px;border:1px solid rgba(109,185,255,.5);border-radius:10px;background:rgba(47,127,224,.10);color:#a8d4ff;font-size:12.5px;font-weight:700}
+  .pm-hit{margin-top:6px;font-size:13px;font-weight:800;color:#a8d4ff}
   .rec-chip{display:inline-block;margin:2px 0 8px;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700}
   .rec-buy{background:#e3f4e5;color:#1c6b2a;border:1px solid #9ed3a6}
   .rec-skip{background:#f3f3f3;color:#777;border:1px solid #ccc}
@@ -333,6 +339,60 @@ function setGensenTanMode(m){
   try{ localStorage.setItem('gaudi-gensen-tan-mode', m); }catch(_){ }
   renderContent();
 }
+// PM版 三連複の切替 (2026-12-11 雅樹さん指示)。既定は現行版。PM版はワイドの
+// 絡み (pair-min) で組む三連複の代替版で、三連単・厳選・推奨は現行のまま。
+// prediction.plansPM がある日 (2026-12-11以降の朝生成) はそれを使い、無い
+// 過去日は riders の tokuten/style と prediction.ana.num から同じ計算で出す
+// (後付け検証として明示する)。保存データは書き換えない。
+let pmMode = 'current';
+try{ pmMode = localStorage.getItem('gaudi-pm-mode') === 'pm' ? 'pm' : 'current'; }catch(_){ }
+function setPmMode(m){
+  if(m !== 'pm' && m !== 'current') return;
+  pmMode = m;
+  try{ localStorage.setItem('gaudi-pm-mode', m); }catch(_){ }
+  renderContent();
+  buildTicker();
+}
+// 生成側 scripts/pm-lib.mjs と同一ロジック (測定値再現済み)
+function computePlansPM(riders, anaNum){
+  const SP = { '逃':5, '両':3, '追':1 };
+  const scored = (riders || []).filter(r => r && typeof r.num === 'number' && typeof r.tokuten === 'number');
+  if(scored.length < 3) return null;
+  const selKey = r => r.tokuten + (SP[r.style] ?? 0) * 0.5;
+  const keys = scored.map(selKey);
+  const mean = keys.reduce((a,x)=>a+x,0) / keys.length;
+  const sd = Math.sqrt(keys.reduce((a,x)=>a+(x-mean)**2,0) / keys.length) || 1;
+  const ex = scored.map(r => Math.exp(0.72 * (selKey(r) - mean) / sd));
+  const tot = ex.reduce((a,x)=>a+x,0);
+  const prob = new Map(scored.map((r,i)=>[r.num, ex[i]/tot]));
+  const p3 = (a,b,c) => { const pa=prob.get(a), pb=prob.get(b), pc=prob.get(c); return pa * (pb/(1-pa)) * (pc/(1-pa-pb)); };
+  const nums = scored.map(r=>r.num).sort((a,b)=>a-b);
+  const pairProb = new Map();
+  for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++){
+    const a=nums[i], b=nums[j]; let s=0;
+    for(const c of nums){ if(c===a||c===b) continue; s += p3(a,b,c)+p3(a,c,b)+p3(b,a,c)+p3(b,c,a)+p3(c,a,b)+p3(c,b,a); }
+    pairProb.set(a+'-'+b, s);
+  }
+  const pairMin = s => Math.min(pairProb.get(s[0]+'-'+s[1]), pairProb.get(s[0]+'-'+s[2]), pairProb.get(s[1]+'-'+s[2]));
+  const sets = [];
+  for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) for(let k=j+1;k<nums.length;k++) sets.push([nums[i],nums[j],nums[k]]);
+  const ranked = [...sets].sort((x,y)=>pairMin(y)-pairMin(x));
+  const anaRanked = anaNum != null ? ranked.filter(s=>s.includes(anaNum)) : [];
+  const mix = (k, nAna) => {
+    const out = anaRanked.slice(0,nAna).map(s=>s.join('-'));
+    for(const s of ranked){ if(out.length>=k) break; const key=s.join('-'); if(!out.includes(key)) out.push(key); }
+    return out.slice(0,k);
+  };
+  return { teppan: mix(4,2), balance: mix(8,2), shoubu: mix(12,3) };
+}
+function pmPlansOf(r){
+  const p = r && r.prediction; if(!p) return null;
+  const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
+  if(p.plansPM && ok(p.plansPM.teppan) && ok(p.plansPM.balance) && ok(p.plansPM.shoubu)) return { plans: p.plansPM, retro: false };
+  const c = computePlansPM(r.riders, p.ana ? p.ana.num : null);
+  return c ? { plans: c, retro: true } : null;
+}
+
 // V2データ (gensenPicks.tanOrders) が両案12点そろっている場合だけ返す。過去日データでは null
 function gensenTanOrdersOf(p){
   const t = p && p.gensenPicks && p.gensenPicks.tanOrders;
@@ -736,6 +796,21 @@ function buildTicker(){
         if(cd && p.plansTan.shoubu.some(o => String(o).replace(/→/g, '-') === cd)) gT++;
       }
       if(gN) text += '　　✦ 厳選セット的中：三連複' + gF + '件・三連単' + gT + '件（対象' + gN + 'R）';
+    }
+    // PM版表示中はPM版三連複の的中率も併記する (現行の的中率とは別計算)
+    if(pmMode === 'pm'){
+      const pmRate = (tier) => {
+        let n = 0, hit = 0;
+        for(const { r } of fin){
+          const info = pmPlansOf(r);
+          if(!info || !info.plans[tier]) continue;
+          n++;
+          const wk = r.result.sanrenpuku ? r.result.sanrenpuku.combo.split('-').map(Number).sort((a,b)=>a-b).join('-') : (r.result.top3 ? [...r.result.top3].sort((a,b)=>a-b).join('-') : null);
+          if(wk && info.plans[tier].map(c=>c.split('-').map(Number).sort((a,b)=>a-b).join('-')).includes(wk)) hit++;
+        }
+        return n ? Math.round(hit / n * 100) : 0;
+      };
+      text += '　　🧪 PM版三連複：鉄板' + pmRate('teppan') + '%・バランス' + pmRate('balance') + '%・勝負' + pmRate('shoubu') + '%';
     }
     const mans = [];
     for(const { v, r } of fin){
@@ -1377,12 +1452,20 @@ function renderContent(){
         .filter(([k])=>p.plans[k] && p.plans[k].length);
       let defaultTier = (recK && p.plans[recK]) ? recK : (p.plans.balance ? 'balance' : (tiers[0] && tiers[0][0]));
       if(state.planPick && state.planPick.key === raceViewKey() && p.plans[state.planPick.tier]) defaultTier = state.planPick.tier;
+      // PM版切替: 三連複の表示だけをPM版に替える (三連単・厳選・推奨は現行のまま)
+      const pmInfo = pmPlansOf(r);
+      const usePM = pmMode === 'pm' && !!pmInfo;
+      const dispPlans = usePM ? pmInfo.plans : p.plans;
+      html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode!=='pm'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='pm'?' active':'')+'" onclick="setPmMode(\'pm\')">PM版</button>' + (pmMode==='pm' ? '<span class="pm-label">' + (pmInfo && pmInfo.retro ? 'PM版（後付け検証）' : 'PM版（検証中）') + '</span>' : '') + '</div>';
+      if(pmMode === 'pm' && pmInfo && pmInfo.retro) html += '<div class="pm-note">PM版（後付け検証）：当時の公開予想ではありません。保存データから同じ計算で出した検証用の表示です。三連単・厳選・推奨は現行版のままです。</div>';
+      if(pmMode === 'pm' && pmInfo && !pmInfo.retro) html += '<div class="pm-note">PM版（検証中）：ワイドの絡み（pair-min）で組む三連複の代替版です。三連単・厳選・推奨は現行版のままです。</div>';
+      if(pmMode === 'pm' && !pmInfo) html += '<div class="pm-note">このレースはPM版を計算できないため現行版を表示しています。</div>';
       html += '<div class="plan-tabs">' + tiers.map(([k,label])=>
-        '<button class="plan-tab'+(k===defaultTier?' active':'')+(k===recK?' rec-tab':'')+'" onclick="switchPlan(this,\''+k+'\')">'+label+'（'+p.plans[k].length+'点）</button>').join('') + '</div>';
+        '<button class="plan-tab'+(k===defaultTier?' active':'')+(k===recK?' rec-tab':'')+'" onclick="switchPlan(this,\''+k+'\')">'+label+'（'+dispPlans[k].length+'点）</button>').join('') + '</div>';
       // 区分別平均オッズ（鉄板／バランス追加分／勝負追加分、除外なしの単純平均）
       const normC = c => c.split('-').map(Number).sort((a,b)=>a-b).join('-');
       const planSet = {};
-      ['teppan','balance','shoubu'].forEach(k=>{ planSet[k] = new Set((p.plans[k]||[]).map(normC)); });
+      ['teppan','balance','shoubu'].forEach(k=>{ planSet[k] = new Set((dispPlans[k]||[]).map(normC)); });
       const portionCombos = k => k==='teppan' ? [...planSet.teppan]
         : k==='balance' ? [...planSet.balance].filter(c=>!planSet.teppan.has(c))
         : [...planSet.shoubu].filter(c=>!planSet.balance.has(c));
@@ -1395,7 +1478,7 @@ function renderContent(){
         });
       }
       html += tiers.map(([k])=>
-        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(k===recK?'<span class="rec-tag">⭐ 複おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+p.plans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(c)); }).join(' ／ ')+'</div>' +
+        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(usePM?'（PM版）':'')+(k===recK?'<span class="rec-tag">⭐ 複おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+dispPlans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(c)); }).join(' ／ ')+'</div>' + (usePM && r.result && winPukuKey ? '<div class="pm-hit">' + (dispPlans[k].map(normC).includes(winPukuKey) ? 'PM版：的中 🎯' + (r.result.sanrenpuku && r.result.sanrenpuku.payout ? '（払戻 ¥' + r.result.sanrenpuku.payout.toLocaleString() + '）' : '') : 'PM版：不的中') + '</div>' : '') +
         (p.plansTan && p.plansTan[k] ? '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">三連単'+(k===recKTan?'<span class="rec-tag">⭐ 単おすすめ</span>':'')+'</div><div class="combos" style="font-size:15px">'+p.plansTan[k].map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div>' : '') +
         (k==='shoubu' && dispSplit ? '<div class="rec-chip rec-buy">判定：複 '+esc(dispSplit.puku.label)+'（'+esc(dispSplit.puku.reason)+'）／単 '+esc(dispSplit.tan.label)+'（'+esc(dispSplit.tan.reason)+'）</div>' : '') +
         (k==='shoubu' && p.ana ? '<div class="ana">穴候補: '+p.ana.num+'番 '+esc(p.ana.name)+'（'+esc(p.ana.reason)+'）</div>' : '') +
@@ -1506,7 +1589,7 @@ function renderContent(){
           }
         }
       }
-      html += '<div style="font-size:12px;color:var(--sub);margin-top:6px">鉄板は穴候補を中心にした買い目（全点に穴候補入り、9車立ては6点）。バランスは補助層とGAUDI純正を足したもの、勝負は中核5人（9車立ては6人）のボックスと併合したものです。三連単も穴候補を3着内に入れています。' + (gensenTanOrdersOf(p) ? '三連単・勝負は「厳選セット版」（的中重視の12点）です。厳選セットカードでは、的中重視／回収重視の2案を切り替えて表示できます。' : '三連単・勝負は「厳選セット版」：鉄板とバランス追加分から、展開の軸（本線ラインの先頭車と番手）を含む組を低オッズの中で優先して2組を選び、その全ての並び（12点）です。勝負追加分が「選定」（3区分で平均オッズ最小）のレースでは、鉄板の組の代わりに勝負追加分の組が入ります（常に2組12点）。オッズ未取得のレースは本命頭フォーメーションで代用し、厳選セットの並びを併記します。') + (r.odds ? '買い目横の数字は三連複オッズ（取得時点）です。' : '') + '</div>';
+      html += '<div style="font-size:12px;color:var(--sub);margin-top:6px">' + (usePM ? 'PM版の三連複は、ワイドの絡み（組の中で一番弱い組の強さ）が高い組から選んだ代替版です（鉄板4点・バランス8点・勝負12点、穴候補の組を含みます）。以下は現行版の説明です。' : '') + '鉄板は穴候補を中心にした買い目（全点に穴候補入り、9車立ては6点）。バランスは補助層とGAUDI純正を足したもの、勝負は中核5人（9車立ては6人）のボックスと併合したものです。三連単も穴候補を3着内に入れています。' + (gensenTanOrdersOf(p) ? '三連単・勝負は「厳選セット版」（的中重視の12点）です。厳選セットカードでは、的中重視／回収重視の2案を切り替えて表示できます。' : '三連単・勝負は「厳選セット版」：鉄板とバランス追加分から、展開の軸（本線ラインの先頭車と番手）を含む組を低オッズの中で優先して2組を選び、その全ての並び（12点）です。勝負追加分が「選定」（3区分で平均オッズ最小）のレースでは、鉄板の組の代わりに勝負追加分の組が入ります（常に2組12点）。オッズ未取得のレースは本命頭フォーメーションで代用し、厳選セットの並びを併記します。') + (r.odds ? '買い目横の数字は三連複オッズ（取得時点）です。' : '') + '</div>';
     }
 
     // 裏三連単・裏三連複（荒れ候補レースのみ: ライン4本以上 かつ 信頼度★3以下。通常のプランとは別枠で、▼で開く）
