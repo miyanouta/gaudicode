@@ -1825,7 +1825,8 @@ function buildScenAnim(race){
   if(typeof scenarioSim !== 'function') return null;
   const sim = scenarioSim(race);
   if(!sim) return null;
-  const allNums = (race.riders || []).map(r => r.num);
+  // 出走表データに欠けた車番 (並び・結果にはいる) も描画対象に含める
+  const allNums = [...new Set([].concat((race.riders || []).map(r => r.num), (race.lineup || []).flat(), (race.result && race.result.top3 ? race.result.top3.map(Number) : [])))];
   const complete = order => {
     const out = [];
     (order || []).forEach(n => { if(allNums.includes(n) && !out.includes(n)) out.push(n); });
@@ -1914,10 +1915,28 @@ function buildScenAnim(race){
     orders: [start, mid, complete(finF), complete(goalF)], top: goalF.slice(0, 3) });
   patterns.push({ key: 'G', name: '先頭潰れ・番手追い上げ', pct: null, variation: true,
     orders: [start, mid, complete(finG), complete(goalG)], top: goalG.slice(0, 3) });
+  // 結果のあるレースには「実際の着順」パターンを追加し、既定にする。
+  // 旧 actualKey 判定は想定上位3人の集合一致だけを見ていたため、
+  // 「＝実際の展開」と表示されても着順が実際と違うレースが大半だった (実測: 順序一致は19.9%)。
+  // ここではゴール順序の上位3人を実際の1着→2着→3着に固定し、
+  // 中盤・最終周回は実際の3人に最も近い既存パターンの隊列を使って、
+  // 最終周回→ゴールで実際の順序に収束させる。
   let actualKey = null;
   if(race.result && race.result.top3 && race.result.top3.length >= 3){
-    const rk = race.result.top3.map(Number).sort((a, b) => a - b).join('-');
-    for(const p of patterns){ if(p.pct != null && p.top && p.top.map(Number).sort((a, b) => a - b).join('-') === rk){ actualKey = p.key; break; } }
+    const actual = race.result.top3.map(Number).slice(0, 3);
+    const aSet = new Set(actual);
+    let base = null, baseScore = null;
+    for(const p of patterns){
+      const g3 = p.orders[3].slice(0, 3);
+      const overlap = g3.filter(n => aSet.has(n)).length;
+      const posMatch = g3.filter((n, i) => n === actual[i]).length;
+      const score = [overlap, posMatch, p.pct != null ? p.pct : -1];
+      if(!baseScore || score[0] > baseScore[0] || (score[0] === baseScore[0] && (score[1] > baseScore[1] || (score[1] === baseScore[1] && score[2] > baseScore[2])))){ base = p; baseScore = score; }
+    }
+    const goalR = actual.concat(base.orders[3].filter(n => !aSet.has(n)));
+    patterns.unshift({ key: 'R', name: '実際の着順', pct: null, actual: true, baseKey: base.key,
+      orders: [start, mid, base.orders[2].slice(), complete(goalR)], top: actual.slice() });
+    actualKey = 'R';
   }
   let defKey = actualKey, best = -1;
   if(!defKey) for(const p of patterns){ if(p.pct != null && p.pct > best){ best = p.pct; defKey = p.key; } }
@@ -1932,6 +1951,7 @@ function baseAnim(ctx, total, L, V, race){
 
 function setupScenAnim(race, scen, patKey, ctx, total, L, V){
   const pat = scen.patterns.find(p => p.key === patKey) || scen.patterns.find(p => p.key === scen.defKey);
+  const pk = pat.baseKey || pat.key; // 「実際の着順」(R) は土台パターンの仕掛けの動きを使う
   const sim = scen.sim;
   const byNum = new Map(race.riders.map(r => [r.num, r]));
   const lineIdxOf = {}, lineIdOf = {};
@@ -1957,68 +1977,68 @@ function setupScenAnim(race, scen, patKey, ctx, total, L, V){
     if(g[1] != null) addExc(g[1], 0, gap * 0.45, 0.55, 0.4);
   });
   // 区間1 (打鐘〜最終周回): パターンごとの主攻撃
-  if(pat.key === 'A'){
+  if(pk === 'A'){
     // 別線の捲り攻撃 → 本線先頭が振り払って守り切る (攻撃側は並びかけて失速し下がる)
     rivalLine.slice(0, 2).forEach((n, i) => {
       const r0 = rankAt(1, n);
       const target = i === 0 ? 0.3 : 2.2; // 先頭に並びかける / 3番手付近まで
       addExc(n, 1, Math.max(0, (r0 - target)) * gap, 0.58 + i * 0.07, 1.35);
     });
-  } else if(pat.key === 'B'){
+  } else if(pk === 'B'){
     // 番手が内をうかがって差しに来る前兆 (本番の差しは区間2)
     if(mainLine[1] != null) addExc(mainLine[1], 1, gap * 0.85, 0.78, -0.95);
     if(mainLine[2] != null) addExc(mainLine[2], 1, gap * 0.5, 0.82, -0.5);
-  } else if(pat.key === 'C'){
+  } else if(pk === 'C'){
     rivalLine.slice(0, 3).forEach((n, i) => addExc(n, 1, gap * (0.9 - i * 0.2), 0.62 + i * 0.06, 1.3));
-  } else if(pat.key === 'D'){
+  } else if(pk === 'D'){
     (sim.dGrp || []).slice(0, 2).forEach((n, i) => addExc(n, 1, gap * (0.8 - i * 0.15), 0.6 + i * 0.07, i === 0 ? 1.25 : -0.7));
-  } else if(pat.key === 'E'){
+  } else if(pk === 'E'){
     if(sim.eAxis != null) addExc(sim.eAxis, 1, gap * 1.0, 0.6, 1.45);
     const eg = (race.lineup || []).find(g => g[0] === sim.eAxis);
     if(eg && eg[1] != null) addExc(eg[1], 1, gap * 0.6, 0.68, 0.9);
-  } else if(pat.key === 'F'){
+  } else if(pk === 'F'){
     // 別線が並びかけてラインが解け始める
     if(rivalLine[0] != null) addExc(rivalLine[0], 1, gap * 1.1, 0.6, 1.3);
     if(mainLine[0] != null) addExc(mainLine[0], 1, gap * 0.4, 0.5, 0.3);
-  } else if(pat.key === 'G'){
+  } else if(pk === 'G'){
     // 最終周回の入りで先頭が失速し始める (潰れの前兆)
     if(mainLine[0] != null) addExc(mainLine[0], 1, -gap * 0.9, 0.88, 0.5);
     if(mainLine[1] != null) addExc(mainLine[1], 1, gap * 0.6, 0.8, -0.7);
   }
   // 区間2 (最後の直線): ライン崩れの動き (失速=負のexcursion) をパターンごとに付ける
   const leadN = mainLine[0], banN = mainLine[1], thirdN = mainLine[2];
-  if(pat.key === 'A'){
+  if(pk === 'A'){
     // 捲り不発: 攻撃した別線が失速して本線3番手の後ろへ下がり、後方が伸びる
     if(rivalLine[0] != null) addExc(rivalLine[0], 2, -gap * 1.15, 0.5, 0.55);
     if(rivalLine[1] != null) addExc(rivalLine[1], 2, -gap * 0.7, 0.58, 0.4);
     if(thirdN != null) addExc(thirdN, 2, gap * 0.45, 0.7, -0.4);
-  } else if(pat.key === 'B'){
+  } else if(pk === 'B'){
     // 先頭潰れ: 先頭が外へ膨らみながら失速し、番手が内から差す。3番手も付ききれない
     if(leadN != null) addExc(leadN, 2, -gap * 1.7, 0.42, 0.8);
     if(banN != null) addExc(banN, 2, gap * 0.75, 0.55, -0.85);
     if(thirdN != null) addExc(thirdN, 2, -gap * 0.65, 0.6, 0.3);
-  } else if(pat.key === 'C'){
+  } else if(pk === 'C'){
     if(leadN != null) addExc(leadN, 2, -gap * 0.95, 0.5, 0.6);
     if(banN != null) addExc(banN, 2, -gap * 0.5, 0.55, 0.3);
-  } else if(pat.key === 'D'){
+  } else if(pk === 'D'){
     if(leadN != null) addExc(leadN, 2, -gap * 0.75, 0.5, 0.5);
-  } else if(pat.key === 'E'){
+  } else if(pk === 'E'){
     if(leadN != null) addExc(leadN, 2, -gap * 0.85, 0.5, 0.6);
-  } else if(pat.key === 'F'){
+  } else if(pk === 'F'){
     // 混戦: 順位を大きく落とす選手は失速し、上げる選手は外から伸びる
     pat.orders[2].forEach(n => {
       const g = rankAt(2, n) - rankAt(3, n);
       if(g <= -2) addExc(n, 2, -gap * (0.7 + Math.min(1.2, (-g - 2) * 0.3)), 0.5, 0.5);
       else if(g >= 2) addExc(n, 2, gap * 0.6, 0.55, 0.9);
     });
-  } else if(pat.key === 'G'){
+  } else if(pk === 'G'){
     // 先頭が大きく失速して落ち、番手が内から追い上げ、3番手も脱落する
     if(leadN != null) addExc(leadN, 2, -gap * 2.3, 0.38, 0.9);
     if(banN != null) addExc(banN, 2, gap * 0.95, 0.5, -0.9);
     if(thirdN != null) addExc(thirdN, 2, -gap * 1.05, 0.55, 0.45);
   }
   // 4〜5番手の追い上げ (届かずに終わる伸び)
-  if(pat.key !== 'F' && pat.key !== 'G'){
+  if(pk !== 'F' && pk !== 'G'){
     pat.orders[2].slice(3, 5).forEach((n, i) => {
       addExc(n, 2, gap * (0.85 - i * 0.25), 0.82, i === 0 ? 0.9 : -0.6);
     });
@@ -2135,7 +2155,7 @@ function initAnim(race, patKey){
   if(patSel && patWrap){
     if(scen){
       patWrap.style.display = '';
-      patSel.innerHTML = scen.patterns.map(p => '<option value="' + p.key + '">パターン' + p.key + ' ' + p.name + (p.pct != null ? '（目安' + p.pct + '%）' : '（展開バリエーション）') + (scen.actualKey === p.key ? '＝実際の展開' : '') + '</option>').join('');
+      patSel.innerHTML = scen.patterns.map(p => '<option value="' + p.key + '">' + (p.actual ? '実際の着順（結果どおり）' : 'パターン' + p.key + ' ' + p.name + (p.pct != null ? '（目安' + p.pct + '%）' : '（展開バリエーション）')) + '</option>').join('');
       patSel.value = ANIM.patKey;
       patSel.onchange = () => initAnim(race, patSel.value);
     } else {
@@ -2146,11 +2166,13 @@ function initAnim(race, patKey){
   }
   const patLabel = document.getElementById('animPatLabel');
   if(patLabel) patLabel.textContent = scen
-    ? '想定展開アニメーション（パターン' + ANIM.patKey + '・' + ANIM.pat.name + (ANIM.pat.pct != null ? '／目安' + ANIM.pat.pct + '%' : '／展開バリエーション') + (scen.actualKey === ANIM.patKey ? '＝実際の展開' : '') + '）'
+    ? (ANIM.patKey === 'R' ? '実際の着順アニメーション（1〜3着は結果どおり）'
+      : '想定展開アニメーション（パターン' + ANIM.patKey + '・' + ANIM.pat.name + (ANIM.pat.pct != null ? '／目安' + ANIM.pat.pct + '%' : '／展開バリエーション') + '）')
     : 'シミュレーション（予想ベース）';
   const noteEl = document.getElementById('animNote');
   if(noteEl) noteEl.textContent = scen
-    ? '展開シミュレーションの隊列（発走→中盤→最終周回→ゴール想定）をもとに、先頭潰れやラインの割れも含めて動きます。F・Gは目安%のない展開バリエーションです。実際の結果とは関係ありません。'
+    ? (scen.actualKey ? '「実際の着順」は実際の1〜3着どおりにゴールします（中盤・最終周回の動きは最も近い想定展開をもとにしています）。パターンA〜Gは想定展開です。F・Gは目安%のない展開バリエーションです。'
+      : '展開シミュレーションの隊列（発走→中盤→最終周回→ゴール想定）をもとに、先頭潰れやラインの割れも含めて動きます。F・Gは目安%のない展開バリエーションです。実際の結果とは関係ありません。')
     : '着順は印・脚質・並びから作る想定です。実際の結果とは関係ありません。';
   drawAnim(); updateAnimOrder();
 }
@@ -2206,10 +2228,11 @@ function stepScenAnim(dt){
     s.burst = burst;
     s.lane = Math.max(-0.95, Math.min(2.45, lane));
     s.dist = ANIM.D - off + Math.sin(ANIM.D * 0.02 + s.num * 1.7) * 1.1;
-    if(s.dist >= total) newly.push(s);
+    // ゴール判定は描画の揺れ (sin) を除いた距離で行い、着順がゴール想定順序と必ず一致するようにする
+    if(ANIM.D - off >= total) newly.push(s);
   }
-  // 同一フレームで複数人がゴールしても、着順はその瞬間の距離順 (速い再生速度でも崩さない)
-  newly.sort((a, b) => b.dist - a.dist).forEach(s => { s.dist = total; s.done = true; ANIM.finished.push(s); });
+  // 同一フレームで複数人がゴールしても、着順はゴール想定の順序 (offs[3] 昇順) で確定させる
+  newly.sort((a, b) => (a.offs[3] - b.offs[3]) || (b.dist - a.dist)).forEach(s => { s.dist = total; s.done = true; ANIM.finished.push(s); });
 }
 
 function stepLegacyAnim(dt){
@@ -2248,6 +2271,7 @@ function scenPhaseText(leader){
     E: [null, '捲り一発', '自力が押し切る'],
     F: [null, 'ラインが解け始める', '混戦の直線'],
     G: [null, '先頭に異変', '先頭潰れ、番手が追い上げる'],
+    R: [null, null, '実際の着順へ収束する'],
   }[ANIM.patKey] || [];
   const seg = p < 0.38 ? 0 : p < 0.68 ? 1 : 2;
   if(story[seg]) ph += '（' + story[seg] + '）';
@@ -2315,7 +2339,7 @@ function animFrame(now){
     ANIM.playing = false; ANIM.done = true;
     const pb = document.getElementById('animPlay'); if(pb) pb.textContent = '▶ 再生';
     const top3 = ANIM.finished.slice(0, 3).map((s, i) => (i+1) + '着 ' + s.num + '番 ' + s.name).join(' ／ ');
-    if(st) st.textContent = '🏁 ゴール（想定）: ' + top3;
+    if(st) st.textContent = (ANIM.patKey === 'R' ? '🏁 ゴール（実際の着順）: ' : '🏁 ゴール（想定）: ') + top3;
     goalChime();
     speak('ゴールイン。' + ANIM.finished.slice(0, 3).map((s, i) => (i+1) + '着' + s.num + '番、' + s.name).join('。'), true);
   } else if(!ANIM.bellRang && leader.dist >= 1.5 * L){
