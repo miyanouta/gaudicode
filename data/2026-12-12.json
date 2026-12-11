@@ -273,13 +273,13 @@
               ],
               "balance": [
                 "1-2-7",
-                "1-4-7",
-                "1-2-4",
+                "1-5-7",
                 "1-2-5",
+                "1-2-4",
                 "1-2-3",
                 "1-4-5",
                 "2-4-5",
-                "1-3-4"
+                "2-5-7"
               ],
               "shoubu": [
                 "1-2-7",
@@ -299,7 +299,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -766,7 +768,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -1233,8 +1237,8 @@
                 "1-4-7",
                 "1-3-7",
                 "3-4-7",
-                "2-3-4",
-                "1-2-7"
+                "1-4-5",
+                "2-3-4"
               ],
               "shoubu": [
                 "1-2-4",
@@ -1254,7 +1258,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -1729,7 +1735,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -2192,11 +2200,11 @@
                 "4-5-6",
                 "2-4-5",
                 "2-4-6",
-                "4-6-7",
                 "1-4-6",
+                "4-6-7",
                 "3-4-6",
-                "2-4-7",
-                "2-6-7"
+                "1-2-4",
+                "1-2-6"
               ],
               "shoubu": [
                 "4-5-6",
@@ -2216,7 +2224,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -2703,7 +2713,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -3184,7 +3196,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -3622,14 +3636,14 @@
                 "1-4-7"
               ],
               "balance": [
-                "1-2-5",
                 "1-4-5",
+                "1-2-5",
                 "1-2-4",
-                "1-2-7",
                 "1-4-7",
+                "1-2-7",
                 "2-4-7",
-                "1-2-3",
-                "1-2-6"
+                "2-4-5",
+                "1-4-6"
               ],
               "shoubu": [
                 "1-2-5",
@@ -3649,7 +3663,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -4102,9 +4118,9 @@
                 "1-4-7",
                 "1-5-7",
                 "1-2-5",
-                "1-3-5",
                 "1-2-7",
                 "2-5-7",
+                "1-3-5",
                 "1-3-7"
               ],
               "shoubu": [
@@ -4125,7 +4141,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -4577,9 +4595,9 @@
                 "1-3-5",
                 "2-3-5",
                 "1-3-4",
-                "1-2-4",
-                "2-3-4",
-                "1-4-5"
+                "1-4-5",
+                "3-4-5",
+                "1-2-4"
               ],
               "shoubu": [
                 "1-2-3",
@@ -4599,7 +4617,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -5056,7 +5076,7 @@
                 "1-2-4",
                 "2-4-5",
                 "1-3-5",
-                "1-5-6"
+                "1-2-3"
               ],
               "shoubu": [
                 "1-5-7",
@@ -5076,7 +5096,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -5542,7 +5564,7 @@
                 "1-5-7",
                 "2-5-7",
                 "1-2-4",
-                "1-4-7"
+                "2-3-7"
               ],
               "shoubu": [
                 "1-2-3",
@@ -5562,7 +5584,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -6039,7 +6063,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -6527,7 +6553,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -6994,7 +7022,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -7447,9 +7477,9 @@
               ],
               "balance": [
                 "1-5-7",
-                "1-2-5",
-                "1-2-7",
+                "1-3-5",
                 "1-3-7",
+                "1-2-7",
                 "1-6-7",
                 "1-4-7",
                 "1-2-3",
@@ -7473,7 +7503,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -7920,9 +7952,9 @@
                 "2-4-7",
                 "4-5-7",
                 "1-2-7",
-                "1-2-4",
-                "1-4-7",
-                "1-2-5"
+                "1-2-5",
+                "1-5-7",
+                "1-2-4"
               ],
               "shoubu": [
                 "2-5-7",
@@ -7942,7 +7974,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -8407,7 +8441,7 @@
                 "1-2-5",
                 "1-3-5",
                 "2-3-7",
-                "2-5-7"
+                "3-4-5"
               ],
               "shoubu": [
                 "2-3-4",
@@ -8427,7 +8461,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -8868,13 +8904,13 @@
               ],
               "balance": [
                 "3-6-7",
-                "3-5-6",
-                "3-5-7",
+                "2-3-6",
                 "2-3-7",
+                "3-5-7",
                 "3-4-7",
                 "2-3-5",
                 "2-5-7",
-                "3-4-5"
+                "2-3-4"
               ],
               "shoubu": [
                 "3-6-7",
@@ -8894,7 +8930,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -9339,8 +9377,8 @@
                 "1-4-7",
                 "1-2-7",
                 "4-5-7",
-                "1-4-5",
-                "1-5-7",
+                "2-4-5",
+                "2-5-7",
                 "1-2-5"
               ],
               "shoubu": [
@@ -9361,7 +9399,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -9807,10 +9847,10 @@
                 "3-5-6",
                 "3-5-7",
                 "2-3-7",
+                "1-3-7",
                 "2-3-5",
                 "2-5-7",
-                "1-3-7",
-                "1-3-5"
+                "3-4-7"
               ],
               "shoubu": [
                 "3-6-7",
@@ -9830,7 +9870,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -10276,9 +10318,9 @@
                 "2-3-4",
                 "2-4-7",
                 "2-5-7",
-                "1-2-7",
                 "2-4-5",
                 "4-5-7",
+                "1-2-7",
                 "1-2-4"
               ],
               "shoubu": [
@@ -10299,7 +10341,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -10750,9 +10794,9 @@
                 "1-5-7",
                 "1-3-7",
                 "1-2-3",
+                "1-3-4",
                 "1-2-7",
                 "2-3-7",
-                "1-3-4",
                 "1-4-7"
               ],
               "shoubu": [
@@ -10773,7 +10817,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -11229,11 +11275,11 @@
                 "1-2-7",
                 "1-3-7",
                 "1-2-3",
+                "1-2-6",
                 "1-2-5",
                 "2-3-7",
-                "1-2-6",
                 "1-2-4",
-                "1-3-5"
+                "1-6-7"
               ],
               "shoubu": [
                 "1-2-7",
@@ -11253,7 +11299,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -11704,13 +11752,13 @@
               ],
               "balance": [
                 "1-6-7",
-                "1-2-6",
-                "1-2-7",
+                "1-5-6",
                 "1-5-7",
                 "1-3-7",
+                "1-2-7",
                 "1-4-7",
-                "1-2-5",
-                "2-5-7"
+                "1-3-5",
+                "3-5-7"
               ],
               "shoubu": [
                 "1-6-7",
@@ -11730,7 +11778,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -12168,14 +12218,14 @@
                 "1-3-5"
               ],
               "balance": [
-                "1-3-7",
                 "1-5-7",
+                "1-3-7",
                 "1-3-5",
-                "1-2-3",
                 "1-2-5",
+                "1-2-3",
                 "2-3-5",
-                "1-3-4",
-                "1-4-5"
+                "1-4-5",
+                "1-3-4"
               ],
               "shoubu": [
                 "1-3-7",
@@ -12195,7 +12245,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -12635,11 +12687,11 @@
                 "3-5-7",
                 "1-3-7",
                 "1-3-5",
-                "2-3-5",
                 "3-4-5",
+                "2-3-5",
                 "1-5-7",
                 "3-5-6",
-                "1-2-3"
+                "1-3-4"
               ],
               "shoubu": [
                 "3-5-7",
@@ -12659,7 +12711,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -13136,7 +13190,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -13598,9 +13654,9 @@
                 "1-4-5",
                 "1-4-7",
                 "1-2-7",
-                "1-6-7",
                 "1-2-4",
                 "2-4-7",
+                "1-6-7",
                 "1-4-6"
               ],
               "shoubu": [
@@ -13621,7 +13677,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -14108,7 +14166,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -14574,9 +14634,9 @@
                 "1-2-3",
                 "1-2-6",
                 "2-3-4",
+                "1-2-5",
                 "1-3-6",
-                "2-3-6",
-                "1-2-5"
+                "2-3-6"
               ],
               "shoubu": [
                 "1-2-4",
@@ -14596,7 +14656,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -15041,7 +15103,7 @@
                 "1-2-7",
                 "1-3-4",
                 "2-3-4",
-                "2-4-5"
+                "1-2-6"
               ],
               "shoubu": [
                 "1-2-5",
@@ -15061,7 +15123,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -15514,11 +15578,11 @@
                 "1-2-4",
                 "1-3-4",
                 "1-2-3",
-                "2-3-4",
                 "1-2-5",
                 "1-3-5",
                 "2-3-5",
-                "1-2-6"
+                "1-2-6",
+                "2-3-4"
               ],
               "shoubu": [
                 "1-2-4",
@@ -15538,7 +15602,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -16002,11 +16068,11 @@
                 "1-2-7",
                 "1-3-7",
                 "1-2-3",
+                "1-2-5",
                 "1-2-6",
                 "1-2-4",
-                "1-2-5",
-                "1-3-6",
-                "2-3-6"
+                "2-3-7",
+                "1-5-7"
               ],
               "shoubu": [
                 "1-2-7",
@@ -16026,7 +16092,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -16493,7 +16561,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -16934,13 +17004,13 @@
               ],
               "balance": [
                 "1-2-5",
-                "1-5-6",
-                "1-2-6",
+                "1-4-5",
                 "1-2-4",
+                "1-2-6",
+                "1-2-3",
                 "1-4-6",
                 "2-4-6",
-                "1-2-3",
-                "1-3-6"
+                "1-3-4"
               ],
               "shoubu": [
                 "1-2-5",
@@ -16960,7 +17030,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -17437,7 +17509,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -17898,13 +17972,13 @@
               ],
               "balance": [
                 "1-2-5",
-                "1-3-5",
-                "1-2-3",
+                "1-4-5",
                 "1-2-4",
+                "1-2-3",
                 "1-3-4",
                 "2-3-4",
                 "1-2-6",
-                "2-3-5"
+                "2-4-5"
               ],
               "shoubu": [
                 "1-2-5",
@@ -17924,7 +17998,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -18377,10 +18453,10 @@
                 "1-4-5",
                 "1-2-5",
                 "1-2-3",
-                "1-3-5",
-                "2-3-5",
                 "2-4-5",
-                "1-3-4"
+                "1-3-4",
+                "2-3-4",
+                "1-3-5"
               ],
               "shoubu": [
                 "1-2-4",
@@ -18400,7 +18476,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -18876,8 +18954,8 @@
                 "3-4-7",
                 "2-5-7",
                 "1-4-7",
-                "2-3-4",
-                "2-3-7"
+                "3-4-5",
+                "3-5-7"
               ],
               "shoubu": [
                 "4-5-7",
@@ -18897,7 +18975,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -19376,7 +19456,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -19826,7 +19908,7 @@
                 "1-2-3",
                 "2-3-7",
                 "1-3-6",
-                "1-3-5",
+                "1-3-4",
                 "1-6-7",
                 "3-6-7"
               ],
@@ -19848,7 +19930,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -20305,11 +20389,11 @@
                 "1-2-5",
                 "1-2-7",
                 "1-5-7",
-                "1-3-5",
                 "1-4-5",
+                "1-3-5",
                 "1-5-6",
-                "1-3-7",
-                "3-5-7"
+                "1-4-7",
+                "4-5-7"
               ],
               "shoubu": [
                 "1-2-5",
@@ -20329,7 +20413,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -20776,9 +20862,9 @@
                 "1-2-5",
                 "2-4-5",
                 "1-5-7",
+                "1-3-5",
                 "1-2-7",
-                "2-5-7",
-                "1-3-5"
+                "2-5-7"
               ],
               "shoubu": [
                 "1-4-5",
@@ -20798,7 +20884,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -21219,7 +21307,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -21636,7 +21726,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -22087,7 +22179,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -22561,7 +22655,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -23000,8 +23096,8 @@
                 "2-5-7",
                 "2-3-5",
                 "2-3-7",
-                "1-2-7",
                 "3-5-7",
+                "1-2-7",
                 "1-2-3",
                 "1-3-7",
                 "2-6-7"
@@ -23024,7 +23120,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -23462,13 +23560,13 @@
               ],
               "balance": [
                 "2-3-7",
-                "1-2-7",
-                "1-2-3",
+                "2-5-7",
                 "2-3-5",
+                "1-2-3",
                 "1-2-5",
                 "1-3-5",
-                "1-3-7",
-                "1-5-7"
+                "3-5-7",
+                "1-2-7"
               ],
               "shoubu": [
                 "2-3-7",
@@ -23488,7 +23586,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -23951,7 +24051,7 @@
                 "1-2-3",
                 "1-4-5",
                 "2-4-5",
-                "2-4-6"
+                "1-3-4"
               ],
               "shoubu": [
                 "1-2-6",
@@ -23971,7 +24071,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -24430,7 +24532,7 @@
                 "1-3-4",
                 "2-3-4",
                 "1-2-6",
-                "2-3-5"
+                "1-3-6"
               ],
               "shoubu": [
                 "1-2-5",
@@ -24450,7 +24552,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -24899,8 +25003,8 @@
                 "1-2-6",
                 "1-3-6",
                 "2-3-6",
-                "1-2-4",
-                "1-2-5"
+                "1-2-5",
+                "1-3-5"
               ],
               "shoubu": [
                 "1-2-7",
@@ -24920,7 +25024,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -25359,14 +25465,14 @@
                 "1-3-4"
               ],
               "balance": [
-                "1-2-6",
                 "1-3-6",
+                "1-2-6",
                 "1-2-3",
-                "1-2-4",
                 "1-3-4",
+                "1-2-4",
                 "2-3-4",
-                "1-2-5",
-                "1-3-5"
+                "1-3-5",
+                "1-2-5"
               ],
               "shoubu": [
                 "1-2-6",
@@ -25386,7 +25492,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -25848,7 +25956,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -26337,7 +26447,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -26800,7 +26912,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -27240,9 +27354,9 @@
               ],
               "balance": [
                 "1-2-6",
-                "1-4-6",
-                "1-2-4",
+                "1-3-6",
                 "1-2-3",
+                "1-2-4",
                 "1-2-5",
                 "1-2-7",
                 "1-3-4",
@@ -27266,7 +27380,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -27752,7 +27868,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -28207,13 +28325,13 @@
               ],
               "balance": [
                 "1-4-5",
-                "1-2-4",
+                "1-3-4",
+                "1-3-5",
                 "1-2-5",
                 "1-5-7",
-                "1-3-5",
-                "1-2-7",
-                "2-5-7",
-                "1-2-3"
+                "1-2-3",
+                "2-3-5",
+                "1-3-7"
               ],
               "shoubu": [
                 "1-4-5",
@@ -28233,7 +28351,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -28699,7 +28819,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -29139,13 +29261,13 @@
               ],
               "balance": [
                 "3-4-7",
-                "2-3-7",
-                "2-3-4",
+                "3-5-7",
                 "3-4-5",
+                "2-3-4",
                 "2-3-5",
                 "2-4-5",
-                "2-4-7",
-                "2-5-7"
+                "4-5-7",
+                "2-3-7"
               ],
               "shoubu": [
                 "3-4-7",
@@ -29165,7 +29287,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -29614,10 +29738,10 @@
                 "1-3-5",
                 "1-2-3",
                 "1-2-5",
+                "2-3-5",
                 "1-5-7",
                 "1-2-7",
                 "2-5-7",
-                "2-3-5",
                 "1-4-5"
               ],
               "shoubu": [
@@ -29638,7 +29762,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -30125,7 +30251,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -30598,7 +30726,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -31074,7 +31204,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -31519,9 +31651,9 @@
                 "2-3-5",
                 "3-5-7",
                 "3-4-5",
+                "3-5-6",
                 "2-3-7",
-                "2-5-7",
-                "3-5-6"
+                "2-5-7"
               ],
               "shoubu": [
                 "1-3-5",
@@ -31541,7 +31673,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -31986,7 +32120,7 @@
                 "2-4-5",
                 "1-2-4",
                 "1-2-5",
-                "1-2-3"
+                "4-5-7"
               ],
               "shoubu": [
                 "3-4-5",
@@ -32006,7 +32140,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -32482,7 +32618,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -32925,9 +33063,9 @@
                 "3-5-7",
                 "2-5-7",
                 "4-5-7",
+                "1-3-7",
                 "2-3-5",
-                "2-3-7",
-                "1-3-7"
+                "2-3-7"
               ],
               "shoubu": [
                 "1-5-7",
@@ -32947,7 +33085,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -33430,7 +33570,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -33884,13 +34026,13 @@
               ],
               "balance": [
                 "1-4-5",
-                "1-3-4",
-                "1-3-5",
+                "1-4-7",
                 "1-5-7",
                 "1-2-5",
+                "1-3-5",
                 "1-5-6",
-                "1-3-7",
-                "3-5-7"
+                "1-2-7",
+                "2-5-7"
               ],
               "shoubu": [
                 "1-4-5",
@@ -33910,7 +34052,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -34374,11 +34518,11 @@
                 "2-4-7",
                 "1-2-4",
                 "1-2-7",
-                "2-3-7",
                 "2-7-8",
+                "2-3-7",
                 "2-6-7",
                 "2-5-7",
-                "1-2-3"
+                "1-2-8"
               ],
               "shoubu": [
                 "2-4-7",
@@ -34398,7 +34542,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -34900,9 +35046,9 @@
                 "1-2-3",
                 "1-3-7",
                 "3-4-7",
-                "1-3-4",
-                "1-4-7",
                 "1-2-7",
+                "2-3-4",
+                "2-4-7",
                 "1-2-4"
               ],
               "shoubu": [
@@ -34923,7 +35069,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -35459,13 +35607,13 @@
                 "2-7-9"
               ],
               "balance": [
-                "5-8-9",
+                "7-8-9",
                 "5-7-8",
                 "5-7-9",
-                "3-5-9",
-                "3-5-7",
                 "3-7-9",
-                "4-5-9",
+                "3-5-7",
+                "3-5-9",
+                "4-7-9",
                 "4-5-7"
               ],
               "shoubu": [
@@ -35486,7 +35634,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -36065,7 +36215,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -36624,11 +36776,11 @@
                 "3-5-7",
                 "2-3-5",
                 "2-3-7",
-                "1-3-7",
-                "3-4-7",
                 "2-5-7",
-                "3-7-9",
-                "1-3-5"
+                "3-4-7",
+                "1-3-7",
+                "3-4-5",
+                "4-5-7"
               ],
               "shoubu": [
                 "3-5-7",
@@ -36648,7 +36800,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -37221,14 +37375,14 @@
                 "1-7-9"
               ],
               "balance": [
-                "1-4-5",
                 "1-3-4",
+                "1-4-5",
                 "1-3-5",
-                "1-5-9",
-                "1-2-5",
                 "1-3-9",
-                "3-5-9",
-                "1-2-3"
+                "1-2-3",
+                "1-3-7",
+                "1-5-9",
+                "3-5-9"
               ],
               "shoubu": [
                 "1-4-5",
@@ -37248,7 +37402,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -37801,9 +37957,9 @@
                 "2-3-7",
                 "3-7-9",
                 "2-3-5",
+                "2-3-4",
                 "1-2-3",
-                "2-5-7",
-                "3-5-7"
+                "2-5-7"
               ],
               "shoubu": [
                 "2-3-9",
@@ -37823,7 +37979,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -38375,7 +38533,7 @@
                 "1-5-9",
                 "1-2-5",
                 "1-2-7",
-                "1-2-3",
+                "2-5-9",
                 "1-5-7",
                 "2-5-7",
                 "1-2-4"
@@ -38398,7 +38556,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -38954,11 +39114,11 @@
                 "1-3-6",
                 "1-6-9",
                 "1-3-9",
-                "1-2-3",
                 "1-3-5",
-                "1-3-7",
+                "1-2-3",
                 "1-3-4",
-                "1-2-9"
+                "1-3-7",
+                "1-5-9"
               ],
               "shoubu": [
                 "1-3-6",
@@ -38978,7 +39138,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -39560,7 +39722,7 @@
                 "3-5-7",
                 "2-3-7",
                 "2-5-7",
-                "3-5-9"
+                "1-2-7"
               ],
               "shoubu": [
                 "1-3-5",
@@ -39580,7 +39742,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true
@@ -40162,7 +40326,9 @@
             "pmCorr": {
               "applied": true,
               "scale": 0.6,
-              "teppanScale": 0
+              "teppanScale": 0,
+              "midBoost": 0.3,
+              "midBoostApplied": true
             },
             "pmTan": {
               "applied": true

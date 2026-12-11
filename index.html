@@ -421,7 +421,7 @@ function computePlansPM(riders, anaNum, lineup){
 function pmPlansOf(r){
   const p = r && r.prediction; if(!p) return null;
   const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
-  if(p.plansPM && ok(p.plansPM.teppan) && ok(p.plansPM.balance) && ok(p.plansPM.shoubu)) return { plans: p.plansPM, retro: false, corr: !!(p.pmCorr && p.pmCorr.applied) };
+  if(p.plansPM && ok(p.plansPM.teppan) && ok(p.plansPM.balance) && ok(p.plansPM.shoubu)) return { plans: p.plansPM, retro: false, corr: !!(p.pmCorr && p.pmCorr.applied), mid: !!(p.pmCorr && p.pmCorr.midBoost != null) };
   const c = computePlansPM(r.riders, p.ana ? p.ana.num : null, r.lineup || null);
   return c ? { plans: c, retro: true, corr: true } : null;
 }
@@ -1491,7 +1491,7 @@ function renderContent(){
       const dispPlans = usePM ? pmInfo.plans : p.plans;
       html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode!=='pm'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='pm'?' active':'')+'" onclick="setPmMode(\'pm\')">PM版</button>' + (pmMode==='pm' ? '<span class="pm-label">' + (pmInfo && pmInfo.retro ? 'PM版（後付け検証）' : (pmInfo && pmInfo.corr ? 'PM版（補正・検証中）' : 'PM版（検証中）')) + '</span>' : '') + '</div>';
       if(pmMode === 'pm' && pmInfo && pmInfo.retro) html += '<div class="pm-note">PM版（後付け検証）：当時の公開予想ではありません。保存データから補正版と同じ計算で出した検証用の表示です。三連単・厳選・推奨は現行版のままです。</div>';
-      if(pmMode === 'pm' && pmInfo && !pmInfo.retro && pmInfo.corr) html += '<div class="pm-note">PM版（補正・検証中）：ワイドの絡み（pair-min）で組む三連複の代替版で、バランス/勝負は強さに型の補正（番手×決まり手先行など）を入れた版です。三連単・厳選・推奨は現行版のままです。</div>';
+      if(pmMode === 'pm' && pmInfo && !pmInfo.retro && pmInfo.corr) html += '<div class="pm-note">PM版（補正・検証中）：ワイドの絡み（pair-min）で組む三連複の代替版で、バランス/勝負は強さに型の補正（番手×決まり手先行など）を入れた版です。三連単・厳選・推奨は現行版のままです。' + (pmInfo.mid ? '変更注記：2026-12-12分から、バランスには展開シミュレーション中盤の前4車への重み付けも追加しました（凍結測定で的中・回収とも上がったため、発走前に適用）。' : '') + '</div>';
       if(pmMode === 'pm' && pmInfo && !pmInfo.retro && !pmInfo.corr) html += '<div class="pm-note">PM版（検証中）：ワイドの絡み（pair-min）で組む三連複の代替版です。三連単・厳選・推奨は現行版のままです。</div>';
       if(pmMode === 'pm' && !pmInfo) html += '<div class="pm-note">このレースはPM版を計算できないため現行版を表示しています。</div>';
       html += '<div class="plan-tabs">' + tiers.map(([k,label])=>
