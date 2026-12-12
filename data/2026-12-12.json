@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "generatedAt": "2026-12-11T22:06:20.773Z",
+  "generatedAt": "2026-12-12T11:32:16.289Z",
   "source": "楽天Kドリームス",
   "venues": [
     {
@@ -11092,7 +11092,7 @@
               "class": "S1",
               "style": "両",
               "tokuten": 109.52,
-              "gear": 3.93,
+              "gear": null,
               "s": 4,
               "b": 0,
               "nige": 0,
@@ -42054,7 +42054,6 @@
   "quality": {
     "errors": [],
     "warnings": 0,
-    "checkedAt": "2026-12-11T22:06:20.791Z"
-  },
-  "resultsUpdatedAt": "2026-12-12T11:09:59.501Z"
+    "checkedAt": "2026-12-12T11:32:16.317Z"
+  }
 }
