@@ -147,8 +147,15 @@
   .scen-desc{font-size:13px;color:var(--sub);line-height:1.65}
   .scen-phase{display:flex;align-items:center;gap:5px;margin:5px 0;flex-wrap:wrap}
   .scen-phase .pl{flex:0 0 62px;font-size:11.5px;color:var(--sub);font-weight:700}
-  .scen-car{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;border:2px solid transparent;flex:none}
+  .scen-car{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;border:2px solid transparent;flex:none}
   .scen-car.main{border-color:var(--accent);box-shadow:0 0 6px rgba(255,176,32,.45)}
+  @keyframes finglow{0%,100%{box-shadow:0 0 0 2px #ffd23e,0 0 9px 3px rgba(255,210,62,.75)}50%{box-shadow:0 0 0 2px #ffe27a,0 0 16px 6px rgba(255,210,62,.95)}}
+  .scen-car.fin{border-color:#ffd23e;animation:finglow 1.6s ease-in-out infinite;z-index:1}
+  .scen-car.fin::after{content:attr(data-fin);position:absolute;top:-9px;right:-11px;background:linear-gradient(135deg,#ffe27a,#ffb300);color:#191102;font-size:8.5px;font-weight:900;line-height:1.35;padding:0 3.5px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap;pointer-events:none}
+  .scen-car.fin1::after{font-size:9.5px;padding:0 4.5px}
+  .fin-rank-badge{display:inline-block;background:linear-gradient(135deg,#ffe27a,#ffb300);color:#191102;border-radius:999px;padding:0 7px;font-size:11px;font-weight:900;margin-left:5px;box-shadow:0 0 8px rgba(255,210,62,.8);vertical-align:1px;white-space:nowrap}
+  .combo-fin-num{display:inline-block;border-radius:5px;padding:0 3px;background:rgba(255,210,62,.28);box-shadow:0 0 0 1.5px #ffd23e,0 0 7px rgba(255,210,62,.85);font-weight:900}
+  .combo-fin-num sup{font-size:9px;color:#ffb300;font-weight:900}
   .scen-arrow{color:var(--sub);font-size:11px}
   .scen-top{font-size:13.5px;margin-top:5px;line-height:1.65}
   .scen-note{font-size:12px;color:var(--sub);margin-top:9px;line-height:1.65}
@@ -199,6 +206,7 @@
   .anim-status{font-weight:800;font-size:15.5px;margin-bottom:6px;min-height:22px;color:var(--accent)}
   .anim-side ol{margin:0;padding-left:22px;font-size:13px;line-height:1.65}
   .anim-chip{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #888;text-align:center;line-height:16px;font-size:10px;font-weight:700;vertical-align:-3px;margin-right:2px}
+  .anim-chip.fin{border-color:#ffd23e;animation:finglow 1.6s ease-in-out infinite}
   .anim-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px}
   .anim-controls button{padding:8px 16px;border-radius:999px;border:0;background:var(--gold-grad);color:#191102;cursor:pointer;font-size:14px;font-weight:800;box-shadow:0 3px 10px rgba(255,157,0,.3)}
   .anim-controls button#animReset{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none}
@@ -1253,6 +1261,14 @@ function allPlansMissed(race){
   if(z.hits) return z.hits.teppan === false && z.hits.balance === false && z.hits.shoubu === false;
   return false;
 }
+// 結果のあるレースの {車番: 実際の着順(1〜3)}。結果なしは null (シミュレーション表示の発光用)
+function actualTop3Map(race){
+  const z = race && race.result;
+  if(!z || !Array.isArray(z.top3) || z.top3.length < 3) return null;
+  const m = {};
+  z.top3.slice(0, 3).forEach((n, i) => { m[Number(n)] = i + 1; });
+  return m;
+}
 // 全プラン不的中レースのみ {車番: 着順(1〜3)} を返す。それ以外は null
 function finMapOf(race){
   if(!allPlansMissed(race)) return null;
@@ -1286,14 +1302,18 @@ function renderScenario(race){
   const s = scenarioSim(race);
   if(!s) return '';
   const finMap = finMapOf(race);
+  const actualMap = actualTop3Map(race);
   const finKey = finMap ? race.result.top3.map(Number).sort((a, b) => a - b).join('-') : null;
   const nameOf = n => { const x = (race.riders || []).find(y => y.num === n); return x ? esc(x.name) : ''; };
   const carChip = n => {
     const cc = CAR_COLORS[n] || ['#888', '#fff'];
-    return '<span class="scen-car' + (s.line.includes(n) ? ' main' : '') + '" style="background:' + cc[0] + ';color:' + cc[1] + '">' + n + '</span>';
+    const rank = actualMap ? actualMap[n] : null;
+    return '<span class="scen-car' + (s.line.includes(n) ? ' main' : '') + (rank ? ' fin fin' + rank : '') + '"' +
+      (rank ? ' data-fin="' + rank + '着" title="実際' + rank + '着"' : '') +
+      ' style="background:' + cc[0] + ';color:' + cc[1] + '">' + n + '</span>';
   };
   const phaseRow = (label, order) => '<div class="scen-phase"><span class="pl">' + label + '</span>' + order.map(carChip).join('<span class="scen-arrow">›</span>') + '</div>';
-  const topLine = t => t ? '<div class="scen-top">想定上位：' + t.map((n, i) => (i + 1) + '着 ' + (finMap && finMap[n] ? '<span class="fin-num">' + n + '</span>' : n) + '番 ' + nameOf(n)).join(' ／ ') + '</div>' : '';
+  const topLine = t => t ? '<div class="scen-top">想定上位：' + t.map((n, i) => (i + 1) + '着 ' + (actualMap && actualMap[n] ? '<span class="fin-num">' + n + '</span>' : n) + '番 ' + nameOf(n) + (actualMap && actualMap[n] ? '<span class="fin-rank-badge">実際' + actualMap[n] + '着</span>' : '')).join(' ／ ') + '</div>' : '';
   const pat = (name, pct, desc, fin, goal, top) => {
     const isActual = !!(finKey && top && top.map(Number).sort((a, b) => a - b).join('-') === finKey);
     return '<div class="scen-pat' + (isActual ? ' fin-match' : '') + '"><div class="scen-head"><span class="scen-name">' + name + '</span>' + (isActual ? '<span class="fin-pat-badge">実際の展開</span>' : '') + '<span class="scen-pct">目安 ' + pct + '%</span></div>' +
@@ -1309,7 +1329,7 @@ function renderScenario(race){
   const dLeadTxt = s.dGrpTop ? s.dGrpTop[0] + '番 ' + nameOf(s.dGrpTop[0]) : '';
   const eTxt = s.eAxisTop != null ? s.eAxisTop + '番 ' + nameOf(s.eAxisTop) : '';
   let html = '<details class="scen-fold"><summary>展開シミュレーション（図式・5パターン） ▼</summary>' +
-    '<div class="scen-note">本線ラインは得点最上位の選手がいるライン（このレースは ' + s.line.join('→') + '、先頭 ' + leadTxt + '）。金枠が本線ラインです。起こりやすさは過去968レース（2026-11-09〜23）の実測を土台に、先頭の決まり手・番手の差し・別線の強さで補正した目安で、5つの合計が100%になるよう調整しています。</div>';
+    '<div class="scen-note">本線ラインは得点最上位の選手がいるライン（このレースは ' + s.line.join('→') + '、先頭 ' + leadTxt + '）。金枠が本線ラインです。起こりやすさは過去968レース（2026-11-09〜23）の実測を土台に、先頭の決まり手・番手の差し・別線の強さで補正した目安で、5つの合計が100%になるよう調整しています。' + (actualMap ? '金色に光っている選手が実際の1〜3着で、バッジが着順です。' : '') + '</div>';
   html += pat('A 本線ライン決着', s.pct[0],
     '本線の先頭 ' + leadTxt + '（逃' + (s.lead.nige || 0) + '・捲' + (s.lead.makuri || 0) + '）が主導権を取り、番手' + (s.ban ? ' ' + banTxt : '') + 'とラインで決まる展開。',
     s.finA, s.goalA, s.topA);
@@ -1349,7 +1369,9 @@ function renderScenarioBets(race){
   const comboOf = t => t ? t.slice().sort((a, b) => a - b).join('-') : null;
   const seenCombo = {};
   const uniqCombos = [];
-  const showCombo = c => (winKey && c === winKey) ? '<span class="combo-hit">' + c + ' 🎯</span>' : c;
+  const actualMap = actualTop3Map(race);
+  const glowCombo = c => actualMap ? c.split('-').map(x => actualMap[Number(x)] ? '<span class="combo-fin-num">' + x + '<sup>' + actualMap[Number(x)] + '着</sup></span>' : x).join('-') : c;
+  const showCombo = c => (winKey && c === winKey) ? '<span class="combo-hit">' + glowCombo(c) + ' 🎯</span>' : glowCombo(c);
   const betRows = [['A', s.topA], ['B', s.topB], ['C', s.topC], ['D', s.topD], ['E', s.topE]].map(([L, t]) => {
     const c = comboOf(t);
     if(!c) return '<div class="scen-bet-row"><b>' + L + '</b>：—（想定上位なし）</div>';
@@ -2128,6 +2150,7 @@ function initAnim(race, patKey){
   if(scen) setupScenAnim(race, scen, patKey, ctx, total, L, V);
   else setupLegacyAnim(race, ctx, total, L, V);
   ANIM.race = race;
+  ANIM.finMap = actualTop3Map(race);
   const playBtn = document.getElementById('animPlay');
   playBtn.onclick = () => {
     ANIM.playing = !ANIM.playing;
@@ -2418,10 +2441,31 @@ function drawAnim(now){
       }
     }
     ctx.beginPath(); ctx.ellipse(p.x, p.y + 5, 14, 6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
+    const finRank = ANIM.finMap ? ANIM.finMap[s.num] : null;
+    if(finRank){ // 実際の1〜3着を金色に光らせる
+      const pulse = 0.75 + 0.25 * Math.sin((now || performance.now()) / 260);
+      ctx.save();
+      ctx.shadowColor = 'rgba(255,210,62,' + pulse + ')'; ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 16.5, 0, Math.PI * 2);
+      ctx.lineWidth = finRank === 1 ? 3.6 : 3; ctx.strokeStyle = '#ffd23e'; ctx.stroke();
+      ctx.restore();
+    }
     ctx.beginPath(); ctx.arc(p.x, p.y, 13.5, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
     ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.stroke();
     ctx.fillStyle = fg; ctx.font = '800 14px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(s.num), p.x, p.y + 0.5);
+    if(finRank){ // 着順バッジ (マーカー右上)
+      const label = finRank + '着';
+      ctx.font = '900 11px sans-serif';
+      const w = ctx.measureText(label).width + 9;
+      const bx = p.x + 9, by = p.y - 24;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(bx, by, w, 15, 7.5); else ctx.rect(bx, by, w, 15);
+      ctx.fillStyle = '#ffb300'; ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.stroke();
+      ctx.fillStyle = '#191102'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, bx + w / 2, by + 8);
+    }
     if(s.mark === '◎' || s.mark === '○' || s.mark === '▲'){
       ctx.fillStyle = '#ffd23e'; ctx.font = '900 12px sans-serif'; ctx.fillText(s.mark, p.x + 13, p.y - 13);
     }
@@ -2435,7 +2479,8 @@ function updateAnimOrder(){
   const order = [...ANIM.state].sort((a, b) => b.dist - a.dist);
   ol.innerHTML = order.map(s => {
     const [bg, fg] = CAR_COLORS[s.num] || ['#999', '#111'];
-    return '<li><span class="anim-chip" style="background:' + bg + ';color:' + fg + '">' + s.num + '</span> ' + esc(s.name) + (s.mark ? ' ' + s.mark : '') + (s.done ? ' 🏁' : '') + '</li>';
+    const finRank = ANIM.finMap ? ANIM.finMap[s.num] : null;
+    return '<li><span class="anim-chip' + (finRank ? ' fin' : '') + '" style="background:' + bg + ';color:' + fg + '">' + s.num + '</span> ' + esc(s.name) + (s.mark ? ' ' + s.mark : '') + (finRank ? '<span class="fin-rank-badge">実際' + finRank + '着</span>' : '') + (s.done ? ' 🏁' : '') + '</li>';
   }).join('');
 }
 
