@@ -353,9 +353,9 @@ function setGensenTanMode(m){
 // 過去日は riders の tokuten/style と prediction.ana.num から同じ計算で出す
 // (後付け検証として明示する)。保存データは書き換えない。
 let pmMode = 'current';
-try{ pmMode = localStorage.getItem('gaudi-pm-mode') === 'pm' ? 'pm' : 'current'; }catch(_){ }
+try{ const savedPmMode = localStorage.getItem('gaudi-pm-mode'); pmMode = (savedPmMode === 'pm' || savedPmMode === 'rikutsu') ? savedPmMode : 'current'; }catch(_){ }
 function setPmMode(m){
-  if(m !== 'pm' && m !== 'current') return;
+  if(m !== 'pm' && m !== 'current' && m !== 'rikutsu') return;
   pmMode = m;
   try{ localStorage.setItem('gaudi-pm-mode', m); }catch(_){ }
   renderContent();
@@ -426,6 +426,109 @@ function computePlansPM(riders, anaNum, lineup){
   const rankedCorr = rankedOf(0.6);
   return { teppan: mix(rankedPlain,4,2), balance: mix(rankedCorr,8,2), shoubu: mix(rankedCorr,12,3) };
 }
+
+// 理屈版 (2026-12-16 雅樹さん指示「私の理屈の方を切り替えスイッチで
+// 入れてください」): 理屈3種類の組だけで構成する検証版。生成側
+// scripts/pm-lib.mjs buildPlansRikutsu と同一ロジック・同一配分。
+// 種1=ゴール1・2着両方+中盤3・4・6・7番手のどれか1車、
+// 種2=ゴール1・2着どちらか1車+中盤5・6・7番手から2車、
+// 種3=ゴール1・2着どちらか1車+中盤3・4番手どちらか+中盤6・7番手どちらか。
+// 配分 (過去検証2,557Rで最良): 三連複 鉄板4/0/0・バランス5/2/1・勝負9/2/1、
+// 三連単 鉄板2/2/0・バランス6/2/0・勝負10/2/0、ワイド2/0/0。
+// prediction.plansRikutsu がある日 (2026-12-16以降の朝生成) はそれを使い、
+// 無い過去日は同じ計算で出す (後付け検証として明示)。保存データは書き換えない。
+function computePlansRikutsu(riders, sim){
+  if(!sim || !Array.isArray(sim.midOrder) || !Array.isArray(sim.pct)) return null;
+  const SP = { '逃':5, '両':3, '追':1 };
+  const scored = (riders || []).filter(r => r && typeof r.num === 'number' && typeof r.tokuten === 'number');
+  if(scored.length < 3) return null;
+  const selKey = r => r.tokuten + (SP[r.style] ?? 0) * 0.5;
+  const keys = scored.map(selKey);
+  const mean = keys.reduce((a,x)=>a+x,0) / keys.length;
+  const sd = Math.sqrt(keys.reduce((a,x)=>a+(x-mean)**2,0) / keys.length) || 1;
+  const ex = scored.map(r => Math.exp(0.72 * (selKey(r) - mean) / sd));
+  const tot = ex.reduce((a,x)=>a+x,0);
+  const prob = new Map(scored.map((r,i)=>[r.num, ex[i]/tot]));
+  const p3 = (a,b,c) => { const pa=prob.get(a), pb=prob.get(b), pc=prob.get(c);
+    return (pa==null||pb==null||pc==null) ? 0 : pa * (pb/(1-pa)) * (pc/(1-pa-pb)); };
+  const setP = s => { const [a,b,c]=s; return p3(a,b,c)+p3(a,c,b)+p3(b,a,c)+p3(b,c,a)+p3(c,a,b)+p3(c,b,a); };
+  const normKey = s => [...s].sort((a,b)=>a-b).join('-');
+  const nums = scored.map(r=>r.num).sort((a,b)=>a-b);
+  const mid = sim.midOrder;
+  const at = idxs => new Set(idxs.map(i=>mid[i]).filter(x=>x!=null));
+  const m3467 = at([2,3,5,6]), m567 = at([4,5,6]), m34 = at([2,3]), m67 = at([5,6]);
+  const goalPairs = [...'ABCDE'].map((k,i)=>({ pct: sim.pct[i], pair: (sim['goal'+k]||[]).slice(0,2) }))
+    .filter(g=>g.pair.length===2);
+  if(!goalPairs.length) return null;
+  const typeMatch = (s, kind) => goalPairs.some(g => {
+    const inGoal = s.filter(x=>g.pair.includes(x));
+    const rest = s.filter(x=>!g.pair.includes(x));
+    if(kind===1) return inGoal.length===2 && rest.length===1 && m3467.has(rest[0]);
+    if(kind===2) return inGoal.length===1 && rest.length===2 && rest.every(x=>m567.has(x));
+    return inGoal.length===1 && rest.length===2 &&
+      ((m34.has(rest[0]) && m67.has(rest[1])) || (m34.has(rest[1]) && m67.has(rest[0])));
+  });
+  const combos3 = [];
+  for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) for(let k=j+1;k<nums.length;k++)
+    combos3.push([nums[i],nums[j],nums[k]]);
+  const candSets = [1,2,3].map(kind =>
+    combos3.filter(s=>typeMatch(s,kind)).map(s=>({key:normKey(s), set:s, p:setP(s)})).sort((a,b)=>b.p-a.p));
+  const candOrders = [1,2,3].map(kind => {
+    const out = [];
+    for(const c of candSets[kind-1]){
+      const [a,b,d] = c.set;
+      for(const o of [[a,b,d],[a,d,b],[b,a,d],[b,d,a],[d,a,b],[d,b,a]])
+        out.push({key:o.join('→'), p:p3(o[0],o[1],o[2])});
+    }
+    return out.sort((a,b)=>b.p-a.p);
+  });
+  const pairP = (a,b) => { let t=0; for(const x of nums){ if(x===a||x===b) continue; t+=setP([a,b,x]); } return t; };
+  const candPairs = [1,2,3].map(kind => {
+    const seen = new Map();
+    for(const c of candSets[kind-1])
+      for(const pr of [[c.set[0],c.set[1]],[c.set[0],c.set[2]],[c.set[1],c.set[2]]]){
+        const key = normKey(pr);
+        if(!seen.has(key)) seen.set(key, {key, p:pairP(pr[0],pr[1])});
+      }
+    return [...seen.values()].sort((a,b)=>b.p-a.p);
+  });
+  const build = (lists, quotas, fallbackAll) => {
+    const out = [], seen = new Set();
+    const take = (list, n) => { let got=0;
+      for(const c of list){ if(got>=n) break; if(seen.has(c.key)) continue; seen.add(c.key); out.push(c.key); got++; }
+      return got; };
+    let short = 0;
+    quotas.forEach((q,i)=>{ short += q - take(lists[i], q); });
+    if(short > 0) short -= take(lists.flat().sort((a,b)=>b.p-a.p), short);
+    if(short > 0 && fallbackAll) take(fallbackAll, short);
+    return out;
+  };
+  const allSets = combos3.map(s=>({key:normKey(s), p:setP(s)})).sort((a,b)=>b.p-a.p);
+  const plans = {
+    teppan: build(candSets, [4,0,0], allSets),
+    balance: build(candSets, [5,2,1], allSets),
+    shoubu: build(candSets, [9,2,1], allSets),
+  };
+  const plansTan = {
+    teppan: build(candOrders, [2,2,0], null),
+    balance: build(candOrders, [6,2,0], null),
+    shoubu: build(candOrders, [10,2,0], null),
+  };
+  const wide = build(candPairs, [2,0,0], null);
+  if(plans.teppan.length!==4 || plans.balance.length!==8 || plans.shoubu.length!==Math.min(12, combos3.length)) return null;
+  return { plans, plansTan, wide };
+}
+function rikutsuPlansOf(r){
+  const p = r && r.prediction; if(!p) return null;
+  const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
+  if(p.plansRikutsu && ok(p.plansRikutsu.teppan) && ok(p.plansRikutsu.balance) && ok(p.plansRikutsu.shoubu))
+    return { plans: p.plansRikutsu, plansTan: p.plansTanRikutsu || null, wide: p.wideRikutsu || null, retro: false };
+  let sim = null;
+  try{ sim = scenarioSim(r); }catch(_){ }
+  const c = sim ? computePlansRikutsu(r.riders, sim) : null;
+  return c ? { plans: c.plans, plansTan: c.plansTan, wide: c.wide, retro: true } : null;
+}
+
 function pmPlansOf(r){
   const p = r && r.prediction; if(!p) return null;
   const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
@@ -837,6 +940,21 @@ function buildTicker(){
         if(cd && p.plansTan.shoubu.some(o => String(o).replace(/→/g, '-') === cd)) gT++;
       }
       if(gN) text += '　　✦ 厳選セット的中：三連複' + gF + '件・三連単' + gT + '件（対象' + gN + 'R）';
+    }
+    // 理屈版表示中は理屈版三連複の的中率も併記する (現行の的中率とは別計算)
+    if(pmMode === 'rikutsu'){
+      const rkRate = (tier) => {
+        let n = 0, hit = 0;
+        for(const { r } of fin){
+          const info = rikutsuPlansOf(r);
+          if(!info || !info.plans[tier]) continue;
+          n++;
+          const wk = r.result.sanrenpuku ? r.result.sanrenpuku.combo.split('-').map(Number).sort((a,b)=>a-b).join('-') : (r.result.top3 ? [...r.result.top3].sort((a,b)=>a-b).join('-') : null);
+          if(wk && info.plans[tier].map(c=>c.split('-').map(Number).sort((a,b)=>a-b).join('-')).includes(wk)) hit++;
+        }
+        return n ? Math.round(hit / n * 100) : 0;
+      };
+      text += '　　🧪 理屈版三連複：鉄板' + rkRate('teppan') + '%・バランス' + rkRate('balance') + '%・勝負' + rkRate('shoubu') + '%';
     }
     // PM版表示中はPM版三連複の的中率も併記する (現行の的中率とは別計算)
     if(pmMode === 'pm'){
@@ -1496,7 +1614,9 @@ function renderContent(){
     const wrapHit = (inner, hit) => hit ? '<span class="combo-hit">' + inner + ' 🎯</span>' : inner;
     if(!p.plans && p.sanrenpuku) html += '<div class="pred-box"><div class="k">三連複</div><div class="v">'+p.sanrenpuku.map(c=>wrapHit(greenCombo(c), hitPuku(c))).join(' ／ ')+'</div></div>';
     if(p.sanrentan) html += '<div class="pred-box"><div class="k">三連単</div><div class="v">'+p.sanrentan.map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div></div>';
-    if(p.wide) html += '<div class="pred-box"><div class="k">ワイド</div><div class="v">'+p.wide.map(c=>wrapHit(greenCombo(c), hitWide(c))).join(' ／ ')+'</div></div>';
+    const rkWideInfo = pmMode === 'rikutsu' ? rikutsuPlansOf(r) : null;
+    const dispWide = (rkWideInfo && rkWideInfo.wide && rkWideInfo.wide.length) ? rkWideInfo.wide : p.wide;
+    if(dispWide) html += '<div class="pred-box"><div class="k">ワイド'+(dispWide!==p.wide?'（理屈版）':'')+'</div><div class="v">'+dispWide.map(c=>wrapHit(greenCombo(c), hitWide(c))).join(' ／ ')+'</div></div>';
     if(p.balance) html += '<div class="pred-box"><div class="k">均衡指数</div><div class="v">'+esc(p.balance)+'</div></div>';
     if(p.confidence) html += '<div class="pred-box"><div class="k">信頼度</div><div class="v">'+esc(p.confidence)+'</div></div>';
     html += '</div>';
@@ -1508,10 +1628,17 @@ function renderContent(){
       let defaultTier = (recK && p.plans[recK]) ? recK : (p.plans.balance ? 'balance' : (tiers[0] && tiers[0][0]));
       if(state.planPick && state.planPick.key === raceViewKey() && p.plans[state.planPick.tier]) defaultTier = state.planPick.tier;
       // PM版切替: 三連複の表示だけをPM版に替える (三連単・厳選・推奨は現行のまま)
+      // 理屈版切替 (2026-12-16): 三連複・三連単・ワイドを理屈3種類の構成に替える
+      // (厳選・推奨は現行のまま)
       const pmInfo = pmPlansOf(r);
+      const rkInfo = pmMode === 'rikutsu' ? rikutsuPlansOf(r) : null;
       const usePM = pmMode === 'pm' && !!pmInfo;
-      const dispPlans = usePM ? pmInfo.plans : p.plans;
-      html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode!=='pm'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='pm'?' active':'')+'" onclick="setPmMode(\'pm\')">PM版</button>' + (pmMode==='pm' ? '<span class="pm-label">' + (pmInfo && pmInfo.retro ? 'PM版（後付け検証）' : (pmInfo && pmInfo.corr ? 'PM版（補正・検証中）' : 'PM版（検証中）')) + '</span>' : '') + '</div>';
+      const useRK = pmMode === 'rikutsu' && !!rkInfo;
+      const dispPlans = usePM ? pmInfo.plans : (useRK ? rkInfo.plans : p.plans);
+      const dispPlansTan = (useRK && rkInfo.plansTan) ? rkInfo.plansTan : p.plansTan;
+      html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode==='current'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='pm'?' active':'')+'" onclick="setPmMode(\'pm\')">PM版</button><button class="pm-btn'+(pmMode==='rikutsu'?' active':'')+'" onclick="setPmMode(\'rikutsu\')">理屈版</button>' + (pmMode==='pm' ? '<span class="pm-label">' + (pmInfo && pmInfo.retro ? 'PM版（後付け検証）' : (pmInfo && pmInfo.corr ? 'PM版（補正・検証中）' : 'PM版（検証中）')) + '</span>' : '') + (pmMode==='rikutsu' ? '<span class="pm-label">' + (rkInfo && rkInfo.retro ? '理屈版（後付け検証）' : '理屈版（検証中）') + '</span>' : '') + '</div>';
+      if(pmMode === 'rikutsu' && rkInfo) html += '<div class="pm-note">' + (rkInfo.retro ? '理屈版（後付け検証）：当時の公開予想ではありません。保存データから同じ計算で出した検証用の表示です。' : '理屈版（検証中）：2026-12-16分から記録しています。') + '展開シミュレーション5パターンのゴール1・2着と中盤隊列で組む3種類（1.ゴール1・2着両方＋中盤3・4・6・7番手のどれか1車／2.ゴール1・2着どちらか1車＋中盤5・6・7番手から2車／3.ゴール1・2着どちらか1車＋中盤3・4番手どちらか＋中盤6・7番手どちらか）だけで構成した版です。配分は過去検証（2,557レース）で一番良かった形（三連複 鉄板は種1のみ4点・バランス5/2/1・勝負9/2/1、三連単・ワイドも同配分探索）で、厳選・推奨は現行版のままです。</div>';
+      if(pmMode === 'rikutsu' && !rkInfo) html += '<div class="pm-note">このレースは理屈版を計算できないため現行版を表示しています。</div>';
       if(pmMode === 'pm' && pmInfo && pmInfo.retro) html += '<div class="pm-note">PM版（後付け検証）：当時の公開予想ではありません。保存データから補正版と同じ計算で出した検証用の表示です。三連単・厳選・推奨は現行版のままです。</div>';
       if(pmMode === 'pm' && pmInfo && !pmInfo.retro && pmInfo.corr) html += '<div class="pm-note">PM版（補正・検証中）：ワイドの絡み（pair-min）で組む三連複の代替版で、バランス/勝負は強さに型の補正（番手×決まり手先行など）を入れた版です。三連単・厳選・推奨は現行版のままです。' + (pmInfo.mid ? '変更注記：2026-12-12分から、バランスには展開シミュレーション中盤の前4車への重み付けも追加しました（凍結測定で的中・回収とも上がったため、発走前に適用）。' : '') + (pmInfo.swap ? '変更注記：2026-12-14分から、各段の弱い1組を展開シミュレーションのゴール1・2着と中盤隊列の組み合わせ（観察型）に差し替えました（測定で的中・回収とも上がったため）。' : '') + (pmInfo.mid12 ? '変更注記：2026-12-16分から、観察型差し替えの上に、中盤隊列の先頭・2番手を含む組への差し替え（連動形）も重ねました（測定で的中・回収とも上がったため）。' : '') + '</div>';
       if(pmMode === 'pm' && pmInfo && !pmInfo.retro && !pmInfo.corr) html += '<div class="pm-note">PM版（検証中）：ワイドの絡み（pair-min）で組む三連複の代替版です。三連単・厳選・推奨は現行版のままです。</div>';
@@ -1534,8 +1661,8 @@ function renderContent(){
         });
       }
       html += tiers.map(([k])=>
-        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(usePM?'（PM版）':'')+(k===recK?'<span class="rec-tag">⭐ 複おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+dispPlans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(c)); }).join(' ／ ')+'</div>' + (usePM && r.result && winPukuKey ? '<div class="pm-hit">' + (dispPlans[k].map(normC).includes(winPukuKey) ? 'PM版：的中 🎯' + (r.result.sanrenpuku && r.result.sanrenpuku.payout ? '（払戻 ¥' + r.result.sanrenpuku.payout.toLocaleString() + '）' : '') : 'PM版：不的中') + '</div>' : '') +
-        (p.plansTan && p.plansTan[k] ? '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">三連単'+(k===recKTan?'<span class="rec-tag">⭐ 単おすすめ</span>':'')+'</div><div class="combos" style="font-size:15px">'+p.plansTan[k].map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div>' : '') +
+        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(usePM?'（PM版）':(useRK?'（理屈版）':''))+(k===recK?'<span class="rec-tag">⭐ 複おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+dispPlans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(c)); }).join(' ／ ')+'</div>' + ((usePM || useRK) && r.result && winPukuKey ? '<div class="pm-hit">' + (dispPlans[k].map(normC).includes(winPukuKey) ? (useRK ? '理屈版：的中 🎯' : 'PM版：的中 🎯') + (r.result.sanrenpuku && r.result.sanrenpuku.payout ? '（払戻 ¥' + r.result.sanrenpuku.payout.toLocaleString() + '）' : '') : (useRK ? '理屈版：不的中' : 'PM版：不的中')) + '</div>' : '') +
+        (dispPlansTan && dispPlansTan[k] ? '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">三連単'+(useRK?'（理屈版）':'')+(k===recKTan?'<span class="rec-tag">⭐ 単おすすめ</span>':'')+'</div><div class="combos" style="font-size:15px">'+dispPlansTan[k].map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div>' : '') +
         (k==='shoubu' && dispSplit ? '<div class="rec-chip rec-buy">判定：複 '+esc(dispSplit.puku.label)+'（'+esc(dispSplit.puku.reason)+'）／単 '+esc(dispSplit.tan.label)+'（'+esc(dispSplit.tan.reason)+'）</div>' : '') +
         (k==='shoubu' && p.ana ? '<div class="ana">穴候補: '+p.ana.num+'番 '+esc(p.ana.name)+'（'+esc(p.ana.reason)+'）</div>' : '') +
         '</div>').join('');
