@@ -529,6 +529,71 @@ function rikutsuPlansOf(r){
   return c ? { plans: c.plans, plansTan: c.plansTan, wide: c.wide, retro: true } : null;
 }
 
+// 理屈版の厳選セット三連単 bothPos形 (2026-12-16 雅樹さん指示
+// 「理屈版の厳選セット三連単はコレにして」): 厳選T10 (的中重視12点) に
+// mid12差替2 (中盤1・2が1・2着の順列) + bothPos差替2 (目安最高
+// パターンのゴール1・2着を順列の1・2着位置に置く候補) を重ねた形。
+// 生成側 scripts/pm-lib.mjs buildRikutsuGensenTan と同一ロジック。
+// prediction.gensenTanRikutsu がある日 (2026-12-17以降の朝生成) は
+// それを使い、無い過去日は同じ計算で出す (後付け検証として明示)。
+// 測定 (厳選保存分715R): 現行T10 33.7/69.9 → 39.2/77.3。
+function computeRikutsuGensenTan(r){
+  const p = r && r.prediction;
+  const t10 = p && p.gensenPicks && p.gensenPicks.tanOrders ? p.gensenPicks.tanOrders.hit : null;
+  if(!Array.isArray(t10) || !t10.length) return null;
+  let sim = null;
+  try{ sim = scenarioSim(r); }catch(_){ }
+  if(!sim || !Array.isArray(sim.midOrder) || sim.midOrder.length < 2) return null;
+  const SP = { '逃':5, '両':3, '追':1 };
+  const scored = (r.riders || []).filter(x => x && typeof x.num === 'number' && typeof x.tokuten === 'number');
+  if(scored.length < 3) return null;
+  const selKey = x => x.tokuten + (SP[x.style] ?? 0) * 0.5;
+  const keys = scored.map(selKey);
+  const mean = keys.reduce((a,x)=>a+x,0) / keys.length;
+  const sd = Math.sqrt(keys.reduce((a,x)=>a+(x-mean)**2,0) / keys.length) || 1;
+  const ex = scored.map(x => Math.exp(0.72 * (selKey(x) - mean) / sd));
+  const tot = ex.reduce((a,x)=>a+x,0);
+  const prob = new Map(scored.map((x,i)=>[x.num, ex[i]/tot]));
+  const p3 = (a,b,c) => { const pa=prob.get(a), pb=prob.get(b), pc=prob.get(c);
+    return (pa==null||pb==null||pc==null) ? 0 : pa * (pb/(1-pa)) * (pc/(1-pa-pb)); };
+  const nums = (r.riders || []).map(x=>x.num);
+  const m1 = sim.midOrder[0], m2 = sim.midOrder[1];
+  const goalPairs = [...'ABCDE'].map((k,i)=>({ pct:(sim.pct||[])[i], pair:(sim['goal'+k]||[]).slice(0,2) }))
+    .filter(g=>g.pair.length===2);
+  const bestPair = goalPairs.length ? goalPairs.reduce((m,g)=>g.pct>m.pct?g:m, goalPairs[0]).pair : null;
+  const candOrders = (kind) => {
+    const out = [];
+    for(const a of nums) for(const b of nums){
+      if(b===a) continue;
+      for(const c of nums){
+        if(c===a || c===b) continue;
+        if(kind==='m12top2' && !((a===m1||a===m2) && (b===m1||b===m2))) continue;
+        if(kind==='bothPos' && !(bestPair && bestPair.includes(a) && bestPair.includes(b))) continue;
+        out.push({ key:[a,b,c].join('→'), p:p3(a,b,c) });
+      }
+    }
+    return out.sort((x,y)=>y.p-x.p);
+  };
+  const swapTan = (base, cand, w) => {
+    const ranked = [...base].sort((a,b)=>
+      p3(...String(b).split('→').map(Number)) - p3(...String(a).split('→').map(Number)));
+    const out = ranked.slice(0, Math.max(0, base.length - w));
+    for(const c of cand){ if(out.length>=base.length) break; if(!out.includes(c.key)) out.push(c.key); }
+    for(const k of ranked){ if(out.length>=base.length) break; if(!out.includes(k)) out.push(k); }
+    return out;
+  };
+  const step1 = swapTan(t10, candOrders('m12top2'), 2);
+  const picks = swapTan(step1, candOrders('bothPos'), 2);
+  return picks.length === t10.length ? picks : null;
+}
+function rikutsuGensenOf(r){
+  const p = r && r.prediction; if(!p) return null;
+  const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
+  if(ok(p.gensenTanRikutsu)) return { orders: p.gensenTanRikutsu, retro: false };
+  const c = computeRikutsuGensenTan(r);
+  return c ? { orders: c, retro: true } : null;
+}
+
 function pmPlansOf(r){
   const p = r && r.prediction; if(!p) return null;
   const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
@@ -1637,7 +1702,7 @@ function renderContent(){
       const dispPlans = usePM ? pmInfo.plans : (useRK ? rkInfo.plans : p.plans);
       const dispPlansTan = (useRK && rkInfo.plansTan) ? rkInfo.plansTan : p.plansTan;
       html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode==='current'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='pm'?' active':'')+'" onclick="setPmMode(\'pm\')">PM版</button><button class="pm-btn'+(pmMode==='rikutsu'?' active':'')+'" onclick="setPmMode(\'rikutsu\')">理屈版</button>' + (pmMode==='pm' ? '<span class="pm-label">' + (pmInfo && pmInfo.retro ? 'PM版（後付け検証）' : (pmInfo && pmInfo.corr ? 'PM版（補正・検証中）' : 'PM版（検証中）')) + '</span>' : '') + (pmMode==='rikutsu' ? '<span class="pm-label">' + (rkInfo && rkInfo.retro ? '理屈版（後付け検証）' : '理屈版（検証中）') + '</span>' : '') + '</div>';
-      if(pmMode === 'rikutsu' && rkInfo) html += '<div class="pm-note">' + (rkInfo.retro ? '理屈版（後付け検証）：当時の公開予想ではありません。保存データから同じ計算で出した検証用の表示です。' : '理屈版（検証中）：2026-12-16分から記録しています。') + '展開シミュレーション5パターンのゴール1・2着と中盤隊列で組む3種類（1.ゴール1・2着両方＋中盤3・4・6・7番手のどれか1車／2.ゴール1・2着どちらか1車＋中盤5・6・7番手から2車／3.ゴール1・2着どちらか1車＋中盤3・4番手どちらか＋中盤6・7番手どちらか）だけで構成した版です。配分は過去検証（2,557レース）で一番良かった形（三連複 鉄板は種1のみ4点・バランス5/2/1・勝負9/2/1、三連単・ワイドも同配分探索）で、厳選・推奨は現行版のままです。</div>';
+      if(pmMode === 'rikutsu' && rkInfo) html += '<div class="pm-note">' + (rkInfo.retro ? '理屈版（後付け検証）：当時の公開予想ではありません。保存データから同じ計算で出した検証用の表示です。' : '理屈版（検証中）：2026-12-16分から記録しています。') + '展開シミュレーション5パターンのゴール1・2着と中盤隊列で組む3種類（1.ゴール1・2着両方＋中盤3・4・6・7番手のどれか1車／2.ゴール1・2着どちらか1車＋中盤5・6・7番手から2車／3.ゴール1・2着どちらか1車＋中盤3・4番手どちらか＋中盤6・7番手どちらか）だけで構成した版です。配分は過去検証（2,557レース）で一番良かった形（三連複 鉄板は種1のみ4点・バランス5/2/1・勝負9/2/1、三連単・ワイドも同配分探索）で、厳選セット三連単は bothPos形（目安最高パターンのゴール1・2着を1・2着位置に置く差し替え、2026-12-17分から記録・過去日は後付け検証）、推奨は現行版のままです。</div>';
       if(pmMode === 'rikutsu' && !rkInfo) html += '<div class="pm-note">このレースは理屈版を計算できないため現行版を表示しています。</div>';
       if(pmMode === 'pm' && pmInfo && pmInfo.retro) html += '<div class="pm-note">PM版（後付け検証）：当時の公開予想ではありません。保存データから補正版と同じ計算で出した検証用の表示です。三連単・厳選・推奨は現行版のままです。</div>';
       if(pmMode === 'pm' && pmInfo && !pmInfo.retro && pmInfo.corr) html += '<div class="pm-note">PM版（補正・検証中）：ワイドの絡み（pair-min）で組む三連複の代替版で、バランス/勝負は強さに型の補正（番手×決まり手先行など）を入れた版です。三連単・厳選・推奨は現行版のままです。' + (pmInfo.mid ? '変更注記：2026-12-12分から、バランスには展開シミュレーション中盤の前4車への重み付けも追加しました（凍結測定で的中・回収とも上がったため、発走前に適用）。' : '') + (pmInfo.swap ? '変更注記：2026-12-14分から、各段の弱い1組を展開シミュレーションのゴール1・2着と中盤隊列の組み合わせ（観察型）に差し替えました（測定で的中・回収とも上がったため）。' : '') + (pmInfo.mid12 ? '変更注記：2026-12-16分から、観察型差し替えの上に、中盤隊列の先頭・2番手を含む組への差し替え（連動形）も重ねました（測定で的中・回収とも上がったため）。' : '') + '</div>';
@@ -1670,12 +1735,15 @@ function renderContent(){
       {
         const validOdds = o => typeof o === 'number' && Number.isFinite(o) && o < 9999;
         const permsOf = s => { const pt = s.split('-').map(Number); return [[pt[0],pt[1],pt[2]],[pt[0],pt[2],pt[1]],[pt[1],pt[0],pt[2]],[pt[1],pt[2],pt[0]],[pt[2],pt[0],pt[1]],[pt[2],pt[1],pt[0]]].map(x=>x.join('→')); };
-        let gsSets = null, gsOrders = null, gsComputed = false, gsD = false, gsLabels = ['鉄板','バランス追加','勝負追加（選定）'];
+        let gsSets = null, gsOrders = null, gsComputed = false, gsD = false, gsLabels = ['鉄板','バランス追加','勝負追加（選定）'], gsRK = null;
         const gsTanOrders = gensenTanOrdersOf(p);
         if(gsTanOrders){
           // V2: 選択中の案 (的中重視/回収重視) の並びから組を導出する。ラベルはプール (sets) の
           // portion 対応 (鉄板/バランス追加/勝負追加)、プール外の組は「プール外最安」。
           gsOrders = gsTanOrders[gensenTanMode].slice();
+          // 理屈版表示時 (2026-12-16 雅樹さん指示): 厳選セット三連単は bothPos形
+          // (厳選T10+mid12差替2+bothPos差替2) に替える。計算できないレースは現行のまま。
+          if(useRK){ const rkG = rikutsuGensenOf(r); if(rkG){ gsOrders = rkG.orders.slice(); gsRK = rkG; } }
           const portionOf = {};
           (Array.isArray(p.gensenPicks.sets) ? p.gensenPicks.sets : []).forEach(s=>{ if(s && typeof s.key === 'string') portionOf[normC(s.key)] = s.portion; });
           // F3 (2026-12-07 朝生成から): 的中重視で発火したレースは拡張5組外の組が1組混ざる。その組は「F3追加」と表示する
@@ -1686,7 +1754,7 @@ function renderContent(){
             if(seenV2.has(s)) return;
             seenV2.add(s); gsSets.push(s);
             const portion = portionOf[s];
-            gsLabels.push(portion === 'teppan' ? '鉄板' : portion === 'balance' ? 'バランス追加' : portion === 'shoubu' ? '勝負追加' : (f3Trio && s === f3Trio ? 'F3追加' : 'プール外最安'));
+            gsLabels.push(portion === 'teppan' ? '鉄板' : portion === 'balance' ? 'バランス追加' : portion === 'shoubu' ? '勝負追加' : (gsRK ? '理屈版追加' : (f3Trio && s === f3Trio ? 'F3追加' : 'プール外最安')));
           });
           gsD = true; // 並びは保存値そのまま (組チップのオッズ順ソートで並びを作り直さない)
         } else if(p.tanBasis === 'gensen' && p.plansTan && p.plansTan.shoubu && p.plansTan.shoubu.length){
@@ -1747,8 +1815,9 @@ function renderContent(){
           const tanHit = gsOrders.some(o=>hitTan(o));
           const fukuHit = gsSets.some(s=>hitPuku(s));
           html += '<div class="gensen-box">' +
-            '<div class="gensen-title">✦ 厳選セット' + (fukuHit ? ' <span class="hit-badge hit">🎯 三連複的中</span>' : '') + (tanHit ? ' <span class="hit-badge hit">🎯 三連単的中</span>' : '') + '</div>' +
-            (gsTanOrders ? '<div><span class="kj-toggle gensen-tan-toggle" role="group" aria-label="厳選セット三連単の切り替え"><span class="kj-label">三連単</span>' +
+            '<div class="gensen-title">✦ 厳選セット' + (gsRK ? '（理屈版）' : '') + (fukuHit ? ' <span class="hit-badge hit">🎯 三連複的中</span>' : '') + (tanHit ? ' <span class="hit-badge hit">🎯 三連単的中</span>' : '') + '</div>' +
+            (gsRK ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">理屈版の厳選セット三連単は bothPos形です（厳選・的中重視12点の弱い2点を中盤1・2番手が1・2着の順列に、さらに弱い2点を目安最高パターンのゴール1・2着が1・2着位置に来る順列に差し替え。' + (gsRK.retro ? '後付け検証の計算です。' : '2026-12-17分から記録しています。') + '過去検証715レースで現行33.7%/69.9%→39.2%/77.3%）。厳選・三連複と推奨は現行版のままです。</div>' : '') +
+            (gsTanOrders && !gsRK ? '<div><span class="kj-toggle gensen-tan-toggle" role="group" aria-label="厳選セット三連単の切り替え"><span class="kj-label">三連単</span>' +
               '<button type="button" class="' + (gensenTanMode === 'hit' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'hit') + '" onclick="setGensenTanMode(\'hit\')">的中重視</button>' +
               '<button type="button" class="' + (gensenTanMode === 'rec' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'rec') + '" onclick="setGensenTanMode(\'rec\')">回収重視</button></span></div>' : '') +
             (gsComputed ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">このレースの三連単・勝負は本命頭フォーメーションで作られているため、厳選セットの並びを併記します。</div>' : '') +
