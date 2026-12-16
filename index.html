@@ -609,8 +609,11 @@ function gensenTanOrdersOf(p){
   return (t && ok(t.hit) && ok(t.rec)) ? t : null;
 }
 
+// 「今日」は閲覧端末のローカル日付ではなく常に日本時間 (Asia/Tokyo) で判定する。
+// 海外・UTC環境でも初期表示・「今日」ボタン・結果自動取込が日本の開催日と一致する。
+// jstNow は直後の関数宣言 (巻き上げされる) なので、ここから参照しても問題ない。
 function todayStr(){
-  const d = new Date();
+  const d = jstNow();
   const p = (n)=>String(n).padStart(2,'0');
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
 }
