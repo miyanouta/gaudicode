@@ -1,11 +1,13 @@
 name: 日中の結果を自動更新
 
-# JST 8:00〜23:30 の間、30分ごとに今日の結果を取り込んでコミットする
-# (UTC 23:00〜14:30)。結果取得はGAUDICODE本体を使わないため、
-# 表示専用の公開リポジトリ単体でも動作する。
+# JST 8:00〜翌0:30 の間、30分ごとに今日の結果を取り込んでコミットする
+# (UTC 23:00〜15:30)。ミッドナイト最終レース (23:30発走) の結果も
+# 当日中に拾えるよう、0時台は前日分も取り込む (2026-12-18 追加)。
+# 結果取得はGAUDICODE本体を使わないため、表示専用の公開リポジトリ
+# 単体でも動作する。
 on:
   schedule:
-    - cron: "*/30 23,0-14 * * *"
+    - cron: "*/30 23,0-15 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -27,6 +29,13 @@ jobs:
             node scripts/fetch-results.mjs "${TODAY}"
           else
             echo "今日のデータがまだ無いのでスキップ"
+          fi
+          # 0時台は前日ミッドナイトの最終結果も取り込む
+          if [ "$(TZ=Asia/Tokyo date +%H)" = "00" ]; then
+            YDAY=$(TZ=Asia/Tokyo date -d 'yesterday' +%F)
+            if [ -f "data/${YDAY}.json" ]; then
+              node scripts/fetch-results.mjs "${YDAY}"
+            fi
           fi
       - name: データをコミット
         run: |
