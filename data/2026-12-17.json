@@ -25679,6 +25679,20 @@
               "form": "e-order-exclude-refill",
               "fallback": "rikutsu-gensen-unavailable",
               "from": "2026-12-17"
+            },
+            "shadowT10SimPairPosOld": null,
+            "t10SimPairPos": {
+              "applied": false,
+              "form": "pairPos5-swap",
+              "fallback": "sim-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowRikutsuGensenSimOld": null,
+            "rikutsuGensenSim": {
+              "applied": false,
+              "form": "pre-eorder+goalfin2-swap",
+              "fallback": "rikutsu-gensen-unavailable",
+              "from": "2026-12-17"
             }
           },
           "odds": {
@@ -26323,6 +26337,20 @@
             "rikutsuGensenEOrder": {
               "applied": false,
               "form": "e-order-exclude-refill",
+              "fallback": "rikutsu-gensen-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowT10SimPairPosOld": null,
+            "t10SimPairPos": {
+              "applied": false,
+              "form": "pairPos5-swap",
+              "fallback": "sim-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowRikutsuGensenSimOld": null,
+            "rikutsuGensenSim": {
+              "applied": false,
+              "form": "pre-eorder+goalfin2-swap",
               "fallback": "rikutsu-gensen-unavailable",
               "from": "2026-12-17"
             }
@@ -26992,6 +27020,20 @@
               "form": "e-order-exclude-refill",
               "fallback": "rikutsu-gensen-unavailable",
               "from": "2026-12-17"
+            },
+            "shadowT10SimPairPosOld": null,
+            "t10SimPairPos": {
+              "applied": false,
+              "form": "pairPos5-swap",
+              "fallback": "sim-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowRikutsuGensenSimOld": null,
+            "rikutsuGensenSim": {
+              "applied": false,
+              "form": "pre-eorder+goalfin2-swap",
+              "fallback": "rikutsu-gensen-unavailable",
+              "from": "2026-12-17"
             }
           },
           "odds": {
@@ -27658,6 +27700,20 @@
             "rikutsuGensenEOrder": {
               "applied": false,
               "form": "e-order-exclude-refill",
+              "fallback": "rikutsu-gensen-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowT10SimPairPosOld": null,
+            "t10SimPairPos": {
+              "applied": false,
+              "form": "pairPos5-swap",
+              "fallback": "sim-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowRikutsuGensenSimOld": null,
+            "rikutsuGensenSim": {
+              "applied": false,
+              "form": "pre-eorder+goalfin2-swap",
               "fallback": "rikutsu-gensen-unavailable",
               "from": "2026-12-17"
             }
@@ -38737,6 +38793,20 @@
               "form": "e-order-exclude-refill",
               "fallback": "rikutsu-gensen-unavailable",
               "from": "2026-12-17"
+            },
+            "shadowT10SimPairPosOld": null,
+            "t10SimPairPos": {
+              "applied": false,
+              "form": "pairPos5-swap",
+              "fallback": "sim-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowRikutsuGensenSimOld": null,
+            "rikutsuGensenSim": {
+              "applied": false,
+              "form": "pre-eorder+goalfin2-swap",
+              "fallback": "rikutsu-gensen-unavailable",
+              "from": "2026-12-17"
             }
           },
           "odds": {
@@ -39381,6 +39451,20 @@
             "rikutsuGensenEOrder": {
               "applied": false,
               "form": "e-order-exclude-refill",
+              "fallback": "rikutsu-gensen-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowT10SimPairPosOld": null,
+            "t10SimPairPos": {
+              "applied": false,
+              "form": "pairPos5-swap",
+              "fallback": "sim-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowRikutsuGensenSimOld": null,
+            "rikutsuGensenSim": {
+              "applied": false,
+              "form": "pre-eorder+goalfin2-swap",
               "fallback": "rikutsu-gensen-unavailable",
               "from": "2026-12-17"
             }
@@ -40047,6 +40131,20 @@
             "rikutsuGensenEOrder": {
               "applied": false,
               "form": "e-order-exclude-refill",
+              "fallback": "rikutsu-gensen-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowT10SimPairPosOld": null,
+            "t10SimPairPos": {
+              "applied": false,
+              "form": "pairPos5-swap",
+              "fallback": "sim-unavailable",
+              "from": "2026-12-17"
+            },
+            "shadowRikutsuGensenSimOld": null,
+            "rikutsuGensenSim": {
+              "applied": false,
+              "form": "pre-eorder+goalfin2-swap",
               "fallback": "rikutsu-gensen-unavailable",
               "from": "2026-12-17"
             }
