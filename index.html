@@ -609,6 +609,28 @@ function gensenTanOrdersOf(p){
   return (t && ok(t.hit) && ok(t.rec)) ? t : null;
 }
 
+// 厳選セットの的中判定 (2026-12-17 雅樹さん指示「厳選セット三連複と
+// 三連単が的中したかも出して。厳複厳単で」): 表示中の版の厳選セット
+// 三連単の並び (現行/PM版=選択中の的中重視/回収重視、理屈版=E並び
+// 適用後の買い目) で判定する。厳複=その並びに含まれる組、厳単=並び
+// そのもの。結果が無い・厳選が無いレースは null。
+function gensenHitInfo(r){
+  const z = r && r.result; if(!z || !Array.isArray(z.top3) || z.top3.length !== 3) return null;
+  const p = r.prediction || {};
+  let orders = null;
+  if(pmMode === 'rikutsu'){ const rkG = rikutsuGensenOf(r); if(rkG) orders = rkG.orders; }
+  if(!orders){ const t = gensenTanOrdersOf(p); if(t) orders = t[gensenTanMode] || t.hit; }
+  if(!orders && p.tanBasis === 'gensen' && p.plansTan && Array.isArray(p.plansTan.shoubu) && p.plansTan.shoubu.length) orders = p.plansTan.shoubu;
+  if(!orders || !orders.length) return null;
+  const norm = c => String(c).replace(/→/g,'-').split('-').map(Number);
+  const winTan = z.top3.map(Number).join('-');
+  const winPuku = z.top3.map(Number).slice().sort((a,b)=>a-b).join('-');
+  return {
+    tan: orders.some(o => norm(o).join('-') === winTan),
+    fuku: orders.some(o => norm(o).slice().sort((a,b)=>a-b).join('-') === winPuku)
+  };
+}
+
 // 「今日」は閲覧端末のローカル日付ではなく常に日本時間 (Asia/Tokyo) で判定する。
 // 海外・UTC環境でも初期表示・「今日」ボタン・結果自動取込が日本の開催日と一致する。
 // jstNow は直後の関数宣言 (巻き上げされる) なので、ここから参照しても問題ない。
@@ -1615,16 +1637,20 @@ function renderContent(){
     if(z.sanrenpuku) html += '三連複 ' + esc(z.sanrenpuku.combo) + ' ／ ' + (z.sanrenpuku.payout!=null ? z.sanrenpuku.payout.toLocaleString()+'円' : '-') + '　';
     if(z.sanrentan) html += '三連単 ' + esc(z.sanrentan.combo.replace(/-/g,'→')) + ' ／ ' + (z.sanrentan.payout!=null ? z.sanrentan.payout.toLocaleString()+'円' : '-');
     html += '</div>';
-    if(z.hits){
+    {
       const hb = (label,hit,cls)=>'<span class="hit-badge'+(hit?' hit'+(cls?' '+cls:''):'')+'">'+label+(hit?' 的中':'')+'</span>';
-      html += '<div style="margin-top:8px">' +
-        (z.hits.teppan!==undefined ? hb('三連複・鉄板', z.hits.teppan, 'hb-tep') : '') +
-        (z.hits.balance!==undefined ? hb('三連複・バランス', z.hits.balance) : '') +
-        (z.hits.shoubu!==undefined ? hb('三連複・勝負', z.hits.shoubu, 'hb-sho') : '') +
-        (z.hits.tanBalance!==undefined ? hb('三連単・バランス', z.hits.tanBalance, 'hb-tan') : '') +
-        (z.hits.tanShoubu!==undefined ? hb('三連単・勝負', z.hits.tanShoubu, 'hb-tan') : '') +
-        (z.hits.tanBalance===undefined && z.hits.sanrentan!==undefined ? hb('三連単', z.hits.sanrentan, 'hb-tan') : '') +
-        '</div>';
+      const gh = gensenHitInfo(r);
+      if(z.hits || gh){
+        html += '<div style="margin-top:8px">' +
+          (z.hits && z.hits.teppan!==undefined ? hb('三連複・鉄板', z.hits.teppan, 'hb-tep') : '') +
+          (z.hits && z.hits.balance!==undefined ? hb('三連複・バランス', z.hits.balance) : '') +
+          (z.hits && z.hits.shoubu!==undefined ? hb('三連複・勝負', z.hits.shoubu, 'hb-sho') : '') +
+          (z.hits && z.hits.tanBalance!==undefined ? hb('三連単・バランス', z.hits.tanBalance, 'hb-tan') : '') +
+          (z.hits && z.hits.tanShoubu!==undefined ? hb('三連単・勝負', z.hits.tanShoubu, 'hb-tan') : '') +
+          (z.hits && z.hits.tanBalance===undefined && z.hits.sanrentan!==undefined ? hb('三連単', z.hits.sanrentan, 'hb-tan') : '') +
+          (gh ? hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') : '') +
+          '</div>';
+      }
     }
     html += '<div style="margin-top:6px;font-size:12.5px;color:var(--sub)">予想の中で的中した買い目は<span class="combo-hit" style="margin:0 2px">金色 🎯</span>で表示しています。</div>';
     html += '</div>';
@@ -1822,7 +1848,7 @@ function renderContent(){
           const tanHit = gsOrders.some(o=>hitTan(o));
           const fukuHit = gsSets.some(s=>hitPuku(s));
           html += '<div class="gensen-box">' +
-            '<div class="gensen-title">✦ 厳選セット' + (gsRK ? '（理屈版）' : '') + (fukuHit ? ' <span class="hit-badge hit">🎯 三連複的中</span>' : '') + (tanHit ? ' <span class="hit-badge hit">🎯 三連単的中</span>' : '') + '</div>' +
+            '<div class="gensen-title">✦ 厳選セット' + (gsRK ? '（理屈版）' : '') + (r.result ? ' <span class="hit-badge' + (fukuHit ? ' hit' : '') + '">' + (fukuHit ? '🎯 ' : '') + '厳複' + (fukuHit ? '的中' : '') + '</span> <span class="hit-badge' + (tanHit ? ' hit hb-tan' : '') + '">' + (tanHit ? '🎯 ' : '') + '厳単' + (tanHit ? '的中' : '') + '</span>' : '') + '</div>' +
             ((!gsRK && p.t10Exclude && p.t10Exclude.applied) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">変更通知：2026-12-17の未発走レースから、厳選セット三連単・的中重視は、展開シミュレーション目安最高パターンのゴール1・2着のどちらも含まない順列を省き、条件を満たす候補で同点数（12点）補充する形に変えました（過去検証787レースで的中33.3%→33.8%・回収69.9%→75.2%）。発走済み・過去日、回収重視、厳選三連複、推奨、他段は従来どおりです。</div>' : '') +
             (gsRK ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">理屈版の厳選セット三連単は bothPos形です（厳選・的中重視12点の弱い2点を中盤1・2番手が1・2着の順列に、さらに弱い2点を目安最高パターンのゴール1・2着が1・2着位置に来る順列に差し替え。' + (gsRK.retro ? '後付け検証の計算です。' : '2026-12-17分から記録しています。') + '過去検証715レースで現行33.7%/69.9%→39.2%/77.3%）。' + ((p.rikutsuGensenExclude && p.rikutsuGensenExclude.applied) ? '変更通知：2026-12-17の未発走レースから、理屈版にも同じ除外形（目安最高パターンのゴール1・2着のどちらも含まない順列を省き同点数補充）を重ねました（過去検証787レースでは回収77.2%→79.1%、的中は39.5%で横ばい、厳密ゲートは後半的中−0.2で不通過でした）。発走済み・過去日は従来どおりです。' : '') + ((p.rikutsuGensenEOrder && p.rikutsuGensenEOrder.applied) ? '変更通知：2026-12-17の未発走レースから、理屈版厳選セット三連単にE「捲り・自力決着」パターンの並び定義（ゴール想定1・2着の車が1車だけ含まれる場合は必ず1着か2着位置、2車とも含まれる場合はどちらか少なくとも1車が1着か2着位置）を適用し、違反する順列を省いて同点数（12点）補充する形に変えました（過去検証787レースでは的中39.5%→30.7%・回収79.1%→59.9%と下がった形です）。発走済み・過去日、本線厳選は従来どおりです。' : '') + '厳選・三連複と推奨は現行版のままです。</div>' : '') +
             (gsTanOrders && !gsRK ? '<div><span class="kj-toggle gensen-tan-toggle" role="group" aria-label="厳選セット三連単の切り替え"><span class="kj-label">三連単</span>' +
@@ -2744,9 +2770,15 @@ function resGensenHits(r, wk){
   const p = (r && r.prediction) || {}; const gp = p.gensenPicks || {};
   const t = gp.tanOrders;
   const tanOrders = (typeof gensenTanOrdersOf === 'function') ? gensenTanOrdersOf(p) : ((t && Array.isArray(t.hit) && Array.isArray(t.rec)) ? t : null);
+  if(typeof pmMode !== 'undefined' && pmMode === 'rikutsu' && typeof rikutsuGensenOf === 'function'){
+    const rkG = rikutsuGensenOf(r);
+    if(rkG && rkG.orders && rkG.orders.length){
+      return { fuku: resPlanHit(rkG.orders, wk.puku, resNormPuku),
+        tan: resPlanHit(rkG.orders, wk.tan, resNormTan) };
+    }
+  }
   if(tanOrders){
-    const sets = (Array.isArray(gp.fukuSets) ? gp.fukuSets : []).map(s => s && s.key).filter(Boolean);
-    return { fuku: sets.length ? resPlanHit(sets, wk.puku, resNormPuku) : null,
+    return { fuku: resPlanHit(tanOrders.hit, wk.puku, resNormPuku),
       tanHitMode: resPlanHit(tanOrders.hit, wk.tan, resNormTan),
       tanRecMode: resPlanHit(tanOrders.rec, wk.tan, resNormTan), v2: true };
   }
@@ -2795,7 +2827,7 @@ function renderResultsPanel(){
       const gh = wk ? resGensenHits(r, wk) : null;
       const gHits = gh ? [gh.fuku, gh.v2 ? gh.tanHitMode : gh.tan, gh.v2 ? gh.tanRecMode : null] : [];
       const gMarks = gh
-        ? '<span class="res-group">厳選</span>' + resMark('複', gh.fuku) + (gh.v2 ? resMark('単・的中重視', gh.tanHitMode) + resMark('単・回収重視', gh.tanRecMode) : resMark('単', gh.tan))
+        ? '<span class="res-group">厳選</span>' + resMark('厳複', gh.fuku) + (gh.v2 ? resMark('厳単・的中重視', gh.tanHitMode) + resMark('厳単・回収重視', gh.tanRecMode) : resMark('厳単', gh.tan))
         : '<span class="res-group">厳選</span><span class="res-mark">—</span>';
       if([...pukuHits, ...tanHits, ...gHits].some(h => h === true)) hitRaces++;
       return '<button type="button" class="res-row" onclick="goToRaceResult(' + vi + ',' + ri + ')">' +
