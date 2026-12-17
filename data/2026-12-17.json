@@ -23074,7 +23074,31 @@
             "3-5-6": 9999.9,
             "4-5-6": 9999.9
           },
-          "oddsAt": "2026-12-16T21:59:43.503Z"
+          "oddsAt": "2026-12-16T21:59:43.503Z",
+          "result": {
+            "top3": [
+              1,
+              2,
+              4
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-4",
+              "payout": 400
+            },
+            "sanrentan": {
+              "combo": "1-2-4",
+              "payout": 690
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": true,
+              "tanShoubu": true,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 3,
@@ -23738,7 +23762,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T21:59:47.587Z"
+          "oddsAt": "2026-12-16T21:59:47.587Z",
+          "result": {
+            "top3": [
+              2,
+              1,
+              4
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-4",
+              "payout": 340
+            },
+            "sanrentan": {
+              "combo": "2-1-4",
+              "payout": 990
+            },
+            "hits": {
+              "teppan": false,
+              "balance": false,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": true,
+              "tanShoubu": true,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 4,
@@ -24390,7 +24438,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T21:59:51.644Z"
+          "oddsAt": "2026-12-16T21:59:51.644Z",
+          "result": {
+            "top3": [
+              6,
+              1,
+              5
+            ],
+            "sanrenpuku": {
+              "combo": "1-5-6",
+              "payout": 460
+            },
+            "sanrentan": {
+              "combo": "6-1-5",
+              "payout": 5190
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 5,
@@ -25049,7 +25121,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T21:59:55.769Z"
+          "oddsAt": "2026-12-16T21:59:55.769Z",
+          "result": {
+            "top3": [
+              3,
+              1,
+              2
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-3",
+              "payout": 120
+            },
+            "sanrentan": {
+              "combo": "3-1-2",
+              "payout": 3030
+            },
+            "hits": {
+              "teppan": false,
+              "balance": false,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": true,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 6,
@@ -25732,7 +25828,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T21:59:59.931Z"
+          "oddsAt": "2026-12-16T21:59:59.931Z",
+          "result": {
+            "top3": [
+              2,
+              4,
+              6
+            ],
+            "sanrenpuku": {
+              "combo": "2-4-6",
+              "payout": 3570
+            },
+            "sanrentan": {
+              "combo": "2-4-6",
+              "payout": 16850
+            },
+            "hits": {
+              "teppan": false,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 7,
@@ -26392,7 +26512,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:00:04.136Z"
+          "oddsAt": "2026-12-16T22:00:04.136Z",
+          "result": {
+            "top3": [
+              1,
+              2,
+              4
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-4",
+              "payout": 970
+            },
+            "sanrentan": {
+              "combo": "1-2-4",
+              "payout": 1410
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": true,
+              "tanBalance": true,
+              "tanShoubu": true,
+              "sanrentan": true
+            }
+          }
         },
         {
           "no": 8,
@@ -27073,7 +27217,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:00:08.316Z"
+          "oddsAt": "2026-12-16T22:00:08.316Z",
+          "result": {
+            "top3": [
+              1,
+              2,
+              3
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-3",
+              "payout": 240
+            },
+            "sanrentan": {
+              "combo": "1-2-3",
+              "payout": 390
+            },
+            "hits": {
+              "teppan": false,
+              "balance": false,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": true,
+              "tanShoubu": true,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 9,
@@ -27755,7 +27923,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:00:12.393Z"
+          "oddsAt": "2026-12-16T22:00:12.393Z",
+          "result": {
+            "top3": [
+              3,
+              2,
+              1
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-3",
+              "payout": 360
+            },
+            "sanrentan": {
+              "combo": "3-2-1",
+              "payout": 4200
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         }
       ]
     },
@@ -35558,7 +35750,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:00:54.172Z"
+          "oddsAt": "2026-12-16T22:00:54.172Z",
+          "result": {
+            "top3": [
+              2,
+              1,
+              5
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-5",
+              "payout": 1080
+            },
+            "sanrentan": {
+              "combo": "2-1-5",
+              "payout": 3550
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 3,
@@ -36222,7 +36438,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:00:58.269Z"
+          "oddsAt": "2026-12-16T22:00:58.269Z",
+          "result": {
+            "top3": [
+              2,
+              1,
+              6
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-6",
+              "payout": 200
+            },
+            "sanrentan": {
+              "combo": "2-1-6",
+              "payout": 480
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": true,
+              "tanBalance": true,
+              "tanShoubu": false,
+              "sanrentan": true
+            }
+          }
         },
         {
           "no": 4,
@@ -36871,7 +37111,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:01:02.720Z"
+          "oddsAt": "2026-12-16T22:01:02.720Z",
+          "result": {
+            "top3": [
+              3,
+              2,
+              1
+            ],
+            "sanrenpuku": {
+              "combo": "1-2-3",
+              "payout": 280
+            },
+            "sanrentan": {
+              "combo": "3-2-1",
+              "payout": 2020
+            },
+            "hits": {
+              "teppan": false,
+              "balance": false,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": true,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 5,
@@ -37540,7 +37804,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:01:08.073Z"
+          "oddsAt": "2026-12-16T22:01:08.073Z",
+          "result": {
+            "top3": [
+              4,
+              5,
+              1
+            ],
+            "sanrenpuku": {
+              "combo": "1-4-5",
+              "payout": 1470
+            },
+            "sanrentan": {
+              "combo": "4-5-1",
+              "payout": 20050
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 6,
@@ -38186,7 +38474,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:01:12.219Z"
+          "oddsAt": "2026-12-16T22:01:12.219Z",
+          "result": {
+            "top3": [
+              3,
+              1,
+              4
+            ],
+            "sanrenpuku": {
+              "combo": "1-3-4",
+              "payout": 120
+            },
+            "sanrentan": {
+              "combo": "3-1-4",
+              "payout": 240
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": true,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 7,
@@ -38846,7 +39158,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:01:16.380Z"
+          "oddsAt": "2026-12-16T22:01:16.380Z",
+          "result": {
+            "top3": [
+              2,
+              3,
+              4
+            ],
+            "sanrenpuku": {
+              "combo": "2-3-4",
+              "payout": 710
+            },
+            "sanrentan": {
+              "combo": "2-3-4",
+              "payout": 4340
+            },
+            "hits": {
+              "teppan": false,
+              "balance": false,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 8,
@@ -39506,7 +39842,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:01:20.380Z"
+          "oddsAt": "2026-12-16T22:01:20.380Z",
+          "result": {
+            "top3": [
+              4,
+              1,
+              3
+            ],
+            "sanrenpuku": {
+              "combo": "1-3-4",
+              "payout": 160
+            },
+            "sanrentan": {
+              "combo": "4-1-3",
+              "payout": 320
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 9,
@@ -40186,7 +40546,31 @@
             "4-6-7": 9999.9,
             "5-6-7": 9999.9
           },
-          "oddsAt": "2026-12-16T22:01:24.452Z"
+          "oddsAt": "2026-12-16T22:01:24.452Z",
+          "result": {
+            "top3": [
+              3,
+              4,
+              5
+            ],
+            "sanrenpuku": {
+              "combo": "3-4-5",
+              "payout": 380
+            },
+            "sanrentan": {
+              "combo": "3-4-5",
+              "payout": 1050
+            },
+            "hits": {
+              "teppan": false,
+              "balance": false,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": false,
+              "tanShoubu": false,
+              "sanrentan": false
+            }
+          }
         }
       ]
     },
@@ -51655,5 +52039,5 @@
     "warnings": 25,
     "checkedAt": "2026-12-17T01:58:20.120Z"
   },
-  "resultsUpdatedAt": "2026-12-17T13:09:28.755Z"
+  "resultsUpdatedAt": "2026-12-17T15:37:22.330Z"
 }

@@ -115,6 +115,53 @@ function raceStarted(r) {
   return now.getHours() * 60 + now.getMinutes() >= Number(m[1]) * 60 + Number(m[2]);
 }
 
+// 代替取得先オッズパーク (2026-12-18 追加): 楽天Kドリームス緊急
+// メンテナンスで結果リンクが取れないとき (2026-12-17夜 四日市・小倉
+// ミッドナイト2〜9Rが未取込になった)、発走済みで結果未記録のレース
+// だけオッズパークの結果ページから着順・三連複/三連単払戻を取る。
+// 予想・買い目は変更しない。車番が出走表と合わない場合は採用しない。
+function parseOddsparkResult(html, race) {
+  const doc = new JSDOM(html).window.document;
+  let top3 = null;
+  for (const tb of doc.querySelectorAll('table')) {
+    const rows = [...tb.querySelectorAll('tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim()));
+    const hi = rows.findIndex((cells) => cells.includes('着順') && cells.includes('車番'));
+    if (hi < 0) continue;
+    const ri = rows[hi].indexOf('着順'); const ni = rows[hi].indexOf('車番');
+    const placed = [];
+    for (const cells of rows.slice(hi + 1)) {
+      const rank = Number(cells[ri]); const num = Number(cells[ni]);
+      if (rank >= 1 && rank <= 3 && num >= 1 && num <= 9) placed.push({ rank, num });
+    }
+    if (placed.length >= 3) top3 = placed.sort((a, b) => a.rank - b.rank).slice(0, 3).map((p) => p.num);
+    break;
+  }
+  if (!top3) return null;
+  const riderNums = new Set((race.riders || []).map((x) => x.num));
+  if (riderNums.size && !top3.every((n) => riderNums.has(n))) return null;
+  const pay = (label) => {
+    for (const tr of doc.querySelectorAll('tr')) {
+      const cells = [...tr.children].map((c) => c.textContent.trim());
+      if (cells[0] !== label) continue;
+      const combo = (cells[1] || '').replace(/→/g, '-');
+      const amt = Number(((cells[2] || '').match(/([\d,]+)円/) || [])[1]?.replace(/,/g, ''));
+      if (/^\d+-\d+-\d+$/.test(combo)) return { combo, payout: Number.isFinite(amt) ? amt : null };
+    }
+    return null;
+  };
+  const sanrenpuku = pay('3連複'); const sanrentan = pay('3連単');
+  if (!sanrenpuku || !sanrentan) return null;
+  return { top3, sanrenpuku, sanrentan };
+}
+
+async function fetchOddsparkResult(venue, race, dateStr) {
+  if (!venue.cd) return null;
+  const ymd = dateStr.replace(/-/g, '');
+  const url = `https://api.sp.oddspark.com/keirin/SpRaceResultInfo.do?kaisaiBi=${ymd}&joCode=${venue.cd}&joCd=${venue.cd}&raceNo=${race.no}`;
+  const html = await fetchHtml(url);
+  return parseOddsparkResult(html, race);
+}
+
 function evaluate(race, result) {
   const hits = {};
   const p = race.prediction;
@@ -163,7 +210,24 @@ async function main() {
   for (const v of data.venues) {
     for (const r of v.races) {
       const link = byKey.get(`${v.id}:${r.no}`);
-      if (!link) { pending++; continue; }
+      if (!link) {
+        // Kドリームスで結果リンクが取れない場合はオッズパークで代替取得
+        if (!r.result && (dateStr < jstToday() || raceStarted(r))) {
+          try {
+            const alt = await fetchOddsparkResult(v, r, dateStr);
+            if (alt) {
+              r.result = { ...alt, hits: evaluate(r, alt) };
+              updated++;
+              console.log(`[results] ${v.id} ${r.no}R オッズパーク代替取得: ${alt.sanrentan.combo}`);
+            } else pending++;
+          } catch (e) {
+            pending++;
+            console.log(`[results] ${v.id} ${r.no}R 代替取得失敗: ${e.message || e}`);
+          }
+          await sleep(DELAY_MS);
+        } else pending++;
+        continue;
+      }
       const hadResult = !!r.result;
       try {
         const html = await fetchHtml(link.url);
