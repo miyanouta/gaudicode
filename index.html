@@ -523,6 +523,9 @@ function rikutsuPlansOf(r){
   const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
   if(p.plansRikutsu && ok(p.plansRikutsu.teppan) && ok(p.plansRikutsu.balance) && ok(p.plansRikutsu.shoubu))
     return { plans: p.plansRikutsu, plansTan: p.plansTanRikutsu || null, wide: p.wideRikutsu || null, retro: false };
+  // 生成時に sim 不可で fallback 記録があるレースは、後から並びが補完されても
+  // 理屈版を後付け計算で出さない (公開済み予想を変えないため)。
+  if(p.rikutsu && p.rikutsu.applied === false) return null;
   let sim = null;
   try{ sim = scenarioSim(r); }catch(_){ }
   const c = sim ? computePlansRikutsu(r.riders, sim) : null;
@@ -590,6 +593,7 @@ function rikutsuGensenOf(r){
   const p = r && r.prediction; if(!p) return null;
   const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
   if(ok(p.gensenTanRikutsu)) return { orders: p.gensenTanRikutsu, retro: false };
+  if(p.rikutsuGensen && p.rikutsuGensen.applied === false) return null;
   const c = computeRikutsuGensenTan(r);
   return c ? { orders: c, retro: true } : null;
 }
@@ -1508,7 +1512,10 @@ function toggleIntuition(btn){
 
 function renderScenario(race){
   const s = scenarioSim(race);
-  if(!s) return '';
+  // 並び (lineup) が取得できていないレースでは無言で消さず、理由を出す
+  // (2026-12-17 四日市・小倉で朝生成時に並びが取れず全レース消えた件)。
+  if(!s) return '<details class="scen-fold"><summary>展開シミュレーション（図式・5パターン） ▼</summary>' +
+    '<div class="scen-note">このレースは並びデータが未取得のため、展開シミュレーションを表示できません。並びが取得でき次第、自動で表示されます。予想・買い目には影響ありません。</div></details>';
   const finMap = finMapOf(race);
   const actualMap = actualTop3Map(race);
   const finKey = finMap ? race.result.top3.map(Number).sort((a, b) => a - b).join('-') : null;
