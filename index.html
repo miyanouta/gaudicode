@@ -1510,12 +1510,22 @@ function toggleIntuition(btn){
   renderContent();
 }
 
-function renderScenario(race){
+// 表示専用: 並び (lineup) が取得できていないレースでは全員単騎と仮定して
+// 計算する (アプリ版と同じ扱い。2026-12-17 四日市・小倉で朝生成時に並びが
+// 取れず、5パターンが無言で消えた件)。予想・理屈版の計算には使わない。
+function scenarioSimDisplay(race){
   const s = scenarioSim(race);
-  // 並び (lineup) が取得できていないレースでは無言で消さず、理由を出す
-  // (2026-12-17 四日市・小倉で朝生成時に並びが取れず全レース消えた件)。
+  if(s) return { s, assumedSolo: false };
+  const rs = race.riders || [];
+  if(rs.length < 3) return { s: null, assumedSolo: false };
+  const s2 = scenarioSim({ ...race, lineup: rs.map(x => [x.num]) });
+  return { s: s2, assumedSolo: !!s2 };
+}
+
+function renderScenario(race){
+  const { s, assumedSolo } = scenarioSimDisplay(race);
   if(!s) return '<details class="scen-fold"><summary>展開シミュレーション（図式・5パターン） ▼</summary>' +
-    '<div class="scen-note">このレースは並びデータが未取得のため、展開シミュレーションを表示できません。並びが取得でき次第、自動で表示されます。予想・買い目には影響ありません。</div></details>';
+    '<div class="scen-note">このレースは出走表データが不足しているため、展開シミュレーションを表示できません。予想・買い目には影響ありません。</div></details>';
   const finMap = finMapOf(race);
   const actualMap = actualTop3Map(race);
   const finKey = finMap ? race.result.top3.map(Number).sort((a, b) => a - b).join('-') : null;
@@ -1544,7 +1554,7 @@ function renderScenario(race){
   const dLeadTxt = s.dGrpTop ? s.dGrpTop[0] + '番 ' + nameOf(s.dGrpTop[0]) : '';
   const eTxt = s.eAxisTop != null ? s.eAxisTop + '番 ' + nameOf(s.eAxisTop) : '';
   let html = '<details class="scen-fold"><summary>展開シミュレーション（図式・5パターン） ▼</summary>' +
-    '<div class="scen-note">本線ラインは得点最上位の選手がいるライン（このレースは ' + s.line.join('→') + '、先頭 ' + leadTxt + '）。金枠が本線ラインです。起こりやすさは過去968レース（2026-11-09〜23）の実測を土台に、先頭の決まり手・番手の差し・別線の強さで補正した目安で、5つの合計が100%になるよう調整しています。' + (actualMap ? '金色に光っている選手が実際の1〜3着で、バッジが着順です。' : '') + '</div>';
+    '<div class="scen-note">' + (assumedSolo ? '並び予想データが未取得のため、全員単騎と仮定して計算しています（目安は参考値です）。並びが取得でき次第、実際の並びで表示されます。予想・買い目には影響ありません。' : '本線ラインは得点最上位の選手がいるライン（このレースは ' + s.line.join('→') + '、先頭 ' + leadTxt + '）。金枠が本線ラインです。') + '起こりやすさは過去968レース（2026-11-09〜23）の実測を土台に、先頭の決まり手・番手の差し・別線の強さで補正した目安で、5つの合計が100%になるよう調整しています。' + (actualMap ? '金色に光っている選手が実際の1〜3着で、バッジが着順です。' : '') + '</div>';
   html += pat('A 本線ライン決着', s.pct[0],
     '本線の先頭 ' + leadTxt + '（逃' + (s.lead.nige || 0) + '・捲' + (s.lead.makuri || 0) + '）が主導権を取り、番手' + (s.ban ? ' ' + banTxt : '') + 'とラインで決まる展開。',
     s.finA, s.goalA, s.topA);
@@ -1578,7 +1588,7 @@ function renderScenario(race){
 
 // シミュレーション買い目 (表示専用・独立欄): 各パターンの想定上位を三連複の組として並べ、重複を除いた合計点数を出す
 function renderScenarioBets(race){
-  const s = scenarioSim(race);
+  const { s, assumedSolo } = scenarioSimDisplay(race);
   if(!s) return '';
   const winKey = race.result ? (race.result.sanrenpuku ? race.result.sanrenpuku.combo.split('-').map(Number).sort((a, b) => a - b).join('-') : (race.result.top3 ? [...race.result.top3].sort((a, b) => a - b).join('-') : null)) : null;
   const comboOf = t => t ? t.slice().sort((a, b) => a - b).join('-') : null;
@@ -1595,7 +1605,7 @@ function renderScenarioBets(race){
     return '<div class="scen-bet-row"><b>' + L + '</b>：' + showCombo(c) + '</div>';
   }).join('');
   return '<div class="card scen-bets-card"><h4>シミュレーション買い目 <span class="anim-note">三連複・表示専用</span></h4>' +
-    '<div class="scen-bets-note">各パターンの想定上位3人をそのまま三連複の組にした参考表示です。GAUDICODE予想の買い目（鉄板／バランス／勝負）とは別枠で、予想には含まれません。</div>' +
+    '<div class="scen-bets-note">各パターンの想定上位3人をそのまま三連複の組にした参考表示です。GAUDICODE予想の買い目（鉄板／バランス／勝負）とは別枠で、予想には含まれません。' + (assumedSolo ? '並び未取得のため全員単騎と仮定した参考値です。' : '') + '</div>' +
     betRows +
     '<div class="scen-bets-total">合計 ' + uniqCombos.length + '点' + (uniqCombos.length ? '：' + uniqCombos.map(showCombo).join(' ／ ') : '') + '</div></div>';
 }
