@@ -40547,7 +40547,21 @@
               "gscore": 15.66
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              6,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -41269,7 +41283,23 @@
               "gscore": 14.4
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -42002,7 +42032,21 @@
               }
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              2,
+              6
+            ],
+            [
+              3,
+              4,
+              7
+            ],
+            [
+              5
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -42724,7 +42768,21 @@
               "gscore": 18.04
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              4,
+              2,
+              6
+            ],
+            [
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -43450,7 +43508,21 @@
               "gscore": 6.61
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              6,
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -44154,7 +44226,21 @@
               "gscore": 4.81
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              5,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              6,
+              7,
+              3
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -44887,7 +44973,21 @@
               "gscore": 9.13
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              4,
+              6
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              7,
+              5
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -45591,7 +45691,21 @@
               "gscore": 6
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              4,
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -46298,7 +46412,21 @@
               "gscore": 4.26
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              2,
+              7
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              5,
+              4
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -67605,7 +67733,29 @@
               "gscore": 22.27
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              7
+            ],
+            [
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -68333,7 +68483,29 @@
               "gscore": 20
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              1
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -69059,7 +69231,21 @@
               "gscore": 2.85
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              2,
+              4,
+              3
+            ],
+            [
+              6
+            ],
+            [
+              1,
+              7,
+              5
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -69776,7 +69962,21 @@
               "gscore": 6.45
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              7,
+              2,
+              3
+            ],
+            [
+              6
+            ],
+            [
+              1,
+              5,
+              4
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -70490,7 +70690,21 @@
               "gscore": 4.97
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              2,
+              7
+            ],
+            [
+              6
+            ],
+            [
+              5,
+              3,
+              4
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -71204,7 +71418,21 @@
               "gscore": 6.5
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              7,
+              4
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -71921,7 +72149,21 @@
               "gscore": 9.11
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              4,
+              5
+            ],
+            [
+              7,
+              3
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -72644,7 +72886,21 @@
               "gscore": 9.11
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              2,
+              4,
+              5
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              7,
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 2,
@@ -73354,7 +73610,19 @@
               "gscore": 9.75
             }
           ],
-          "lineup": null,
+          "lineup": [
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              7,
+              4,
+              3,
+              6
+            ]
+          ],
           "prediction": {
             "honmei": {
               "num": 1,
@@ -73998,5 +74266,5 @@
     "warnings": 23,
     "checkedAt": "2026-12-19T00:56:46.909Z"
   },
-  "resultsUpdatedAt": "2026-12-19T15:09:10.441Z"
+  "resultsUpdatedAt": "2026-12-19T22:04:22.881Z"
 }
