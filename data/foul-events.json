@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:12:14.689Z",
+  "updatedAt": "2026-12-19T07:12:26.005Z",
   "note": "失格(失)・落車(落)イベントの日次蓄積。期は当日出走表で照合済み。表示専用 (予想には不使用)。直近6ヶ月分を保持。",
   "events": [
     {
@@ -738,6 +738,83 @@
       "reason": "",
       "name": "志村 太賀",
       "term": 90
+    },
+    {
+      "date": "2026-12-19",
+      "venueSlug": "tachikawa",
+      "venue": "立川",
+      "raceNo": 10,
+      "num": 1,
+      "rank": "落",
+      "reason": "",
+      "name": "酒井 雄多",
+      "term": 109
+    },
+    {
+      "date": "2026-12-19",
+      "venueSlug": "tachikawa",
+      "venue": "立川",
+      "raceNo": 10,
+      "num": 3,
+      "rank": "落",
+      "reason": "",
+      "name": "柏野 智典",
+      "term": 88
+    },
+    {
+      "date": "2026-12-19",
+      "venueSlug": "tachikawa",
+      "venue": "立川",
+      "raceNo": 10,
+      "num": 4,
+      "rank": "落",
+      "reason": "",
+      "name": "岡本 大嗣",
+      "term": 88
+    },
+    {
+      "date": "2026-12-19",
+      "venueSlug": "tachikawa",
+      "venue": "立川",
+      "raceNo": 10,
+      "num": 6,
+      "rank": "落",
+      "reason": "",
+      "name": "伊藤 稔真",
+      "term": 111
+    },
+    {
+      "date": "2026-12-19",
+      "venueSlug": "toyohashi",
+      "venue": "豊橋",
+      "raceNo": 10,
+      "num": 1,
+      "rank": "落",
+      "reason": "",
+      "name": "久米 康平",
+      "term": 100
+    },
+    {
+      "date": "2026-12-19",
+      "venueSlug": "toyohashi",
+      "venue": "豊橋",
+      "raceNo": 10,
+      "num": 6,
+      "rank": "落",
+      "reason": "",
+      "name": "森本 桂太郎",
+      "term": 121
+    },
+    {
+      "date": "2026-12-19",
+      "venueSlug": "toyohashi",
+      "venue": "豊橋",
+      "raceNo": 10,
+      "num": 5,
+      "rank": "失",
+      "reason": "",
+      "name": "伊藤 信",
+      "term": 92
     }
   ],
   "unresolved": [],
@@ -799,8 +876,8 @@
       "at": "2026-12-19T00:58:15.899Z"
     },
     "2026-12-19": {
-      "races": 25,
-      "at": "2026-12-19T06:12:14.689Z"
+      "races": 34,
+      "at": "2026-12-19T07:12:26.005Z"
     }
   }
 }
