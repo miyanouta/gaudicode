@@ -673,6 +673,90 @@ function gensenMeyasu2Of(r){
   return c ? { fukuSets: c.fukuSets, tanOrders: c.tanOrders, pattern: c.pattern, pair: c.pair, retro: true } : null;
 }
 
+// Id% (2026-12-21 雅樹さん指示「Id%を表示に入れる」): コメント【戦術モデル】の
+// Id:高い/強い/中/低い に「1・2着に入る推定%」を併記する表示のみの計算。
+// 式は PL勝率+Id区分のロジスティック (全データfit係数、過去検証2,936Rで
+// 較正差最大2.8pt): logit = 1.605 + 1.277×logit(PL勝率) + Id係数
+// (高い-0.101 / 強い-0.244 / 中-0.364 / 低い0)。PL勝率は素PL
+// (selKey=競走得点+脚質pt×0.5、exp(0.72z))。Id区分はコメント記載を優先し、
+// 記載の無い選手は同じ定義 (ライン位置×決まり手最多×得点z) で再構成する。
+// 保存値・買い目・バッジは変更しない。過去日も同じ式で表示計算する。
+function idPercentOf(r){
+  const riders = (r && r.riders) || [];
+  const scored = riders.filter(x => x && typeof x.num === 'number' && typeof x.tokuten === 'number');
+  if(scored.length < 3) return null;
+  const SP = { '逃':5, '両':3, '追':1 };
+  const selKey = x => x.tokuten + (SP[x.style] ?? 0) * 0.5;
+  const keys = scored.map(selKey);
+  const mean = keys.reduce((a,x)=>a+x,0) / keys.length;
+  const sd = Math.sqrt(keys.reduce((a,x)=>a+(x-mean)**2,0) / keys.length) || 1;
+  const ex = scored.map(x => Math.exp(0.72 * (selKey(x) - mean) / sd));
+  const tot = ex.reduce((a,x)=>a+x,0);
+  const pw = new Map(scored.map((x,i)=>[x.num, ex[i]/tot]));
+  // Id区分: コメント【戦術モデル】の記載を優先
+  const idOf = new Map();
+  const comment = (r.prediction && r.prediction.comment) || '';
+  const re = /(\d+)番[^\/]*?\((?:ENTP|ENTJ|ESTP|INTJ|ISTJ|ISFJ|INTP|INFP)\):\s*Id:(高い|強い|中|低い)/g;
+  let m;
+  while((m = re.exec(comment)) !== null) idOf.set(Number(m[1]), m[2]);
+  // 記載の無い選手は同定義で再構成 (ライン位置×決まり手最多×得点z)
+  const pos = new Map();
+  for(const L of (r.lineup || [])) if(Array.isArray(L)) L.forEach((num,i)=>pos.set(num, { order:i, size:L.length }));
+  const toks = scored.map(x=>x.tokuten);
+  const tMean = toks.reduce((a,b)=>a+b,0) / toks.length;
+  const tSd = Math.sqrt(toks.reduce((a,b)=>a+(b-tMean)**2,0) / toks.length) || 1;
+  const IDMAP = { ENTP:'高い', ESTP:'強い', ENTJ:'強い', INTJ:'中', ISTJ:'低い', ISFJ:'低い', INTP:'低い', INFP:'低い' };
+  const inferId = (x) => {
+    const p = pos.get(x.num) || { order:0, size:1 };
+    const z = (x.tokuten - tMean) / tSd;
+    const styles = { nige:x.nige||0, makuri:x.makuri||0, sashi:x.sashi||0, ma:x.ma||0 };
+    const dominant = Object.entries(styles).sort((a,b)=>b[1]-a[1])[0][0];
+    let mbti;
+    if(p.size === 1) mbti = dominant === 'makuri' ? 'ENTP' : 'INTJ';
+    else if(p.order === 0){
+      if(dominant === 'nige') mbti = z > 0.4 ? 'ENTJ' : 'ESTP';
+      else if(dominant === 'makuri') mbti = 'ENTP';
+      else mbti = z > 0 ? 'ENTJ' : 'ESTP';
+    }
+    else if(p.order === p.size - 1 && p.size >= 3) mbti = dominant === 'ma' ? 'INTP' : 'INFP';
+    else if(dominant === 'makuri') mbti = 'ENTP';
+    else mbti = p.order === 1 ? 'ISTJ' : 'ISFJ';
+    return IDMAP[mbti];
+  };
+  const COEF = { '高い':-0.101, '強い':-0.244, '中':-0.364, '低い':0 };
+  const out = new Map();
+  for(const x of scored){
+    const id = idOf.get(x.num) || inferId(x);
+    const p = Math.min(0.999, Math.max(0.001, pw.get(x.num)));
+    const logit = 1.605 + 1.277 * Math.log(p / (1 - p)) + (COEF[id] ?? 0);
+    const pct = Math.min(100, Math.max(0, Math.round(100 / (1 + Math.exp(-logit)))));
+    out.set(x.num, { id, pct });
+  }
+  return out;
+}
+// コメント【戦術モデル】行の各選手に「Id:高い（1・2着 33%）」の形で併記する
+function commentWithIdPct(r){
+  const comment = (r && r.prediction && r.prediction.comment) || '';
+  if(!comment) return comment;
+  const map = idPercentOf(r);
+  if(!map) return comment;
+  return comment.replace(/(\d+)番([^\/]*?\((?:ENTP|ENTJ|ESTP|INTJ|ISTJ|ISFJ|INTP|INFP)\):\s*Id:)(高い|強い|中|低い)/g,
+    (whole, num, mid, id) => {
+      const info = map.get(Number(num));
+      return info ? num + '番' + mid + id + '（1・2着 ' + info.pct + '%）' : whole;
+    });
+}
+// 厳選（目安2位）カード用: 基準対2選手のId%（対の信頼性の目安）
+function gensenPairIdPctText(r, pair){
+  if(!Array.isArray(pair) || pair.length !== 2) return '';
+  const map = idPercentOf(r);
+  if(!map) return '';
+  const infos = pair.map(n => map.get(n));
+  if(infos.some(x => !x)) return '';
+  const avg = Math.round((infos[0].pct + infos[1].pct) / 2);
+  return '対のId%（1・2着推定）: ' + pair[0] + '番 ' + infos[0].pct + '%・' + pair[1] + '番 ' + infos[1].pct + '%（平均' + avg + '%）';
+}
+
 function pmPlansOf(r){
   const p = r && r.prediction; if(!p) return null;
   const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
@@ -1845,6 +1929,7 @@ function renderContent(){
         html += '<div class="gensen-box">' +
           '<div class="gensen-title">✦ 厳選セット（目安2位）' + (r.result ? ' <span class="hit-badge' + (g2FukuHit ? ' hit' : '') + '">' + (g2FukuHit ? '🎯 ' : '') + '厳複' + (g2FukuHit ? '的中' : '') + '</span> <span class="hit-badge' + (g2TanHit ? ' hit hb-tan' : '') + '">' + (g2TanHit ? '🎯 ' : '') + '厳単' + (g2TanHit ? '的中' : '') + '</span>' : '') + '</div>' +
           '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">基準：目安2位パターン' + esc(g2Info.pattern || '') + 'の最終周回1・2着 ' + (Array.isArray(g2Info.pair) ? g2Info.pair.join('・') + '番' : '') + '</div>' +
+          (gensenPairIdPctText(r, g2Info.pair) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">' + esc(gensenPairIdPctText(r, g2Info.pair)) + '</div>' : '') +
           '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">厳選・三連複（4組）</div>' +
           g2Info.fukuSets.map(c=>{ const o = (r.odds && typeof r.odds[c] === 'number' && Number.isFinite(r.odds[c]) && r.odds[c] < 9999) ? r.odds[c].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(c); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">目安2位</span><span class="set">' + greenCombo(c) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
           '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">厳選セットの並び（三連単12点）</div>' +
@@ -2024,7 +2109,7 @@ function renderContent(){
       }
     }
 
-    if(p.comment) html += '<details class="comment-fold"><summary>コメント・展開を読む</summary><div class="comment" style="margin-top:8px">'+esc(p.comment)+'</div></details>';
+    if(p.comment) html += '<details class="comment-fold"><summary>コメント・展開を読む</summary><div class="comment" style="margin-top:8px">'+esc(commentWithIdPct(r))+'</div></details>';
     html += '</div>';
   }
 
