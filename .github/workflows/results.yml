@@ -22,25 +22,44 @@ jobs:
         with:
           node-version: "20"
       - run: npm install --no-audit --no-fund
-      - name: 今日の結果を取得
-        run: |
-          TODAY=$(TZ=Asia/Tokyo date +%F)
-          if [ -f "data/${TODAY}.json" ]; then
-            node scripts/fetch-results.mjs "${TODAY}"
-          else
-            echo "今日のデータがまだ無いのでスキップ"
-          fi
-          # 0時台は前日ミッドナイトの最終結果も取り込む
-          if [ "$(TZ=Asia/Tokyo date +%H)" = "00" ]; then
-            YDAY=$(TZ=Asia/Tokyo date -d 'yesterday' +%F)
-            if [ -f "data/${YDAY}.json" ]; then
-              node scripts/fetch-results.mjs "${YDAY}"
-            fi
-          fi
-      - name: データをコミット
+      # 取得〜push を一体で最大3回まで試す。実行中に別のコミット
+      # (予想の差し替え等) が main に入ると push が弾かれ、その回の
+      # 結果が丸ごと消えていた (2026-12-21 12:09 の失敗)。弾かれたら
+      # 最新の main に戻して結果を取り直す (同じ日次JSONを両側が
+      # 触るため rebase ではなく取り直しにする)。
+      - name: 今日の結果を取得してコミット
         run: |
           git config user.name "gaudi-bot"
           git config user.email "bot@example.com"
-          git add data/
-          git diff --cached --quiet || git commit -m "data: 結果を自動更新"
-          git push
+          fetch_results() {
+            TODAY=$(TZ=Asia/Tokyo date +%F)
+            if [ -f "data/${TODAY}.json" ]; then
+              node scripts/fetch-results.mjs "${TODAY}"
+            else
+              echo "今日のデータがまだ無いのでスキップ"
+            fi
+            # 0時台は前日ミッドナイトの最終結果も取り込む
+            if [ "$(TZ=Asia/Tokyo date +%H)" = "00" ]; then
+              YDAY=$(TZ=Asia/Tokyo date -d 'yesterday' +%F)
+              if [ -f "data/${YDAY}.json" ]; then
+                node scripts/fetch-results.mjs "${YDAY}"
+              fi
+            fi
+          }
+          for attempt in 1 2 3; do
+            fetch_results
+            git add data/
+            if git diff --cached --quiet; then
+              echo "変更なし"
+              exit 0
+            fi
+            git commit -m "data: 結果を自動更新"
+            if git push; then
+              exit 0
+            fi
+            echo "push が弾かれたため最新を取り直して再試行 (${attempt}/3)"
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          echo "3回試しても push できませんでした"
+          exit 1
