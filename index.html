@@ -105,10 +105,34 @@
   .scen-pat.fin-match{border:1.5px solid #16a34a;border-radius:10px;padding-left:10px;padding-right:10px;background:rgba(22,163,74,.06)}
   .fin-pat-badge{display:inline-block;background:#16a34a;color:#fff;border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:800}
   .plan-panel .ana{margin-top:8px;font-size:13.5px;color:var(--accent)}
-  .pm-toggle{display:inline-flex;align-items:center;gap:4px;margin:13px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px}
-  .pm-btn{border:0;background:transparent;color:var(--sub);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;font-weight:800;transition:.15s}
-  .pm-btn.active{background:linear-gradient(135deg,#6db9ff,#2f7fe0);color:#04182e}
-  .pm-label{font-size:12px;color:#a8d4ff;font-weight:800;padding:0 8px}
+  /* 版表示・変更ボタン (2026-12-21 雅樹さん指示「現行版の表示を見やすい
+     ところに色を目立つように」「変更ボタンも分かりやすく」・表示のみ)。
+     版ごとの色: 現行版=金 / 厳選（目安2位）版=青緑 / 理屈版=紫。
+     アプリ版と同じ色・同じ文言。 */
+  .version-banner{margin:10px 12px 0;padding:10px 12px;border:3px solid #ffb020;border-radius:14px;background:var(--panel);box-shadow:0 0 18px rgba(255,176,32,.35)}
+  .version-banner.mode-gensen2{border-color:#2ee6c8;box-shadow:0 0 18px rgba(46,230,200,.35)}
+  .version-banner.mode-rikutsu{border-color:#c792ff;box-shadow:0 0 18px rgba(167,139,250,.4)}
+  .version-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .version-head .vh-label{font-size:12px;font-weight:800;color:var(--sub)}
+  .version-head .vh-name{font-size:22px;font-weight:900;line-height:1.2;color:#ffb020}
+  .version-banner.mode-gensen2 .vh-name{color:#2ee6c8}
+  .version-banner.mode-rikutsu .vh-name{color:#c792ff}
+  .version-head .vh-desc{font-size:14px;font-weight:700}
+  .version-btns{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;margin-top:10px}
+  .pm-toggle{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;margin:6px 0 0}
+  .pm-btn{min-height:56px;border:2px solid #7c8db3;background:var(--panel2);color:var(--text,#eef1f8);border-radius:12px;padding:6px 6px;font-size:15px;line-height:1.25;cursor:pointer;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:.15s}
+  .pm-btn .pm-sub{display:block;font-size:11px;font-weight:800;color:var(--sub)}
+  .pm-btn.active{border-color:transparent}
+  .pm-btn.active .pm-sub{color:inherit}
+  .pm-btn.active.mode-current{background:linear-gradient(135deg,#ffd23e,#ff9d00);color:#191102;box-shadow:0 4px 16px rgba(255,157,0,.55)}
+  .pm-btn.active.mode-gensen2{background:linear-gradient(135deg,#2ee6c8,#00b7ff);color:#03202b;box-shadow:0 4px 16px rgba(0,183,255,.55)}
+  .pm-btn.active.mode-rikutsu{background:linear-gradient(135deg,#d8b4fe,#a78bfa);color:#2a1065;box-shadow:0 4px 16px rgba(167,139,250,.55)}
+  .pm-current{margin:13px 0 0;font-size:14px;font-weight:800}
+  .pm-current .pm-current-name{font-size:18px;font-weight:900;color:#ffb020}
+  .pm-current.mode-gensen2 .pm-current-name{color:#2ee6c8}
+  .pm-current.mode-rikutsu .pm-current-name{color:#c792ff}
+  .pm-label{display:inline-block;margin-top:8px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#2ee6c8,#00b7ff);color:#03202b}
+  .pm-label.mode-rikutsu{background:linear-gradient(135deg,#d8b4fe,#a78bfa);color:#2a1065}
   .pm-note{margin:8px 0 0;padding:7px 11px;border:1px solid rgba(109,185,255,.5);border-radius:10px;background:rgba(47,127,224,.10);color:#a8d4ff;font-size:12.5px;font-weight:700}
   .pm-hit{margin-top:6px;font-size:13px;font-weight:800;color:#a8d4ff}
   .rec-chip{display:inline-block;margin:2px 0 8px;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700}
@@ -286,6 +310,7 @@
   <div class="meta" id="metaLine">データを読み込んでいます…</div>
 </header>
 <div class="ticker" id="ticker" style="display:none"><div class="ticker-inner" id="tickerInner"></div></div>
+<div class="version-banner" id="versionBanner" role="status"></div>
 <div class="results-overlay" id="resultsOverlay" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
   <div class="results-panel">
     <div class="results-head"><h3 id="resultsTitle">🏁 結果一覧</h3><span class="sum" id="resultsSummary"></span><button type="button" class="results-close" id="resultsCloseBtn">閉じる ✕</button></div>
@@ -336,6 +361,7 @@ function setKjMode(m){
   kjMode = m;
   try{ localStorage.setItem('gaudi-kj-mode', m); }catch(_){ }
   applyKjMode();
+renderVersionBanner();
 }
 
 // 厳選セット三連単の2案切替 (的中重視=hit / 回収重視=rec)。選択は保持し、再描画で反映する
@@ -354,10 +380,33 @@ function setGensenTanMode(m){
 // 外すのはPM版三連複の切替表示のみ。保存済みの 'pm' 選択は厳選版に読み替える。
 let pmMode = 'current';
 try{ const savedPmMode = localStorage.getItem('gaudi-pm-mode'); pmMode = savedPmMode === 'rikutsu' ? 'rikutsu' : (savedPmMode === 'gensen2' || savedPmMode === 'pm') ? 'gensen2' : 'current'; }catch(_){ }
+const VERSION_META = {
+  current:{ label:'現行版', desc:'鉄板／バランス／勝負の買い目を表示中' },
+  gensen2:{ label:'厳選（目安2位）版', desc:'厳選の三連複・三連単だけを表示中' },
+  rikutsu:{ label:'理屈版', desc:'理屈3種類で組んだ買い目を表示中' }
+};
+function versionBtnsHtml(){
+  return ['current','gensen2','rikutsu'].map(m =>
+    '<button type="button" class="pm-btn mode-' + m + (pmMode === m ? ' active' : '') + '" aria-pressed="' + (pmMode === m) + '" aria-label="' + VERSION_META[m].label + 'に変更" onclick="setPmMode(\'' + m + '\')">' +
+    (pmMode === m ? '✓ ' : '') + VERSION_META[m].label +
+    '<span class="pm-sub">' + (pmMode === m ? '表示中' : '押して変更') + '</span></button>'
+  ).join('');
+}
+function renderVersionBanner(){
+  const el = $('versionBanner');
+  if(!el) return;
+  el.className = 'version-banner mode-' + pmMode;
+  el.setAttribute('aria-label', 'いま表示している版は' + VERSION_META[pmMode].label);
+  el.innerHTML = '<div class="version-head"><span class="vh-label">いま表示している版</span>' +
+    '<span class="vh-name">' + VERSION_META[pmMode].label + '</span>' +
+    '<span class="vh-desc">' + VERSION_META[pmMode].desc + '</span></div>' +
+    '<div class="version-btns" role="group" aria-label="版の変更">' + versionBtnsHtml() + '</div>';
+}
 function setPmMode(m){
   if(m !== 'gensen2' && m !== 'current' && m !== 'rikutsu') return;
   pmMode = m;
   try{ localStorage.setItem('gaudi-pm-mode', m); }catch(_){ }
+  renderVersionBanner();
   renderContent();
   buildTicker();
 }
@@ -1168,6 +1217,30 @@ function buildTicker(){
   const d = state.data;
   const fin = [];
   if(d) for(const v of d.venues) for(const r of v.races) if(r.result) fin.push({ v, r });
+  // 厳選（目安2位）版表示中は、その版で出している厳選の三連複・三連単の
+  // 的中情報だけを流す (2026-12-21 雅樹さん指示「厳選2位のところは厳選の
+  // 三連複か三連単しか出してないのだから、上に流れるのはそれだけでよい」)。
+  // 推奨・鉄板/バランス/勝負・本線厳選セット・万車券TOP は流さない。
+  // 現行版・理屈版は従来どおり。アプリ版 buildTickerText と同じ文言。
+  if(pmMode === 'gensen2'){
+    let n = 0, fHit = 0, tHit = 0;
+    for(const { r } of fin){
+      const info = gensenMeyasu2Of(r);
+      if(!info) continue;
+      n++;
+      const wk = r.result.sanrenpuku ? r.result.sanrenpuku.combo.split('-').map(Number).sort((a,b)=>a-b).join('-') : (r.result.top3 ? [...r.result.top3].sort((a,b)=>a-b).join('-') : null);
+      const tanKey = r.result.sanrentan ? r.result.sanrentan.combo.split('-').map(Number).join('-') : (r.result.top3 ? r.result.top3.map(Number).join('-') : null);
+      if(wk && info.fukuSets.map(c=>c.split('-').map(Number).sort((a,b)=>a-b).join('-')).includes(wk)) fHit++;
+      if(tanKey && info.tanOrders.map(c=>String(c).replace(/→/g,'-').split('-').map(Number).join('-')).includes(tanKey)) tHit++;
+    }
+    if(!n){ tk.style.display = 'none'; inner.innerHTML = ''; return; }
+    const joined = '🧪 厳選（目安2位）：三連複（厳複）' + Math.round(fHit / n * 100) + '%・三連単（厳単）' + Math.round(tHit / n * 100) + '%（対象' + n + 'R）';
+    const seg = '<span>' + esc(joined) + '</span><span>　　◆　　</span>';
+    inner.innerHTML = seg + seg;
+    inner.style.animationDuration = Math.max(12, Math.round(joined.length * 0.26)) + 's';
+    tk.style.display = '';
+    return;
+  }
   const recText = d ? tickerRecommendHitText(d) : '';
   if(!fin.length && !recText){ tk.style.display = 'none'; inner.innerHTML = ''; return; }
   const parts = [];
@@ -1218,20 +1291,6 @@ function buildTicker(){
         return n ? Math.round(hit / n * 100) : 0;
       };
       text += '　　🧪 理屈版三連複：鉄板' + rkRate('teppan') + '%・バランス' + rkRate('balance') + '%・勝負' + rkRate('shoubu') + '%';
-    }
-    // 厳選（目安2位）版表示中は厳複・厳単の的中率も併記する (現行とは別計算)
-    if(pmMode === 'gensen2'){
-      let n = 0, fHit = 0, tHit = 0;
-      for(const { r } of fin){
-        const info = gensenMeyasu2Of(r);
-        if(!info) continue;
-        n++;
-        const wk = r.result.sanrenpuku ? r.result.sanrenpuku.combo.split('-').map(Number).sort((a,b)=>a-b).join('-') : (r.result.top3 ? [...r.result.top3].sort((a,b)=>a-b).join('-') : null);
-        const tk = r.result.sanrentan ? r.result.sanrentan.combo.split('-').map(Number).join('-') : (r.result.top3 ? r.result.top3.map(Number).join('-') : null);
-        if(wk && info.fukuSets.map(c=>c.split('-').map(Number).sort((a,b)=>a-b).join('-')).includes(wk)) fHit++;
-        if(tk && info.tanOrders.map(c=>String(c).replace(/→/g,'-').split('-').map(Number).join('-')).includes(tk)) tHit++;
-      }
-      if(n) text += '　　🧪 厳選（目安2位）：厳複' + Math.round(fHit / n * 100) + '%・厳単' + Math.round(tHit / n * 100) + '%（対象' + n + 'R）';
     }
     const mans = [];
     for(const { v, r } of fin){
@@ -1917,7 +1976,10 @@ function renderContent(){
       const useRK = pmMode === 'rikutsu' && !!rkInfo;
       const dispPlans = useRK ? rkInfo.plans : p.plans;
       const dispPlansTan = (useRK && rkInfo.plansTan) ? rkInfo.plansTan : p.plansTan;
-      html += '<div class="pm-toggle"><button class="pm-btn'+(pmMode==='current'?' active':'')+'" onclick="setPmMode(\'current\')">現行版</button><button class="pm-btn'+(pmMode==='gensen2'?' active':'')+'" onclick="setPmMode(\'gensen2\')">厳選（目安2位）版</button><button class="pm-btn'+(pmMode==='rikutsu'?' active':'')+'" onclick="setPmMode(\'rikutsu\')">理屈版</button>' + (pmMode==='gensen2' ? '<span class="pm-label">' + (g2Info && g2Info.retro ? '厳選（目安2位）版（後付け検証）' : '厳選（目安2位）版（検証中）') + '</span>' : '') + (pmMode==='rikutsu' ? '<span class="pm-label">' + (rkInfo && rkInfo.retro ? '理屈版（後付け検証）' : '理屈版（検証中）') + '</span>' : '') + '</div>';
+      html += '<p class="pm-current mode-' + pmMode + '"><span style="color:var(--sub)">いま表示している版：</span><span class="pm-current-name">' + VERSION_META[pmMode].label + '</span></p>' +
+        '<div class="pm-toggle" role="group" aria-label="買い目プランの版">' + versionBtnsHtml() + '</div>' +
+        (pmMode==='gensen2' ? '<span class="pm-label">' + (g2Info && g2Info.retro ? '厳選（目安2位）版（後付け検証）' : '厳選（目安2位）版（検証中）') + '</span>' : '') +
+        (pmMode==='rikutsu' ? '<span class="pm-label mode-rikutsu">' + (rkInfo && rkInfo.retro ? '理屈版（後付け検証）' : '理屈版（検証中）') + '</span>' : '');
       if(pmMode === 'rikutsu' && rkInfo) html += '<div class="pm-note">' + (rkInfo.retro ? '理屈版（後付け検証）：当時の公開予想ではありません。保存データから同じ計算で出した検証用の表示です。' : '理屈版（検証中）：2026-12-16分から記録しています。') + '展開シミュレーション5パターンのゴール1・2着と中盤隊列で組む3種類（1.ゴール1・2着両方＋中盤3・4・6・7番手のどれか1車／2.ゴール1・2着どちらか1車＋中盤5・6・7番手から2車／3.ゴール1・2着どちらか1車＋中盤3・4番手どちらか＋中盤6・7番手どちらか）だけで構成した版です。配分は過去検証（2,557レース）で一番良かった形（三連複 鉄板は種1のみ4点・バランス5/2/1・勝負9/2/1、三連単・ワイドも同配分探索）で、厳選セット三連単は bothPos形（目安最高パターンのゴール1・2着を1・2着位置に置く差し替え、2026-12-17分から記録・過去日は後付け検証）、推奨は現行版のままです。</div>';
       if(pmMode === 'rikutsu' && !rkInfo) html += '<div class="pm-note">このレースは理屈版を計算できないため現行版を表示しています。</div>';
       if(pmMode === 'gensen2' && g2Info) html += '<div class="pm-note">' + (g2Info.retro ? '厳選（目安2位）版（後付け検証）：当時の公開予想ではありません。保存データから同じ計算で出した検証用の表示です。' : '変更通知：2026-12-19の未発走レースから、PM版切替の替わりに厳選（目安2位）版を追加しました（発走済み・過去日、本線厳選・理屈版は従来どおりです）。') + '展開シミュレーション5パターンの目安が2番目に高いパターンの最終周回1・2着対を基準にした、厳選セットだけの版です（鉄板/バランス/勝負の段はありません）。三連複は対の片方以上を含む組の上位4組、三連単は対の3ケース（1.両方が1・2着位置 2.片方が1・2着位置で片方が3着 3.片方のみ1・2着位置で片方着外）を、目安1位と2位の差が5%以内のレースは配分4/4/4、それ以外は3/4/5で組んだ12点です（2026-12-19の未発走レースから条件付き配分に変更。発走済みは変更前の配分のままです）。過去検証787レース（厳選保存期間のみ）で三連複 的中45.6%・回収80.8%、三連単は条件付き配分で的中36.8%・回収92.8%でした（変更前4/4/4固定は35.5%・86.0%。約99形探索の中の最良で選択バイアスが大きいため、ライブ実績で判定します）。推奨は現行版のままです。</div>';
