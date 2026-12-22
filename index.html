@@ -101,6 +101,13 @@
   .fin-badge{display:inline-block;background:#16a34a;color:#fff;border-radius:5px;padding:0 6px;font-size:11px;font-weight:800;margin-left:6px}
   .foul-badge{display:inline-block;background:#b45309;color:#fff;border-radius:5px;padding:0 6px;font-size:11px;font-weight:800;margin-left:6px}
   .foul-sub{font-size:10px;color:#d97706;font-weight:700;line-height:1.35;white-space:nowrap}
+  /* 出走取消 (2026-12-22「出走取消も把握して」・表示のみ) */
+  .scratch-banner{margin:0 0 10px;padding:8px 12px;border:1.5px solid #ef4444;border-radius:10px;background:rgba(239,68,68,.12);color:#fca5a5;font-size:14px;font-weight:800;line-height:1.6}
+  .scratch-chip{display:inline-block;font-size:10px;font-weight:900;border-radius:6px;padding:0 4px;margin-left:2px;background:#dc2626;color:#fff;line-height:1.5;vertical-align:1px}
+  .scratch-badge{display:inline-block;background:#dc2626;color:#fff;border-radius:5px;padding:0 6px;font-size:11px;font-weight:900;margin-left:6px}
+  tbody tr.scratch-row{opacity:.55}
+  tbody tr.scratch-row td.name{text-decoration:line-through}
+  .scratch-num{color:#f87171;font-weight:900;text-decoration:line-through}
   .missed-banner{margin:0 0 10px;padding:7px 12px;border:1px solid #16a34a;border-radius:10px;background:rgba(22,163,74,.10);color:#4ade80;font-size:13.5px;font-weight:700}
   .scen-pat.fin-match{border:1.5px solid #16a34a;border-radius:10px;padding-left:10px;padding-right:10px;background:rgba(22,163,74,.06)}
   .fin-pat-badge{display:inline-block;background:#16a34a;color:#fff;border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:800}
@@ -1486,7 +1493,8 @@ function renderRaces(){
     const rk = recTierKey(r.prediction, r);
     const rkT = recTierKeyTan(r.prediction, r);
     const recMark = rk ? '<span class="rec-mark">⭐複' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rk] + (rkT ? '単' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rkT] : '') + '</span>' : '';
-    b.innerHTML = r.no + 'R' + (manHit?'💴':'') + chips + recMark + (r.startTime? '<span class="rt">'+r.startTime+'</span>' : '');
+    const scr = scratchedOf(r);
+    b.innerHTML = r.no + 'R' + (manHit?'💴':'') + chips + (scr.length? '<span class="scratch-chip">欠車' + scr.map(s=>s.num).join('・') + '</span>' : '') + recMark + (r.startTime? '<span class="rt">'+r.startTime+'</span>' : '');
     b.onclick = ()=>{ state.raceIdx=i; renderRaces(); renderContent(); };
     el.appendChild(b);
   });
@@ -1494,6 +1502,9 @@ function renderRaces(){
 }
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+// 出走取消 (race.scratched、2026-12-22〜記録)。予想は発表時のまま。
+function scratchedOf(r){ return (r && Array.isArray(r.scratched)) ? r.scratched.filter(s=>s && s.num>=1 && s.num<=9) : []; }
+function scratchNums(r){ return new Set(scratchedOf(r).map(s=>Number(s.num))); }
 
 // ===== 級別構成の推奨段（出し分け・表示専用） =====
 // 過去1,024レース測定 (2026-11-09〜22) で前半/後半とも符号が安定した3パターンだけを出す。
@@ -1945,6 +1956,17 @@ function renderContent(){
     (r.startTime? '<small>発走 '+r.startTime+'</small>' : '') +
     '<small>'+esc(r.name||'')+'</small></h3>';
   if(r.notice) html += '<div class="notice-banner">⚠ ' + esc(r.notice) + '</div>';
+  {
+    const scr = scratchedOf(r);
+    if(scr.length){
+      const riderNums = new Set((r.riders||[]).map(x=>x.num));
+      const inBuys = scr.some(s=>riderNums.has(Number(s.num)));
+      html += '<div class="scratch-banner">🚫 出走取消：' + scr.map(s=>s.num + '番 ' + esc(s.name||'')).join(' ／ ') +
+        '<br><span style="font-size:12.5px">' + (inBuys
+          ? '予想は発表時のまま変更していません。取消選手を含む買い目は返還対象です（買い目中の取消車番は赤い取消線で表示）。'
+          : '朝の予想生成時点で取消済みのため、買い目には含まれていません。') + '</span></div>';
+    }
+  }
   const ctip = classTierTip(r);
   if(ctip) html += '<div><span class="class-chip">🏷 ' + ctip + '</span></div>';
   if(finMapOf(r)) html += '<div class="missed-banner">全プラン不的中 ― 実際に来た展開は緑色（着順バッジ付き）で示しています</div>';
@@ -2011,9 +2033,11 @@ function renderContent(){
   const finMap = finMapOf(r);
   const missSet = missWatchNums(r);
   const intuiSet = intuitionNums(state.data.date, v.name, r);
+  const scrSet = scratchNums(r);
   const greenCombo = c => String(c).split(/(→|-)/).map(tok => {
     if(tok === '→' || tok === '-') return tok;
     const n = Number(tok);
+    if(tok !== '' && Number.isFinite(n) && scrSet.has(n)) return '<span class="scratch-num">' + tok + '</span>';
     if(tok !== '' && Number.isFinite(n) && intuiSet.has(n)) return '<span class="intui-num">' + tok + '</span>';
     return (tok !== '' && Number.isFinite(n) && missSet.has(n)) ? '<span class="miss-num">' + tok + '</span>' : tok;
   }).join('');
@@ -2038,11 +2062,16 @@ function renderContent(){
     const gtxt = (typeof x.gscore==='number' && Number.isFinite(x.gscore)) ? x.gscore.toFixed(2) : '—';
     const intui = intuiSet.has(x.num);
     const finPos = finMap ? finMap[x.num] : null;
-    const rowCls = finPos ? ' class="fin-watch"' : (intui ? ' class="intui-watch"' : (missSet.has(x.num) ? ' class="miss-watch"' : ''));
+    const isScr = scrSet.has(x.num);
+    const rowCls = isScr ? ' class="scratch-row"' : (finPos ? ' class="fin-watch"' : (intui ? ' class="intui-watch"' : (missSet.has(x.num) ? ' class="miss-watch"' : '')));
     html += '<tr'+rowCls+'><td class="mark'+hon+'">'+esc(x.gaudiMark||'')+'</td><td>'+x.waku+'</td><td class="num">'+x.num+'</td>' +
-      '<td class="name">'+esc(x.name)+(finPos?'<span class="fin-badge">'+finPos+'着</span>':'')+(intui?'<span class="intui-badge">直感</span>':'')+(x.foul?'<span class="foul-badge">⚠失格</span>'+foulSub(x.foul):'')+'</td><td>'+x.age+'/'+esc(x.pref)+'</td><td>'+x.term+'</td><td>'+esc(x.class)+'</td>' +
+      '<td class="name">'+esc(x.name)+(isScr?'<span class="scratch-badge">欠車</span>':'')+(finPos?'<span class="fin-badge">'+finPos+'着</span>':'')+(intui?'<span class="intui-badge">直感</span>':'')+(x.foul?'<span class="foul-badge">⚠失格</span>'+foulSub(x.foul):'')+'</td><td>'+x.age+'/'+esc(x.pref)+'</td><td>'+x.term+'</td><td>'+esc(x.class)+'</td>' +
       '<td>'+esc(x.style||'-')+'</td><td>'+Number(x.tokuten).toFixed(2)+'<div class="score-sub">R2 '+r2.toFixed(1)+' / G '+gtxt+'</div></td><td>'+x.s+'</td><td>'+x.b+'</td><td>'+x.nige+'</td><td>'+x.makuri+'</td><td>'+x.sashi+'</td><td>'+x.mark+'</td>' +
       '<td><button type="button" class="intui-btn'+(intui?' on':'')+'" data-date="'+esc(state.data.date||'')+'" data-venue="'+esc(v.name)+'" data-race="'+r.no+'" data-num="'+x.num+'" onclick="toggleIntuition(this)">直感</button></td></tr>';
+  });
+  scratchedOf(r).filter(s=>!(r.riders||[]).some(x=>x.num===Number(s.num))).forEach(s=>{
+    html += '<tr class="scratch-row"><td class="mark"></td><td>-</td><td class="num">'+s.num+'</td>' +
+      '<td class="name">'+esc(s.name||'')+'<span class="scratch-badge">欠車</span></td><td colspan="12" style="text-align:left;color:var(--sub)">出走取消（朝の予想生成時点で取消済み）</td></tr>';
   });
   html += '</tbody></table></div>';
 
@@ -3235,6 +3264,7 @@ function renderResultsPanel(){
         '<span class="res-top"><span class="res-venue">' + r.no + 'R</span>' +
         (r.startTime ? '<span class="res-pay">' + esc(r.startTime) + '</span>' : '') +
         '<span class="res-top3">' + esc(top3) + '</span>' +
+        (scratchedOf(r).length ? '<span class="scratch-chip">欠車' + scratchedOf(r).map(s=>s.num).join('・') + '</span>' : '') +
         (pay.length ? '<span class="res-pay">' + esc(pay.join(' ／ ')) + '</span>' : '') + '</span>' +
         '<span class="res-marks">' + marksHtml + '</span></button>';
     }).join('');

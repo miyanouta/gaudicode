@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
+import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -159,7 +160,8 @@ async function fetchOddsparkResult(venue, race, dateStr) {
   const ymd = dateStr.replace(/-/g, '');
   const url = `https://api.sp.oddspark.com/keirin/SpRaceResultInfo.do?kaisaiBi=${ymd}&joCode=${venue.cd}&joCd=${venue.cd}&raceNo=${race.no}`;
   const html = await fetchHtml(url);
-  return parseOddsparkResult(html, race);
+  const parsed = parseOddsparkResult(html, race);
+  return parsed ? { ...parsed, html } : null;
 }
 
 function evaluate(race, result) {
@@ -184,6 +186,66 @@ function evaluate(race, result) {
   return hits;
 }
 
+// 出走取消の把握 (2026-12-22 ユーザー指示「出走取消も把握して」):
+// 結果未確定で発走が近いレース (発走4時間前〜発走1時間後、時刻不明は含む)
+// の出走表を取り直し、欠車選手を race.scratched に記録する。
+// 発表済み予想・買い目は作り直さない (把握と表示が目的)。
+// 結果確定後の取消は着順表の「欠」で拾う (main 内)。
+async function checkScratched(data, dateStr, venueFilter) {
+  if (dateStr !== jstToday()) return 0;
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const targets = [];
+  for (const v of data.venues || []) {
+    if (venueFilter && v.id !== venueFilter) continue;
+    for (const r of v.races || []) {
+      if (r.status !== 'ready' || r.result) continue;
+      const m = String(r.startTime || '').match(/(\d{1,2}):(\d{2})/);
+      if (m) {
+        const diff = Number(m[1]) * 60 + Number(m[2]) - nowMin;
+        if (diff > 240 || diff < -60) continue;
+      }
+      targets.push({ v, r });
+    }
+  }
+  if (!targets.length) return 0;
+  const [Y, M, D] = dateStr.split('-');
+  const indexUrl = `https://keirin.kdreams.jp/racecard/${Y}/${M}/${D}/`;
+  let byKey;
+  try {
+    const indexHtml = await fetchHtml(indexUrl);
+    byKey = new Map();
+    const re = /href="([^"]*racedetail[^"]*)"/gi;
+    let m;
+    while ((m = re.exec(indexHtml)) !== null) {
+      let url;
+      try { url = new URL(m[1], indexUrl).toString(); } catch { continue; }
+      const seg = new URL(url).pathname.split('/').filter(Boolean);
+      const noMatch = url.match(/(\d{1,2})(?:[^\d]*)$/);
+      byKey.set(`${seg[0] || 'unknown'}:${noMatch ? Number(noMatch[1]) : null}`, url.split('?')[0]);
+    }
+  } catch (e) {
+    console.log(`[取消] 出走表一覧の取得に失敗 (次回更新で再試行): ${e.message || e}`);
+    return 0;
+  }
+  let found = 0;
+  for (const { v, r } of targets) {
+    const url = byKey.get(`${v.id}:${r.no}`);
+    if (!url) continue;
+    try {
+      const html = await fetchHtml(url);
+      const added = mergeScratched(r, parseScratchedFromRacecardHtml(html), 'racecard');
+      if (added) {
+        found += added;
+        console.log(`[取消] ${v.id} ${r.no}R 出走取消を検出: ${r.scratched.map((s) => s.num + '番' + (s.name || '')).join('・')}`);
+      }
+    } catch { /* 次回更新で再試行 */ }
+    await sleep(DELAY_MS);
+  }
+  console.log(`[取消] 発走前チェック: 対象${targets.length}レース / 新規検出${found}人`);
+  return found;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const dateStr = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a)) || jstToday();
@@ -191,6 +253,9 @@ async function main() {
   const dataPath = path.join(ROOT, 'data', `${dateStr}.json`);
   if (!fs.existsSync(dataPath)) throw new Error(`data/${dateStr}.json がありません。先に出走表を取得してください。`);
   const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+
+  // 出走取消の把握 (発走前チェック、表示専用・予想は変更しない)
+  try { await checkScratched(data, dateStr, venueFilter); } catch { /* 取消チェック失敗で結果取得は止めない */ }
 
   const [Y, M, D] = dateStr.split('-');
   const indexUrl = `https://keirin.kdreams.jp/raceresult/${Y}/${M}/${D}/`;
@@ -216,7 +281,9 @@ async function main() {
           try {
             const alt = await fetchOddsparkResult(v, r, dateStr);
             if (alt) {
-              r.result = { ...alt, hits: evaluate(r, alt) };
+              try { mergeScratched(r, parseScratchedFromResultHtml(alt.html || ''), 'result'); } catch { /* 取消記録の失敗は無視 */ }
+              const { html: _altHtml, ...altResult } = alt;
+              r.result = { ...altResult, hits: evaluate(r, altResult) };
               updated++;
               console.log(`[results] ${v.id} ${r.no}R オッズパーク代替取得: ${alt.sanrentan.combo}`);
             } else pending++;
@@ -235,6 +302,7 @@ async function main() {
         if (!result) { pending++; }
         else {
           r.result = { ...result, hits: evaluate(r, result) };
+          try { mergeScratched(r, parseScratchedFromResultHtml(html), 'result'); } catch { /* 取消記録の失敗は無視 */ }
           updated++;
         }
         try {
