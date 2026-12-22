@@ -1299,7 +1299,9 @@ function buildTicker(){
   // 厳選（目安2位）版表示中は、その版で出している厳選の三連複・三連単の
   // 的中情報だけを流す (2026-12-21 雅樹さん指示「厳選2位のところは厳選の
   // 三連複か三連単しか出してないのだから、上に流れるのはそれだけでよい」)。
-  // 推奨・鉄板/バランス/勝負・本線厳選セット・万車券TOP は流さない。
+  // 推奨・鉄板/バランス/勝負・本線厳選セットは流さない。厳選自身の
+  // 万車券 (厳複・厳単の払戻1万円以上) は流す (2026-12-22 雅樹さん指摘
+  // 「厳選万車券表示は流れない」)。
   // 現行版・理屈版は従来どおり。アプリ版 buildTickerText と同じ文言。
   if(pmMode === 'gensen2'){
     let n = 0, fHit = 0, tHit = 0;
@@ -1313,7 +1315,23 @@ function buildTicker(){
       if(tanKey && info.tanOrders.map(c=>String(c).replace(/→/g,'-').split('-').map(Number).join('-')).includes(tanKey)) tHit++;
     }
     if(!n){ tk.style.display = 'none'; inner.innerHTML = ''; return; }
-    const joined = '🧪 厳選（目安2位）：三連複（厳複）' + Math.round(fHit / n * 100) + '%・三連単（厳単）' + Math.round(tHit / n * 100) + '%（対象' + n + 'R）';
+    let joined = '🧪 厳選（目安2位）：三連複（厳複）' + Math.round(fHit / n * 100) + '%・三連単（厳単）' + Math.round(tHit / n * 100) + '%（対象' + n + 'R）';
+    // 厳選自身の万車券的中 (厳複・厳単の払戻1万円以上) だけを流す。
+    // 厳選版を表示できないレース (現行版判定に落ちる) は数えない。
+    const mans = [];
+    for(const { v, r } of fin){
+      const vg = versionGlowInfo(r);
+      if(!vg || vg.mode !== 'gensen2') continue;
+      const pk = r.result.sanrenpuku, tn = r.result.sanrentan;
+      if(vg.manPuku && pk) mans.push({ vn: v.name, no: r.no, kind: '厳複', combo: pk.combo, pay: pk.payout });
+      if(vg.manTan && tn) mans.push({ vn: v.name, no: r.no, kind: '厳単', combo: tn.combo, pay: tn.payout });
+    }
+    mans.sort((a, b) => b.pay - a.pay);
+    if(mans.length){
+      joined += '　　💴 厳選の的中万車券TOP' + Math.min(5, mans.length) + '：' + mans.slice(0, 5).map(m => m.vn + m.no + 'R ' + m.kind + ' ' + m.combo + ' ¥' + m.pay.toLocaleString()).join(' ／ ');
+    } else {
+      joined += '　　💴 厳選の的中万車券はまだありません';
+    }
     const seg = '<span>' + esc(joined) + '</span><span>　　◆　　</span>';
     inner.innerHTML = seg + seg;
     inner.style.animationDuration = Math.max(12, Math.round(joined.length * 0.26)) + 's';
