@@ -197,6 +197,7 @@
   .chip-bal{background:#fdd835;color:#191102}
   .chip-sho{background:#fff3e0;color:#e65100;border:1px solid #ff9800}
   .chip-tan{background:#e53935;color:#fff}
+  .chip-gensen{background:#00897b;color:#fff}
   .hit-badge.hit.hb-tep{background:linear-gradient(135deg,#ff8f00,#ffb300);color:#fff}
   .hit-badge.hit.hb-sho{background:linear-gradient(135deg,#ffe0b2,#ffcc80);color:#7a3c00}
   .hit-badge.hit.hb-tan{background:linear-gradient(135deg,#ef5350,#e53935);color:#fff}
@@ -407,8 +408,11 @@ function setPmMode(m){
   pmMode = m;
   try{ localStorage.setItem('gaudi-pm-mode', m); }catch(_){ }
   renderVersionBanner();
+  renderRaces();
   renderContent();
   buildTicker();
+  const rov = $('resultsOverlay');
+  if(rov && rov.classList.contains('open')) renderResultsPanel();
 }
 // 生成側 scripts/pm-lib.mjs と同一ロジック (測定値再現済み)。
 // マーカー補正版 (2026-12-12 朝生成から保存分に適用): 鉄板は素PMのまま、
@@ -853,6 +857,82 @@ function gensenHitInfo(r){
   };
 }
 
+// 的中の光の版別判定 (2026-12-22 雅樹さん指示「的中の光が現行版、厳選、
+// 理屈全部ひっくるめてになってる、ちゃんと分別して。厳選は厳選だけの
+// 的中を光らせて」): レースボタンの金色/万車券グロー・結果カードの
+// 万車券グロー・結果バッジ・結果一覧の的中印は、表示中の版の買い目
+// だけで判定する。現行版=鉄板/バランス/勝負 (三連複・三連単) + 厳選
+// セット、厳選（目安2位）版=厳選の三連複4組・三連単12点だけ、
+// 理屈版=理屈版の段 (三連複・三連単・ワイド) + 理屈版厳選セット。
+// その版を表示できないレース (sim不可等で現行版表示) は現行版で判定する。
+function versionGlowInfo(r){
+  if(!r || !r.result) return null;
+  const z = r.result, p = r.prediction || {};
+  const normP = c => String(c).replace(/→/g,'-').split('-').map(Number).sort((a,b)=>a-b).join('-');
+  const normT = c => String(c).replace(/→/g,'-').split('-').map(Number).join('-');
+  const winP = z.sanrenpuku ? normP(z.sanrenpuku.combo) : (Array.isArray(z.top3) ? normP(z.top3.join('-')) : null);
+  const winT = z.sanrentan ? normT(z.sanrentan.combo) : (Array.isArray(z.top3) ? normT(z.top3.join('-')) : null);
+  const hitP = list => !!(winP && Array.isArray(list) && list.some(c => normP(c) === winP));
+  const hitT = list => !!(winT && Array.isArray(list) && list.some(c => normT(c) === winT));
+  const payP = (z.sanrenpuku && z.sanrenpuku.payout >= 10000);
+  const payT = (z.sanrentan && z.sanrentan.payout >= 10000);
+  const tierChips = (tp, tt, gF, gT) => {
+    let chips = '';
+    if(tp.teppan) chips += '<span class="hit-chip chip-tep">鉄</span>';
+    else if(tp.balance) chips += '<span class="hit-chip chip-bal">バ</span>';
+    else if(tp.shoubu) chips += '<span class="hit-chip chip-sho">勝</span>';
+    if(tt.teppan || tt.balance || tt.shoubu) chips += '<span class="hit-chip chip-tan">単</span>';
+    if(!chips && (gF || gT)) chips += '<span class="hit-chip chip-gensen">厳選</span>';
+    return chips;
+  };
+  if(pmMode === 'gensen2'){
+    const g2 = gensenMeyasu2Of(r);
+    if(g2){
+      const fuku = hitP(g2.fukuSets), tan = hitT(g2.tanOrders);
+      return { mode:'gensen2', any: fuku || tan, manPuku: !!(payP && fuku), manTan: !!(payT && tan),
+        man: !!((payP && fuku) || (payT && tan)), gFuku: fuku, gTan: tan,
+        chips: (fuku ? '<span class="hit-chip chip-gensen">厳複</span>' : '') + (tan ? '<span class="hit-chip chip-tan">厳単</span>' : '') };
+    }
+  }
+  if(pmMode === 'rikutsu'){
+    const rk = rikutsuPlansOf(r);
+    if(rk){
+      const plansTan = (rk.plansTan && rk.plansTan.teppan) ? rk.plansTan : (p.plansTan || {});
+      const tp = { teppan: hitP(rk.plans.teppan), balance: hitP(rk.plans.balance), shoubu: hitP(rk.plans.shoubu) };
+      const tt = { teppan: hitT(plansTan.teppan), balance: hitT(plansTan.balance), shoubu: hitT(plansTan.shoubu) };
+      const rkG = rikutsuGensenOf(r);
+      const gFuku = rkG ? hitP(rkG.orders) : false, gTan = rkG ? hitT(rkG.orders) : false;
+      const wideList = (rk.wide && rk.wide.length) ? rk.wide : p.wide;
+      const wideHit = !!(Array.isArray(z.top3) && Array.isArray(wideList) &&
+        wideList.some(c => String(c).split('-').every(n => z.top3.map(Number).includes(Number(n)))));
+      const pukuAny = tp.teppan || tp.balance || tp.shoubu || gFuku;
+      const tanAny = tt.teppan || tt.balance || tt.shoubu || gTan;
+      return { mode:'rikutsu', any: pukuAny || tanAny || wideHit,
+        manPuku: !!(payP && pukuAny), manTan: !!(payT && tanAny),
+        man: !!((payP && pukuAny) || (payT && tanAny)),
+        tierPuku: tp, tierTan: tt, gFuku, gTan, chips: tierChips(tp, tt, gFuku, gTan) };
+    }
+  }
+  const h = z.hits || {};
+  const tp = { teppan: h.teppan !== undefined ? !!h.teppan : hitP(p.plans && p.plans.teppan),
+    balance: h.balance !== undefined ? !!h.balance : hitP(p.plans && p.plans.balance),
+    shoubu: h.shoubu !== undefined ? !!h.shoubu : hitP(p.plans && p.plans.shoubu) };
+  const tt = { teppan: h.tanTeppan !== undefined ? !!h.tanTeppan : hitT(p.plansTan && p.plansTan.teppan),
+    balance: h.tanBalance !== undefined ? !!h.tanBalance : hitT(p.plansTan && p.plansTan.balance),
+    shoubu: h.tanShoubu !== undefined ? !!h.tanShoubu : hitT(p.plansTan && p.plansTan.shoubu) };
+  const t = gensenTanOrdersOf(p);
+  const gOrders = t ? (t[gensenTanMode] || t.hit) : null;
+  const gFuku = gOrders ? hitP(gOrders) : false, gTan = gOrders ? hitT(gOrders) : false;
+  const pukuAny = tp.teppan || tp.balance || tp.shoubu || gFuku;
+  const tanAny = tt.teppan || tt.balance || tt.shoubu || gTan;
+  return { mode:'current', any: pukuAny || tanAny,
+    manPuku: !!(payP && pukuAny), manTan: !!(payT && tanAny),
+    man: !!((payP && pukuAny) || (payT && tanAny)),
+    tierPuku: tp, tierTan: tt, gFuku, gTan, chips: tierChips(tp, tt, gFuku, gTan) };
+}
+// 厳選（目安2位）版を表示できているレースか (厳選以外の光を消す判定用)
+function gensen2Shown(r){ return pmMode === 'gensen2' && !!gensenMeyasu2Of(r); }
+
 // 「今日」は閲覧端末のローカル日付ではなく常に日本時間 (Asia/Tokyo) で判定する。
 // 海外・UTC環境でも初期表示・「今日」ボタン・結果自動取込が日本の開催日と一致する。
 // jstNow は直後の関数宣言 (巻き上げされる) なので、ここから参照しても問題ない。
@@ -1188,10 +1268,8 @@ async function refreshResultsStatic(dateStr, silent){
 // その日の的中率と万車券TOPを、上部に流れるテロップで表示する
 // 万券 (払戻1万円以上) を予想で的中させたレースかどうか
 function isManHit(r){
-  if(!r || !r.result) return false;
-  const h = r.result.hits || {};
-  const pk = r.result.sanrenpuku, tn = r.result.sanrentan;
-  return !!((pk && pk.payout >= 10000 && (h.teppan || h.balance || h.shoubu)) || (tn && tn.payout >= 10000 && (h.tanTeppan || h.tanBalance || h.tanShoubu)));
+  const vg = versionGlowInfo(r);
+  return !!(vg && vg.man);
 }
 // 流れる欄の推奨セグメント (2026-12-05 雅樹さん指示で差し替え): 推奨レースの列挙はやめ、
 // 結果が出たレースについて、表示用推奨 (displayRecommend、生成側 recommendFor と同一
@@ -1294,10 +1372,10 @@ function buildTicker(){
     }
     const mans = [];
     for(const { v, r } of fin){
-      const h = r.result.hits || {};
+      const vg = versionGlowInfo(r);
       const pk = r.result.sanrenpuku, tn = r.result.sanrentan;
-      if(pk && pk.payout >= 10000 && (h.teppan || h.balance || h.shoubu)) mans.push({ vn: v.name, no: r.no, kind: '三連複', combo: pk.combo, pay: pk.payout });
-      if(tn && tn.payout >= 10000 && (h.tanTeppan || h.tanBalance || h.tanShoubu)) mans.push({ vn: v.name, no: r.no, kind: '三連単', combo: tn.combo, pay: tn.payout });
+      if(vg && vg.manPuku && pk) mans.push({ vn: v.name, no: r.no, kind: '三連複', combo: pk.combo, pay: pk.payout });
+      if(vg && vg.manTan && tn) mans.push({ vn: v.name, no: r.no, kind: '三連単', combo: tn.combo, pay: tn.payout });
     }
     mans.sort((a, b) => b.pay - a.pay);
     if(mans.length){
@@ -1381,17 +1459,11 @@ function renderRaces(){
   const lv = venueLiveState(v);
   v.races.forEach((r,i)=>{
     const b = document.createElement('button');
-    const h = r.result && r.result.hits;
-    const anyHit = !!(h && (h.teppan||h.balance||h.shoubu||h.tanTeppan||h.tanBalance||h.tanShoubu));
-    const manHit = isManHit(r);
+    const vg = versionGlowInfo(r);
+    const anyHit = !!(vg && vg.any);
+    const manHit = !!(vg && vg.man);
     b.className = 'race' + (i===state.raceIdx?' active':'') + (r.status!=='ready'?' pending':'') + (r.result?(anyHit?' hit':' miss'):'') + (manHit?' man':'') + (i===lv.nextIdx?' next':'');
-    let chips = '';
-    if(h){
-      if(h.teppan) chips += '<span class="hit-chip chip-tep">鉄</span>';
-      else if(h.balance) chips += '<span class="hit-chip chip-bal">バ</span>';
-      else if(h.shoubu) chips += '<span class="hit-chip chip-sho">勝</span>';
-      if(h.tanTeppan||h.tanBalance||h.tanShoubu) chips += '<span class="hit-chip chip-tan">単</span>';
-    }
+    const chips = vg ? vg.chips : '';
     const rk = recTierKey(r.prediction, r);
     const rkT = recTierKeyTan(r.prediction, r);
     const recMark = rk ? '<span class="rec-mark">⭐複' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rk] + (rkT ? '単' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rkT] : '') + '</span>' : '';
@@ -1691,6 +1763,9 @@ function missWatchNums(race){
 function allPlansMissed(race){
   const z = race && race.result;
   if(!z || !Array.isArray(z.top3) || z.top3.length !== 3) return false;
+  const vg = versionGlowInfo(race);
+  if(vg && vg.mode === 'gensen2') return !vg.gFuku;
+  if(vg && vg.mode === 'rikutsu') return !(vg.tierPuku.teppan || vg.tierPuku.balance || vg.tierPuku.shoubu || vg.gFuku);
   const key = z.top3.map(Number).sort((a, b) => a - b).join('-');
   const norm = c => String(c).split('-').map(Number).sort((a, b) => a - b).join('-');
   const plans = race.prediction && race.prediction.plans;
@@ -1823,7 +1898,7 @@ function renderScenarioBets(race){
   const uniqCombos = [];
   const actualMap = actualTop3Map(race);
   const glowCombo = c => actualMap ? c.split('-').map(x => actualMap[Number(x)] ? '<span class="combo-fin-num">' + x + '<sup>' + actualMap[Number(x)] + '着</sup></span>' : x).join('-') : c;
-  const showCombo = c => (winKey && c === winKey) ? '<span class="combo-hit">' + glowCombo(c) + ' 🎯</span>' : glowCombo(c);
+  const showCombo = c => (winKey && c === winKey && !gensen2Shown(race)) ? '<span class="combo-hit">' + glowCombo(c) + ' 🎯</span>' : glowCombo(c);
   const betRows = [['A', s.topA], ['B', s.topB], ['C', s.topC], ['D', s.topD], ['E', s.topE]].map(([L, t]) => {
     const c = comboOf(t);
     if(!c) return '<div class="scen-bet-row"><b>' + L + '</b>：—（想定上位なし）</div>';
@@ -1884,7 +1959,20 @@ function renderContent(){
     {
       const hb = (label,hit,cls)=>'<span class="hit-badge'+(hit?' hit'+(cls?' '+cls:''):'')+'">'+label+(hit?' 的中':'')+'</span>';
       const gh = gensenHitInfo(r);
-      if(z.hits || gh){
+      const vg = versionGlowInfo(r);
+      if(vg && vg.mode === 'gensen2'){
+        // 厳選（目安2位）版は厳選の厳複・厳単だけを光らせる
+        if(gh) html += '<div style="margin-top:8px">' + hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') + '</div>';
+      } else if(vg && vg.mode === 'rikutsu'){
+        html += '<div style="margin-top:8px">' +
+          hb('三連複・鉄板', vg.tierPuku.teppan, 'hb-tep') +
+          hb('三連複・バランス', vg.tierPuku.balance) +
+          hb('三連複・勝負', vg.tierPuku.shoubu, 'hb-sho') +
+          hb('三連単・バランス', vg.tierTan.balance, 'hb-tan') +
+          hb('三連単・勝負', vg.tierTan.shoubu, 'hb-tan') +
+          (gh ? hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') : '') +
+          '</div>';
+      } else if(z.hits || gh){
         html += '<div style="margin-top:8px">' +
           (z.hits && z.hits.teppan!==undefined ? hb('三連複・鉄板', z.hits.teppan, 'hb-tep') : '') +
           (z.hits && z.hits.balance!==undefined ? hb('三連複・バランス', z.hits.balance) : '') +
@@ -1950,11 +2038,12 @@ function renderContent(){
     const hitTan = c => !!winTanKey && c.replace(/→/g,'-').split('-').map(Number).join('-') === winTanKey;
     const hitWide = c => !!(r.result && r.result.top3) && c.split('-').every(n=>r.result.top3.includes(Number(n)));
     const wrapHit = (inner, hit) => hit ? '<span class="combo-hit">' + inner + ' 🎯</span>' : inner;
-    if(!p.plans && p.sanrenpuku) html += '<div class="pred-box"><div class="k">三連複</div><div class="v">'+p.sanrenpuku.map(c=>wrapHit(greenCombo(c), hitPuku(c))).join(' ／ ')+'</div></div>';
-    if(p.sanrentan) html += '<div class="pred-box"><div class="k">三連単</div><div class="v">'+p.sanrentan.map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div></div>';
+    const g2Shown = gensen2Shown(r); // 厳選版表示中は厳選セット以外の買い目を光らせない
+    if(!p.plans && p.sanrenpuku) html += '<div class="pred-box"><div class="k">三連複</div><div class="v">'+p.sanrenpuku.map(c=>wrapHit(greenCombo(c), !g2Shown && hitPuku(c))).join(' ／ ')+'</div></div>';
+    if(p.sanrentan) html += '<div class="pred-box"><div class="k">三連単</div><div class="v">'+p.sanrentan.map(c=>wrapHit(greenCombo(c), !g2Shown && hitTan(c))).join(' ／ ')+'</div></div>';
     const rkWideInfo = pmMode === 'rikutsu' ? rikutsuPlansOf(r) : null;
     const dispWide = (rkWideInfo && rkWideInfo.wide && rkWideInfo.wide.length) ? rkWideInfo.wide : p.wide;
-    if(dispWide) html += '<div class="pred-box"><div class="k">ワイド'+(dispWide!==p.wide?'（理屈版）':'')+'</div><div class="v">'+dispWide.map(c=>wrapHit(greenCombo(c), hitWide(c))).join(' ／ ')+'</div></div>';
+    if(dispWide) html += '<div class="pred-box"><div class="k">ワイド'+(dispWide!==p.wide?'（理屈版）':'')+'</div><div class="v">'+dispWide.map(c=>wrapHit(greenCombo(c), !g2Shown && hitWide(c))).join(' ／ ')+'</div></div>';
     if(p.balance) html += '<div class="pred-box"><div class="k">均衡指数</div><div class="v">'+esc(p.balance)+'</div></div>';
     if(p.confidence) html += '<div class="pred-box"><div class="k">信頼度</div><div class="v">'+esc(p.confidence)+'</div></div>';
     html += '</div>';
@@ -2164,12 +2253,12 @@ function renderContent(){
         const setOf = arr => arr.slice().sort((a,b)=>a-b).join('-');
         const uraSets = [...new Set([[uraX,hN,tN],[uraX,hN,aN],[uraX,tN,aN],[uraX,hN,dN],[uraX,tN,dN]].map(setOf))];
         const uraOrders = [[uraX,hN,tN],[uraX,tN,hN],[uraX,hN,aN],[uraX,aN,hN],[uraX,tN,aN],[uraX,aN,tN],[uraX,hN,dN],[uraX,tN,dN],[hN,uraX,dN],[tN,uraX,dN],[uraX,dN,hN],[uraX,dN,tN]].map(a=>a.join('→'));
-        const uraTanHit = uraOrders.some(o=>hitTan(o));
-        const uraPukuHit = uraSets.some(s=>hitPuku(s));
+        const uraTanHit = !g2Shown && uraOrders.some(o=>hitTan(o));
+        const uraPukuHit = !g2Shown && uraSets.some(s=>hitPuku(s));
         html += '<details class="ura-fold"><summary>裏三連単・裏三連複（荒れ候補） ▼' + (uraTanHit ? ' <span class="hit-badge hit">🎯 三連単的中</span>' : '') + (uraPukuHit ? ' <span class="hit-badge hit">🎯 三連複的中</span>' : '') + '</summary>' +
           '<div style="font-size:12px;color:var(--sub);margin:6px 0 4px">ライン4本以上で信頼度★3以下のレースだけに出る、通常とは別の買い目です（全点に穴候補入り）。買うかどうかは通常の三連単と比べて判断して下さい。過去439レース・該当43レースでは裏三連複 的中46.5%・回収102.7%（5点）、裏三連単 的中16.3%・回収93.4%（12点）でした（該当件数は少なめです）。</div>' +
-          '<div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">裏三連複（5点）</div><div class="combos">' + uraSets.map(s=>{ const o = r.odds && r.odds[s]; return wrapHit(greenCombo(s) + (o && o < 9999 ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(s)); }).join(' ／ ') + '</div>' +
-          '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">裏三連単（12点）</div><div class="combos" style="font-size:15px">' + uraOrders.map(o=>wrapHit(greenCombo(o), hitTan(o))).join(' ／ ') + '</div>' +
+          '<div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">裏三連複（5点）</div><div class="combos">' + uraSets.map(s=>{ const o = r.odds && r.odds[s]; return wrapHit(greenCombo(s) + (o && o < 9999 ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), !g2Shown && hitPuku(s)); }).join(' ／ ') + '</div>' +
+          '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">裏三連単（12点）</div><div class="combos" style="font-size:15px">' + uraOrders.map(o=>wrapHit(greenCombo(o), !g2Shown && hitTan(o))).join(' ／ ') + '</div>' +
           '</details>';
       }
     }
@@ -3100,22 +3189,35 @@ function renderResultsPanel(){
       const pay = [];
       if(r.result.sanrenpuku && r.result.sanrenpuku.payout) pay.push('複¥' + Number(r.result.sanrenpuku.payout).toLocaleString());
       if(r.result.sanrentan && r.result.sanrentan.payout) pay.push('単¥' + Number(r.result.sanrentan.payout).toLocaleString());
-      const pukuHits = tiers.map(([k]) => p.plans ? resPlanHit(p.plans[k], wk && wk.puku, resNormPuku) : null);
-      const tanHits = tiers.map(([k]) => p.plansTan ? resPlanHit(p.plansTan[k], wk && wk.tan, resNormTan) : null);
-      const pukuMarks = tiers.map(([k, l], i) => resMark(l, pukuHits[i])).join('');
-      const tanMarks = tiers.map(([k, l], i) => resMark(l, tanHits[i])).join('');
+      const vg = versionGlowInfo(r);
       const gh = wk ? resGensenHits(r, wk) : null;
       const gHits = gh ? [gh.fuku, gh.v2 ? gh.tanHitMode : gh.tan, gh.v2 ? gh.tanRecMode : null] : [];
       const gMarks = gh
         ? '<span class="res-group">厳選</span>' + resMark('厳複', gh.fuku) + (gh.v2 ? resMark('厳単・的中重視', gh.tanHitMode) + resMark('厳単・回収重視', gh.tanRecMode) : resMark('厳単', gh.tan))
         : '<span class="res-group">厳選</span><span class="res-mark">—</span>';
-      if([...pukuHits, ...tanHits, ...gHits].some(h => h === true)) hitRaces++;
+      let marksHtml;
+      if(vg && vg.mode === 'gensen2'){
+        // 厳選（目安2位）版は厳選の厳複・厳単だけ
+        marksHtml = gMarks;
+        if(gHits.some(h => h === true)) hitRaces++;
+      } else {
+        const pukuHits = (vg && vg.mode === 'rikutsu')
+          ? tiers.map(([k]) => vg.tierPuku[k])
+          : tiers.map(([k]) => p.plans ? resPlanHit(p.plans[k], wk && wk.puku, resNormPuku) : null);
+        const tanHits = (vg && vg.mode === 'rikutsu')
+          ? tiers.map(([k]) => vg.tierTan[k])
+          : tiers.map(([k]) => p.plansTan ? resPlanHit(p.plansTan[k], wk && wk.tan, resNormTan) : null);
+        const pukuMarks = tiers.map(([k, l], i) => resMark(l, pukuHits[i])).join('');
+        const tanMarks = tiers.map(([k, l], i) => resMark(l, tanHits[i])).join('');
+        marksHtml = '<span class="res-group">三連複</span>' + pukuMarks + '<span class="res-group">三連単</span>' + tanMarks + gMarks;
+        if([...pukuHits, ...tanHits, ...gHits].some(h => h === true)) hitRaces++;
+      }
       return '<button type="button" class="res-row" onclick="goToRaceResult(' + vi + ',' + ri + ')">' +
         '<span class="res-top"><span class="res-venue">' + r.no + 'R</span>' +
         (r.startTime ? '<span class="res-pay">' + esc(r.startTime) + '</span>' : '') +
         '<span class="res-top3">' + esc(top3) + '</span>' +
         (pay.length ? '<span class="res-pay">' + esc(pay.join(' ／ ')) + '</span>' : '') + '</span>' +
-        '<span class="res-marks"><span class="res-group">三連複</span>' + pukuMarks + '<span class="res-group">三連単</span>' + tanMarks + gMarks + '</span></button>';
+        '<span class="res-marks">' + marksHtml + '</span></button>';
     }).join('');
     return { v: g.v, vi: g.vi, count: g.rows.length, hitRaces, rowsHtml };
   });
