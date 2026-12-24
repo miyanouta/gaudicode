@@ -1098,6 +1098,13 @@ function startFallbackWatch(requested){
 function updateFallbackBanner(){
   const bn = $('fallbackBanner');
   if(!bn) return;
+  // 2026-12-24 競輪基幹システム（2022VIS）への不正アクセスで全開催中止。
+  // 12-24分は結果が入らず、12-25分は昼間開催が順延・打ち切りで生成できないため理由を表示する。
+  if(state.data && state.data.date === '2026-12-24'){
+    bn.textContent = '⚠ 2026-12-24は競輪基幹システムへの不正アクセスのため全開催が中止になりました（結果は入りません）。12-25もモーニング・デイ・ナイターは順延・打ち切りで、ミッドナイト（西武園・松阪・別府）の開催可否は12-25中に改めて発表予定です。開催が決まってデータが生成されれば自動で表示が切り替わります。';
+    bn.style.display = '';
+    return;
+  }
   if(fallbackNote && state.data && state.data.date === fallbackNote.showing){
     bn.textContent = '本日のデータは生成待ちです（毎朝6:30ごろ）— 最新の ' + fallbackNote.showing + ' のデータを表示中です';
     bn.style.display = '';
