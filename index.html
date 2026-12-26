@@ -1116,6 +1116,14 @@ function startFallbackWatch(requested){
 function updateFallbackBanner(){
   const bn = $('fallbackBanner');
   if(!bn) return;
+  // 当日データ未生成で前日以前を表示している場合は、その旨を最優先で出す
+  // (2026-12-26「佐世保1Rがさっきまで違ってた」: 中止バナーが優先され、
+  //  表示中が前々日の出走表だと分かりにくかった)
+  if(fallbackNote && state.data && state.data.date === fallbackNote.showing){
+    bn.textContent = '⚠ 本日（' + fallbackNote.requested + '）のデータはまだ生成されていません。表示中は ' + fallbackNote.showing + ' の出走表です（本日の出走表ではありません）。生成されれば自動で切り替わります。';
+    bn.style.display = '';
+    return;
+  }
   // 2026-12-24 競輪基幹システム（2022VIS）への不正アクセスで全開催中止。
   // 12-24分は結果が入らず、12-25分は昼間開催が順延・打ち切りで生成できないため理由を表示する。
   if(state.data && state.data.date === '2026-12-24'){
@@ -1123,13 +1131,22 @@ function updateFallbackBanner(){
     bn.style.display = '';
     return;
   }
-  if(fallbackNote && state.data && state.data.date === fallbackNote.showing){
-    bn.textContent = '本日のデータは生成待ちです（毎朝6:30ごろ）— 最新の ' + fallbackNote.showing + ' のデータを表示中です';
-    bn.style.display = '';
-  }else{
-    bn.style.display = 'none';
-  }
+  bn.style.display = 'none';
 }
+// スマホでタブが止まっていた場合、戻ってきた時点で当日データを再確認する
+document.addEventListener('visibilitychange', async ()=>{
+  if(document.visibilityState !== 'visible' || !fallbackNote) return;
+  const requested = fallbackNote.requested;
+  try{
+    const res = await fetch('data/' + requested + '.json?ts=' + Date.now(), { cache:'no-store' });
+    if(res.ok){
+      stopFallbackWatch();
+      fallbackNote = null;
+      const di = $('dateInput'); if(di) di.value = requested;
+      load(requested);
+    }
+  }catch(_){ /* 次回の見張りで再試行 */ }
+});
 // 当日のデータがまだ無い場合、取得できる最新日 (最大7日前まで) を代わりに表示する
 async function fallbackToLatest(requested){
   if(fallbackBusy) return;
