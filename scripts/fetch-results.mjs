@@ -186,6 +186,75 @@ function evaluate(race, result) {
   return hits;
 }
 
+// 並び (lineup) の補完 (表示専用、2026-12-26 追加): 朝生成時に並びが
+// 取れなかったレース (2026-12-26 西武園・別府の全14Rで lineup=null。
+// 前夜ミッドナイト2日目でコメント・並び未発表のまま生成された) を、
+// 定期の結果更新のたびに取り直す。生成側 fetch-results.mjs には既に
+// あったが表示側に無く、表示側の定期更新では補完されなかった。
+// 埋めるのは lineup フィールドだけ。予想・買い目は一切作り直さない
+// (表示側も fallback 記録のあるレースでは理屈版を後付け計算しない)。
+function parseLineGroups(html) {
+  const i = html.indexOf('line_position');
+  if (i < 0) return null;
+  const seg = html.slice(i, i + 6000);
+  const end = seg.indexOf('</dd>');
+  const body = end > 0 ? seg.slice(0, end) : seg;
+  const groups = body.split('icon_p space')
+    .map((part) => [...part.matchAll(/<span class="p0\d\d">(\d)<\/span>/g)].map((m) => Number(m[1])))
+    .filter((g) => g.length);
+  return groups.length ? groups : null;
+}
+
+async function backfillLineup(data, dateStr, venueFilter) {
+  const missing = [];
+  for (const v of data.venues || []) {
+    if (venueFilter && v.id !== venueFilter) continue;
+    for (const r of v.races || []) {
+      if (r.status === 'ready' && !(r.lineup || []).length) missing.push({ v, r });
+    }
+  }
+  if (!missing.length) return 0;
+  const [Y, M, D] = dateStr.split('-');
+  const indexUrl = `https://keirin.kdreams.jp/racecard/${Y}/${M}/${D}/`;
+  let links = [];
+  try {
+    const indexHtml = await fetchHtml(indexUrl);
+    const map = new Map();
+    const re = /href="([^"]*racedetail[^"]*)"/gi;
+    let m;
+    while ((m = re.exec(indexHtml)) !== null) {
+      let url;
+      try { url = new URL(m[1], indexUrl).toString(); } catch { continue; }
+      const seg = new URL(url).pathname.split('/').filter(Boolean);
+      const noMatch = url.match(/(\d{1,2})(?:[^\d]*)$/);
+      map.set(url, { venueSlug: seg[0] || 'unknown', raceNo: noMatch ? Number(noMatch[1]) : null, url });
+    }
+    links = [...map.values()];
+  } catch (e) {
+    console.log(`[lineup] 出走表一覧の取得に失敗 (補完は次回): ${e.message || e}`);
+    return 0;
+  }
+  if (!links.length) {
+    console.log(`[lineup] 並び未取得 ${missing.length}レースあるが、出走表リンクが取れない (メンテナンス等)。次回更新で再試行`);
+    return 0;
+  }
+  const byKey = new Map(links.map((l) => [`${l.venueSlug}:${l.raceNo}`, l]));
+  let filled = 0;
+  for (const { v, r } of missing) {
+    const link = byKey.get(`${v.id}:${r.no}`);
+    if (!link) continue;
+    try {
+      const html = await fetchHtml(link.url.split('?')[0]);
+      const g = parseLineGroups(html);
+      const nums = new Set((r.riders || []).map((x) => x.num));
+      if (g && g.flat().every((n) => nums.has(n))) { r.lineup = g; filled++; }
+    } catch { /* 次回更新で再試行 */ }
+    await sleep(DELAY_MS);
+  }
+  console.log(`[lineup] 並び補完: ${filled}/${missing.length}レース`);
+  return filled;
+}
+
 // 出走取消の把握 (2026-12-22 ユーザー指示「出走取消も把握して」):
 // 結果未確定で発走が近いレース (発走4時間前〜発走1時間後、時刻不明は含む)
 // の出走表を取り直し、欠車選手を race.scratched に記録する。
@@ -253,6 +322,9 @@ async function main() {
   const dataPath = path.join(ROOT, 'data', `${dateStr}.json`);
   if (!fs.existsSync(dataPath)) throw new Error(`data/${dateStr}.json がありません。先に出走表を取得してください。`);
   const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+
+  // 並びの補完 (表示専用・予想は変更しない)
+  try { await backfillLineup(data, dateStr, venueFilter); } catch { /* 並び補完失敗で結果取得は止めない */ }
 
   // 出走取消の把握 (発走前チェック、表示専用・予想は変更しない)
   try { await checkScratched(data, dateStr, venueFilter); } catch { /* 取消チェック失敗で結果取得は止めない */ }
