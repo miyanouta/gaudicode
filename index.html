@@ -36,6 +36,9 @@
   .datebox button:hover{border-color:var(--accent);transform:translateY(-1px)}
   .datebox button#fetchBtn{background:var(--gold-grad);color:#191102;border:0;box-shadow:0 4px 14px rgba(255,157,0,.35)}
   .meta{width:100%;color:var(--sub);font-size:12.5px}
+  .update-line{width:100%;color:var(--sub);font-size:12.5px;line-height:1.55;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+  .update-line .chg{display:block;color:var(--accent);font-weight:800}
+  .update-line.changed{border-color:rgba(255,176,32,.7);background:rgba(255,176,32,.10)}
   .layout{display:grid;grid-template-columns:216px 1fr;gap:0}
   .venues{border-right:1px solid var(--line);background:rgba(255,255,255,.015);display:flex;flex-direction:column;min-height:0}
   .venues h2{font-size:12px;color:var(--sub);margin:13px 12px 7px;font-weight:700;letter-spacing:.14em}
@@ -317,6 +320,7 @@
     <button type="button" id="kjPc">PC版</button>
   </div>
   <div class="meta" id="metaLine">データを読み込んでいます…</div>
+  <div class="update-line" id="updateLine" role="status" aria-live="polite" style="display:none"></div>
 </header>
 <div class="ticker" id="ticker" style="display:none"><div class="ticker-inner" id="tickerInner"></div></div>
 <div class="version-banner" id="versionBanner" role="status"></div>
@@ -1108,7 +1112,7 @@ function startFallbackWatch(requested){
         stopFallbackWatch();
         fallbackNote = null;
         const di = $('dateInput'); if(di) di.value = requested;
-        load(requested);
+        load(requested, false, '本日（' + requested + '）のデータが生成され、表示が本日の出走表に切り替わりました');
       }
     }catch(_){ /* 次のポーリングで再試行 */ }
   }, 3 * 60 * 1000);
@@ -1143,7 +1147,7 @@ document.addEventListener('visibilitychange', async ()=>{
       stopFallbackWatch();
       fallbackNote = null;
       const di = $('dateInput'); if(di) di.value = requested;
-      load(requested);
+      load(requested, false, '本日（' + requested + '）のデータが生成され、表示が本日の出走表に切り替わりました');
     }
   }catch(_){ /* 次回の見張りで再試行 */ }
 });
@@ -1194,7 +1198,76 @@ function fixVenueNames(data){
   return data;
 }
 
-async function load(dateStr, keepSelection){
+// 更新の見える化 (2026-12-26「出走表がいつの間にか更新されてる」):
+// 最終更新時刻と「何が更新されたか」を常時表示し、自動更新で内容が変わった
+// ときは黙って差し替えず、変更内容を通知行に出す。朝生成の予想・買い目は
+// 固定で、定期更新で変わるのは結果・欠車・並び表示だけであることも明示する。
+let lastChangeNote = null; // { at: Date, text: string }
+function fmtHM(iso){
+  if(!iso) return null;
+  const d = new Date(iso);
+  if(isNaN(d)) return null;
+  return d.toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit', timeZone:'Asia/Tokyo'});
+}
+function raceKey(v, r){ return (v.name || v.id) + ' ' + r.no + 'R'; }
+function summarizeData(d){
+  const s = { date: d && d.date, generatedAt: d && d.generatedAt, resultsUpdatedAt: d && d.resultsUpdatedAt,
+    races: 0, results: new Set(), scratched: new Map(), lineup: new Set() };
+  if(!d || !Array.isArray(d.venues)) return s;
+  for(const v of d.venues){
+    for(const r of (v.races || [])){
+      s.races++;
+      const key = raceKey(v, r);
+      if(r.result) s.results.add(key);
+      if(r.lineup && r.lineup.length) s.lineup.add(key);
+      for(const sc of (r.scratched || [])) s.scratched.set(key + ' ' + sc.num + '番', key + ' ' + sc.num + '番' + (sc.name ? ' ' + sc.name : ''));
+    }
+  }
+  return s;
+}
+// 旧データ→新データで何が変わったかを短い文の配列にする (無ければ空配列)
+function diffDataNote(oldD, newD){
+  if(!oldD || !newD) return [];
+  const a = summarizeData(oldD), b = summarizeData(newD);
+  const notes = [];
+  if(a.date !== b.date) notes.push('表示が ' + a.date + ' → ' + b.date + ' の出走表に切り替わりました');
+  const newResults = [...b.results].filter(k => !a.results.has(k));
+  if(newResults.length) notes.push('結果が ' + newResults.length + 'レース分入りました（' + newResults.slice(0, 4).join('・') + (newResults.length > 4 ? ' ほか' : '') + '）');
+  const newScr = [...b.scratched.entries()].filter(([k]) => !a.scratched.has(k)).map(([, v]) => v);
+  if(newScr.length) notes.push('出走取消（欠車）を追加： ' + newScr.join('・'));
+  const newLineup = [...b.lineup].filter(k => !a.lineup.has(k));
+  if(newLineup.length && a.date === b.date) notes.push('並びが入りました（' + newLineup.length + 'レース： ' + newLineup.slice(0, 4).join('・') + (newLineup.length > 4 ? ' ほか' : '') + '）');
+  if(a.generatedAt !== b.generatedAt && a.date === b.date) notes.push('出走表データが ' + (fmtHM(b.generatedAt) || '') + ' 時点のものに更新されました');
+  return notes;
+}
+function renderUpdateLine(){
+  const el = $('updateLine');
+  if(!el || !state.data){ if(el) el.style.display = 'none'; return; }
+  const d = state.data;
+  const s = summarizeData(d);
+  const genHM = fmtHM(d.generatedAt);
+  const updHM = fmtHM(d.resultsUpdatedAt) || genHM;
+  el.textContent = '';
+  if(lastChangeNote){
+    const chg = document.createElement('span');
+    chg.className = 'chg';
+    chg.textContent = '🔔 ' + lastChangeNote.at.toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit', timeZone:'Asia/Tokyo'}) + ' に更新： ' + lastChangeNote.text;
+    el.appendChild(chg);
+  }
+  const main = document.createElement('span');
+  main.textContent = '最終更新 ' + (updHM || '-') + '（結果 ' + s.results.size + '/' + s.races + 'R・欠車 ' + s.scratched.size + '件・並び ' + s.lineup.size + '/' + s.races + 'R）'
+    + ' ／ 予想・買い目は朝生成' + (genHM ? '（' + genHM + '）' : '') + 'のまま固定で、更新で変わるのは結果・欠車・並び表示だけです。';
+  el.appendChild(main);
+  el.classList.toggle('changed', !!lastChangeNote);
+  el.style.display = '';
+}
+function noteDataChange(notes){
+  if(!notes || !notes.length) return;
+  lastChangeNote = { at: new Date(), text: notes.join('／') };
+}
+
+async function load(dateStr, keepSelection, changeNote){
+  const prevData = state.data;
   $('metaLine').textContent = 'データを読み込んでいます…';
   if(!fallbackNote || fallbackNote.showing !== dateStr){ const bn0 = $('fallbackBanner'); if(bn0) bn0.style.display = 'none'; }
   if(!keepSelection){ $('venueList').innerHTML=''; $('raceList').innerHTML=''; $('content').innerHTML=''; }
@@ -1223,6 +1296,10 @@ async function load(dateStr, keepSelection){
     const gen = state.data.generatedAt ? new Date(state.data.generatedAt).toLocaleString('ja-JP') : '-';
     const resUpd = state.data.resultsUpdatedAt ? ' ／ 結果更新: ' + new Date(state.data.resultsUpdatedAt).toLocaleTimeString('ja-JP') : '';
     $('metaLine').textContent = state.data.date + ' の開催 ' + state.data.venues.length + '場 ／ データ生成: ' + gen + resUpd + (state.data.note ? ' ／ ' + state.data.note : '');
+    // 黙って差し替えない: 前に表示していたデータと比べて変わった点を通知する
+    if(changeNote) noteDataChange([changeNote]);
+    else if(prevData && prevData !== state.data) noteDataChange(diffDataNote(prevData, state.data));
+    renderUpdateLine();
     renderVenues(); renderRaces(); renderContent();
     buildTicker();
     setupResultsAutoRefresh(dateStr);
@@ -1311,7 +1388,9 @@ async function updateResults(dateStr, silent){
 async function refreshResultsStatic(dateStr, silent){
   // 出走表・結果・オッズのどれかが進んでいたら取り込む (生成時刻も見るので、
   // 朝の出走表が新しくなっただけでも反応する)
-  const sig = (d) => d ? ((d.resultsUpdatedAt || '') + '|' + (d.generatedAt || '') + '|' + (d.oddsUpdatedAt || '')) : null;
+  const sig = (d) => { if(!d) return null; const s = summarizeData(d);
+    return (d.resultsUpdatedAt || '') + '|' + (d.generatedAt || '') + '|' + (d.oddsUpdatedAt || '')
+      + '|' + s.results.size + '|' + s.scratched.size + '|' + s.lineup.size; };
   const before = sig(state.data);
   const res = await fetch('data/'+dateStr+'.json?ts='+Date.now(), {cache:'no-store'});
   if(!res.ok) throw new Error('not found');
@@ -1322,6 +1401,7 @@ async function refreshResultsStatic(dateStr, silent){
   const stamp = stampSrc ? new Date(stampSrc).toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'}) : null;
   if(after && after !== before){
     const v = state.venueIdx, r = state.raceIdx;
+    const notes = diffDataNote(state.data, fresh);
     state.data = fresh;
     state.venueIdx = Math.min(v, state.data.venues.length-1);
     const vv = state.data.venues[state.venueIdx];
@@ -1329,6 +1409,9 @@ async function refreshResultsStatic(dateStr, silent){
     const gen = state.data.generatedAt ? new Date(state.data.generatedAt).toLocaleString('ja-JP') : '-';
     const resUpd = state.data.resultsUpdatedAt ? ' ／ 結果更新: ' + new Date(state.data.resultsUpdatedAt).toLocaleTimeString('ja-JP') : '';
     $('metaLine').textContent = state.data.date + ' の開催 ' + state.data.venues.length + '場 ／ データ生成: ' + gen + resUpd + (state.data.note ? ' ／ ' + state.data.note : '');
+    // 自動更新でも黙って差し替えず、何が変わったかを通知行に出す
+    noteDataChange(notes.length ? notes : ['データが更新されました' + (stamp ? '（' + stamp + '時点）' : '')]);
+    renderUpdateLine();
     renderVenues(); renderRaces(); renderContent();
     buildTicker();
     setupLiveRefresh(dateStr);
