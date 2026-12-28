@@ -243,8 +243,9 @@ function evaluate(race, result) {
 // 前夜ミッドナイト2日目でコメント・並び未発表のまま生成された) を、
 // 定期の結果更新のたびに取り直す。生成側 fetch-results.mjs には既に
 // あったが表示側に無く、表示側の定期更新では補完されなかった。
-// 埋めるのは lineup フィールドだけ。予想・買い目は一切作り直さない
-// (表示側も fallback 記録のあるレースでは理屈版を後付け計算しない)。
+// ここで埋めるのは lineup フィールドだけ。続く後付け構築
+// (late-build-lib.mjs) が、並びがそろった未発走レースの欠けた
+// 厳選（目安2位）版・理屈版だけを追加する (本線は変更しない)。
 function parseLineGroups(html) {
   const i = html.indexOf('line_position');
   if (i < 0) return null;
