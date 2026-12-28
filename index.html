@@ -966,10 +966,9 @@ function versionGlowInfo(r){
   const winT = z.sanrentan ? normT(z.sanrentan.combo) : (Array.isArray(z.top3) ? normT(z.top3.join('-')) : null);
   const hitP = list => !!(winP && Array.isArray(list) && list.some(c => normP(c) === winP));
   const hitT = list => !!(winT && Array.isArray(list) && list.some(c => normT(c) === winT));
-  // ワイドは全版共通で表示される買い目 (理屈版は理屈版ワイド)。的中は
-  // ワイド自身の表示 (組の光・バッジ・結果一覧の印) に反映する。
-  // 厳選版のレースボタンの光・チップは厳選だけのまま分別する
-  // (2026-12-23 雅樹さん指摘「厳選のワイド的中してるのに反映されてない」)。
+  // ワイドは全版共通で表示される買い目 (理屈版は理屈版ワイド)。現行版・
+  // 理屈版はワイド自身の表示 (組の光・バッジ・結果一覧の印) に反映する。
+  // 厳選（目安2位）版は厳複・厳単の的中表示だけ (2026-12-29 雅樹さん指摘)。
   const wideHitOf = list => !!(Array.isArray(z.top3) && Array.isArray(list) &&
     list.some(c => String(c).split('-').every(n => z.top3.map(Number).includes(Number(n)))));
   const payP = (z.sanrenpuku && z.sanrenpuku.payout >= 10000);
@@ -987,14 +986,17 @@ function versionGlowInfo(r){
     const g2 = gensenMeyasu2Of(r);
     if(g2){
       const fuku = hitP(g2.fukuSets), tan = hitT(g2.tanOrders);
-      return { mode:'gensen2', any: fuku || tan, wide: wideHitOf(p.wide), manPuku: !!(payP && fuku), manTan: !!(payT && tan),
+      // ワイド的中も出さない: 厳選（目安2位）版の的中表示は厳複・厳単だけ
+      // (2026-12-29 雅樹さん指摘「厳選目安2位は厳複、厳単のみのはずです」)。
+      // ワイド欄・バッジ・印の形式は元のまま、判定だけ消す。
+      return { mode:'gensen2', any: fuku || tan, wide: false, manPuku: !!(payP && fuku), manTan: !!(payT && tan),
         man: !!((payP && fuku) || (payT && tan)), gFuku: fuku, gTan: tan,
         chips: (fuku ? '<span class="hit-chip chip-gensen">厳複</span>' : '') + (tan ? '<span class="hit-chip chip-tan">厳単</span>' : '') };
     }
     // 厳選（目安2位）版を表示できないレース (ミッドナイト等) でも本線の
     // バランス的中等で光らせない。形式は元のまま、判定だけ分別する
-    // (2026-12-28 雅樹さん指摘)。ワイドは共通表示のまま。
-    return { mode:'gensen2', unavailable:true, any:false, wide: wideHitOf(p.wide),
+    // (2026-12-28 雅樹さん指摘)。ワイド的中も出さない (2026-12-29指摘)。
+    return { mode:'gensen2', unavailable:true, any:false, wide: false,
       manPuku:false, manTan:false, man:false, gFuku:false, gTan:false, chips:'' };
   }
   if(pmMode === 'rikutsu'){
@@ -2008,7 +2010,7 @@ function allPlansMissed(race){
   const z = race && race.result;
   if(!z || !Array.isArray(z.top3) || z.top3.length !== 3) return false;
   const vg = versionGlowInfo(race);
-  if(vg && vg.mode === 'gensen2') return vg.unavailable ? false : !vg.gFuku;
+  if(vg && vg.mode === 'gensen2') return vg.unavailable ? false : !(vg.gFuku || vg.gTan);
   if(vg && vg.mode === 'rikutsu') return !(vg.tierPuku.teppan || vg.tierPuku.balance || vg.tierPuku.shoubu || vg.gFuku);
   const key = z.top3.map(Number).sort((a, b) => a - b).join('-');
   const norm = c => String(c).split('-').map(Number).sort((a, b) => a - b).join('-');
@@ -2305,7 +2307,7 @@ function renderContent(){
     if(p.sanrentan) html += '<div class="pred-box"><div class="k">三連単</div><div class="v">'+p.sanrentan.map(c=>wrapHit(greenCombo(c), !g2Shown && hitTan(c))).join(' ／ ')+'</div></div>';
     const rkWideInfo = pmMode === 'rikutsu' ? rikutsuPlansOf(r) : null;
     const dispWide = (rkWideInfo && rkWideInfo.wide && rkWideInfo.wide.length) ? rkWideInfo.wide : p.wide;
-    if(dispWide) html += '<div class="pred-box"><div class="k">ワイド'+(dispWide!==p.wide?'（理屈版）':'')+'</div><div class="v">'+dispWide.map(c=>wrapHit(greenCombo(c), hitWide(c))).join(' ／ ')+'</div></div>';
+    if(dispWide) html += '<div class="pred-box"><div class="k">ワイド'+(dispWide!==p.wide?'（理屈版）':'')+'</div><div class="v">'+dispWide.map(c=>wrapHit(greenCombo(c), !g2Shown && hitWide(c))).join(' ／ ')+'</div></div>';
     if(p.balance) html += '<div class="pred-box"><div class="k">均衡指数</div><div class="v">'+esc(p.balance)+'</div></div>';
     if(p.confidence) html += '<div class="pred-box"><div class="k">信頼度</div><div class="v">'+esc(p.confidence)+'</div></div>';
     html += '</div>';
@@ -3491,7 +3493,7 @@ function renderResultsPanel(){
       const wMarks = '<span class="res-group">ワイド</span>' + resMark('ワイド', vg ? !!vg.wide : null);
       let marksHtml;
       if(vg && vg.mode === 'gensen2'){
-        // 厳選（目安2位）版は厳選の厳複・厳単＋共通表示のワイド印
+        // 厳選（目安2位）版は厳選の厳複・厳単だけ (ワイド印は形式のみ・判定なし)
         marksHtml = gMarks + wMarks;
         if(gHits.some(h => h === true)) hitRaces++;
       } else {
