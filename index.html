@@ -1317,8 +1317,8 @@ async function load(dateStr, keepSelection, changeNote){
       }catch(_){ }
     }
     if(state.venueIdx >= state.data.venues.length) state.venueIdx = 0;
-    const gen = state.data.generatedAt ? new Date(state.data.generatedAt).toLocaleString('ja-JP') : '-';
-    const resUpd = state.data.resultsUpdatedAt ? ' ／ 結果更新: ' + new Date(state.data.resultsUpdatedAt).toLocaleTimeString('ja-JP') : '';
+    const gen = state.data.generatedAt ? new Date(state.data.generatedAt).toLocaleString('ja-JP', {timeZone:'Asia/Tokyo'}) : '-';
+    const resUpd = state.data.resultsUpdatedAt ? ' ／ 結果更新: ' + new Date(state.data.resultsUpdatedAt).toLocaleTimeString('ja-JP', {timeZone:'Asia/Tokyo'}) : '';
     $('metaLine').textContent = state.data.date + ' の開催 ' + state.data.venues.length + '場 ／ データ生成: ' + gen + resUpd + (state.data.note ? ' ／ ' + state.data.note : '');
     // 黙って差し替えない: 前に表示していたデータと比べて変わった点を通知する
     if(changeNote) noteDataChange([changeNote]);
@@ -1422,7 +1422,7 @@ async function refreshResultsStatic(dateStr, silent){
   fixVenueNames(fresh);
   const after = sig(fresh);
   const stampSrc = fresh ? (fresh.resultsUpdatedAt || fresh.generatedAt || null) : null;
-  const stamp = stampSrc ? new Date(stampSrc).toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'}) : null;
+  const stamp = stampSrc ? new Date(stampSrc).toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit', timeZone:'Asia/Tokyo'}) : null;
   if(after && after !== before){
     const v = state.venueIdx, r = state.raceIdx;
     const notes = diffDataNote(state.data, fresh);
@@ -1430,8 +1430,8 @@ async function refreshResultsStatic(dateStr, silent){
     state.venueIdx = Math.min(v, state.data.venues.length-1);
     const vv = state.data.venues[state.venueIdx];
     state.raceIdx = vv ? Math.min(r, vv.races.length-1) : 0;
-    const gen = state.data.generatedAt ? new Date(state.data.generatedAt).toLocaleString('ja-JP') : '-';
-    const resUpd = state.data.resultsUpdatedAt ? ' ／ 結果更新: ' + new Date(state.data.resultsUpdatedAt).toLocaleTimeString('ja-JP') : '';
+    const gen = state.data.generatedAt ? new Date(state.data.generatedAt).toLocaleString('ja-JP', {timeZone:'Asia/Tokyo'}) : '-';
+    const resUpd = state.data.resultsUpdatedAt ? ' ／ 結果更新: ' + new Date(state.data.resultsUpdatedAt).toLocaleTimeString('ja-JP', {timeZone:'Asia/Tokyo'}) : '';
     $('metaLine').textContent = state.data.date + ' の開催 ' + state.data.venues.length + '場 ／ データ生成: ' + gen + resUpd + (state.data.note ? ' ／ ' + state.data.note : '');
     // 自動更新でも黙って差し替えず、何が変わったかを通知行に出す
     noteDataChange(notes.length ? notes : ['データが更新されました' + (stamp ? '（' + stamp + '時点）' : '')]);
