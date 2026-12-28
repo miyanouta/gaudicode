@@ -927,6 +927,9 @@ function gensenHitInfo(r){
         fuku: g2.fukuSets.some(o => norm2(o).slice().sort((a,b)=>a-b).join('-') === z.top3.map(Number).slice().sort((a,b)=>a-b).join('-'))
       };
     }
+    // 厳選（目安2位）版を表示できないレースでも、本線厳選の判定に落とさない
+    // (2026-12-28 雅樹さん指摘「的中表示が厳選目安2位のときの的中」)
+    return null;
   }
   if(pmMode === 'rikutsu'){ const rkG = rikutsuGensenOf(r); if(rkG) orders = rkG.orders; }
   if(!orders){ const t = gensenTanOrdersOf(p); if(t) orders = t[gensenTanMode] || t.hit; }
@@ -986,6 +989,11 @@ function versionGlowInfo(r){
         man: !!((payP && fuku) || (payT && tan)), gFuku: fuku, gTan: tan,
         chips: (fuku ? '<span class="hit-chip chip-gensen">厳複</span>' : '') + (tan ? '<span class="hit-chip chip-tan">厳単</span>' : '') };
     }
+    // 厳選（目安2位）版を表示できないレース (ミッドナイト等) でも本線の
+    // バランス的中等で光らせない。形式は元のまま、判定だけ分別する
+    // (2026-12-28 雅樹さん指摘)。ワイドは共通表示のまま。
+    return { mode:'gensen2', unavailable:true, any:false, wide: wideHitOf(p.wide),
+      manPuku:false, manTan:false, man:false, gFuku:false, gTan:false, chips:'' };
   }
   if(pmMode === 'rikutsu'){
     const rk = rikutsuPlansOf(r);
@@ -1026,7 +1034,8 @@ function versionGlowInfo(r){
     tierPuku: tp, tierTan: tt, gFuku, gTan, chips: tierChips(tp, tt, gFuku, gTan) };
 }
 // 厳選（目安2位）版を表示できているレースか (厳選以外の光を消す判定用)
-function gensen2Shown(r){ return pmMode === 'gensen2' && !!gensenMeyasu2Of(r); }
+// 厳選（目安2位）版表示中か。表示できないレースでも厳選以外の買い目を光らせない
+function gensen2Shown(r){ return pmMode === 'gensen2'; }
 
 // 「今日」は閲覧端末のローカル日付ではなく常に日本時間 (Asia/Tokyo) で判定する。
 // 海外・UTC環境でも初期表示・「今日」ボタン・結果自動取込が日本の開催日と一致する。
@@ -1997,7 +2006,7 @@ function allPlansMissed(race){
   const z = race && race.result;
   if(!z || !Array.isArray(z.top3) || z.top3.length !== 3) return false;
   const vg = versionGlowInfo(race);
-  if(vg && vg.mode === 'gensen2') return !vg.gFuku;
+  if(vg && vg.mode === 'gensen2') return vg.unavailable ? false : !vg.gFuku;
   if(vg && vg.mode === 'rikutsu') return !(vg.tierPuku.teppan || vg.tierPuku.balance || vg.tierPuku.shoubu || vg.gFuku);
   const key = z.top3.map(Number).sort((a, b) => a - b).join('-');
   const norm = c => String(c).split('-').map(Number).sort((a, b) => a - b).join('-');
@@ -2356,8 +2365,8 @@ function renderContent(){
         });
       }
       html += tiers.map(([k])=>
-        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(useRK?'（理屈版）':'')+(k===recK?'<span class="rec-tag">⭐ 複おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+dispPlans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), hitPuku(c)); }).join(' ／ ')+'</div>' + (useRK && r.result && winPukuKey ? '<div class="pm-hit">' + (dispPlans[k].map(normC).includes(winPukuKey) ? '理屈版：的中 🎯' + (r.result.sanrenpuku && r.result.sanrenpuku.payout ? '（払戻 ¥' + r.result.sanrenpuku.payout.toLocaleString() + '）' : '') : '理屈版：不的中') + '</div>' : '') +
-        (dispPlansTan && dispPlansTan[k] ? '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">三連単'+(useRK?'（理屈版）':'')+(k===recKTan?'<span class="rec-tag">⭐ 単おすすめ</span>':'')+'</div><div class="combos" style="font-size:15px">'+dispPlansTan[k].map(c=>wrapHit(greenCombo(c), hitTan(c))).join(' ／ ')+'</div>' : '') +
+        '<div class="plan-panel'+(k===defaultTier?' active':'')+(k===recK?' rec-panel':'')+'" data-plan="'+k+'"><div class="k" style="font-size:12px;color:var(--sub);margin-bottom:4px">三連複'+(useRK?'（理屈版）':'')+(k===recK?'<span class="rec-tag">⭐ 複おすすめ</span>':'')+'</div>' + (avgText[k] ? '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">'+avgText[k]+'</div>' : '') + '<div class="combos">'+dispPlans[k].map(c=>{ const o = r.odds && r.odds[c.split('-').map(Number).sort((a,b)=>a-b).join('-')]; return wrapHit(greenCombo(c) + (o ? '<span class="odds">' + o.toFixed(1) + '倍</span>' : ''), !g2Shown && hitPuku(c)); }).join(' ／ ')+'</div>' + (useRK && r.result && winPukuKey ? '<div class="pm-hit">' + (dispPlans[k].map(normC).includes(winPukuKey) ? '理屈版：的中 🎯' + (r.result.sanrenpuku && r.result.sanrenpuku.payout ? '（払戻 ¥' + r.result.sanrenpuku.payout.toLocaleString() + '）' : '') : '理屈版：不的中') + '</div>' : '') +
+        (dispPlansTan && dispPlansTan[k] ? '<div class="k" style="font-size:12px;color:var(--sub);margin:8px 0 4px">三連単'+(useRK?'（理屈版）':'')+(k===recKTan?'<span class="rec-tag">⭐ 単おすすめ</span>':'')+'</div><div class="combos" style="font-size:15px">'+dispPlansTan[k].map(c=>wrapHit(greenCombo(c), !g2Shown && hitTan(c))).join(' ／ ')+'</div>' : '') +
         (k==='shoubu' && dispSplit ? '<div class="rec-chip rec-buy">判定：複 '+esc(dispSplit.puku.label)+'（'+esc(dispSplit.puku.reason)+'）／単 '+esc(dispSplit.tan.label)+'（'+esc(dispSplit.tan.reason)+'）</div>' : '') +
         (k==='shoubu' && p.ana ? '<div class="ana">穴候補: '+p.ana.num+'番 '+esc(p.ana.name)+'（'+esc(p.ana.reason)+'）</div>' : '') +
         '</div>').join('');
@@ -2460,9 +2469,9 @@ function renderContent(){
           if(!gsD) gsOrders = gsSets.flatMap(s=>permsOf(s));
         }
         if(gsSets && gsSets.length >= (gsTanOrders ? 1 : 2) && gsOrders){
-          const tanHit = gsOrders.some(o=>hitTan(o));
+          const tanHit = !g2Shown && gsOrders.some(o=>hitTan(o));
           const karameFukuSets = gensenFukuCurrentOf(r, gsRK ? 'rikutsu' : 'main');
-          const fukuHit = karameFukuSets ? karameFukuSets.some(s=>hitPuku(s)) : gsSets.some(s=>hitPuku(s));
+          const fukuHit = !g2Shown && (karameFukuSets ? karameFukuSets.some(s=>hitPuku(s)) : gsSets.some(s=>hitPuku(s)));
           html += '<div class="gensen-box' + ((fukuHit || tanHit) ? ' hit' : '') + '">' +
             '<div class="gensen-title">✦ 厳選セット' + (gsRK ? '（理屈版）' : '') + (r.result ? ' <span class="hit-badge' + (fukuHit ? ' hit' : '') + '">' + (fukuHit ? '🎯 ' : '') + '厳複' + (fukuHit ? '的中' : '') + '</span> <span class="hit-badge' + (tanHit ? ' hit hb-tan' : '') + '">' + (tanHit ? '🎯 ' : '') + '厳単' + (tanHit ? '的中' : '') + '</span>' : '') + '</div>' +
             ((!gsRK && p.t10Exclude && p.t10Exclude.applied) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">変更通知：2026-12-17の未発走レースから、厳選セット三連単・的中重視は、展開シミュレーション目安最高パターンのゴール1・2着のどちらも含まない順列を省き、条件を満たす候補で同点数（12点）補充する形に変えました（過去検証787レースで的中33.3%→33.8%・回収69.9%→75.2%）。発走済み・過去日、回収重視、厳選三連複、推奨、他段は従来どおりです。</div>' : '') +
@@ -2478,9 +2487,9 @@ function renderContent(){
               '<button type="button" class="' + (gensenTanMode === 'hit' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'hit') + '" onclick="setGensenTanMode(\'hit\')">的中重視</button>' +
               '<button type="button" class="' + (gensenTanMode === 'rec' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'rec') + '" onclick="setGensenTanMode(\'rec\')">回収重視</button></span></div>' : '') +
             (gsComputed ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">このレースの三連単・勝負は本命頭フォーメーションで作られているため、厳選セットの並びを併記します。</div>' : '') +
-            gsSets.map((s,i)=>{ const o = (r.odds && validOdds(r.odds[s])) ? r.odds[s].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(s); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + (gsLabels[i] || '追加') + '</span><span class="set">' + greenCombo(s) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+            gsSets.map((s,i)=>{ const o = (r.odds && validOdds(r.odds[s])) ? r.odds[s].toFixed(1) + '倍' : 'オッズ無し'; const hit = !g2Shown && hitPuku(s); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + (gsLabels[i] || '追加') + '</span><span class="set">' + greenCombo(s) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
             '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">厳選セットの並び（三連単）</div>' +
-            '<div class="combos" style="font-size:15px">' + gsOrders.map(o=>wrapHit(greenCombo(o), hitTan(o))).join(' ／ ') + '</div>' +
+            '<div class="combos" style="font-size:15px">' + gsOrders.map(o=>wrapHit(greenCombo(o), !g2Shown && hitTan(o))).join(' ／ ') + '</div>' +
             '</div>';
         }
         // 厳選・三連複（4点）。2026-12-02 採用 V0 = 方式Dプール4セットそのまま（凍結11/09–12/01で的中49.2%/回収72.6%）。
@@ -2498,10 +2507,10 @@ function renderContent(){
             ? rkFukuSets.map(key=>({ key: normC(key), portion: stylePersonalityOf(r, 'rikutsuFuku') ? 'styleNige' : 'pairAxis' }))
             : (mainFukuSrc ? mainFukuSrc.filter(s=>s && typeof s.key === 'string').map(s=>({ key: normC(s.key), portion: (patternGuaranteeOf(r, 'mainFuku') && Array.isArray(patternGuaranteeOf(r, 'mainFuku').added) && patternGuaranteeOf(r, 'mainFuku').added.includes(normC(s.key))) ? 'patternTop' : (s.portion === 'karame' && stylePersonalityOf(r, 'mainFuku')) ? 'styleSashi' : s.portion })) : []);
           if(fuku4.length){
-            const fuku4Hit = fuku4.some(s=>hitPuku(s.key));
+            const fuku4Hit = !g2Shown && fuku4.some(s=>hitPuku(s.key));
             html += '<div class="gensen-box' + (fuku4Hit ? ' hit' : '') + '">' +
               '<div class="gensen-title">✦ 厳選・三連複（4点）' + (rkFukuSets ? '（理屈版）' : '') + (fuku4Hit ? ' <span class="hit-badge hit">🎯 的中</span>' : '') + '</div>' +
-              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : s.portion === 'outside' ? 'プール外最安' : s.portion === 'market' ? '市場最安' : s.portion === 'karame' ? '単組上位' : s.portion === 'pairAxis' ? '対軸' : s.portion === 'styleSashi' ? '差し度' : s.portion === 'styleNige' ? '逃寄せ' : s.portion === 'patternTop' ? 'パターン組' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = !g2Shown && hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : s.portion === 'outside' ? 'プール外最安' : s.portion === 'market' ? '市場最安' : s.portion === 'karame' ? '単組上位' : s.portion === 'pairAxis' ? '対軸' : s.portion === 'styleSashi' ? '差し度' : s.portion === 'styleNige' ? '逃寄せ' : s.portion === 'patternTop' ? 'パターン組' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
               '</div>';
           }
         }
@@ -3408,6 +3417,7 @@ function resGensenHits(r, wk){
       return { fuku: resPlanHit(g2.fukuSets, wk.puku, resNormPuku),
         tan: resPlanHit(g2.tanOrders, wk.tan, resNormTan) };
     }
+    return null; // 厳選版表示中は本線厳選の印に落とさない
   }
   if(typeof pmMode !== 'undefined' && pmMode === 'rikutsu' && typeof rikutsuGensenOf === 'function'){
     const rkG = rikutsuGensenOf(r);
