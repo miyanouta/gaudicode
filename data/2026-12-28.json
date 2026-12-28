@@ -71977,13 +71977,77 @@
             "pmTan": {
               "applied": true
             },
-            "plansRikutsu": null,
-            "plansTanRikutsu": null,
-            "wideRikutsu": null,
+            "plansRikutsu": {
+              "teppan": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "balance": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-5",
+                "1-2-6",
+                "2-4-6",
+                "1-3-4",
+                "2-3-4",
+                "1-4-5"
+              ],
+              "shoubu": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-5",
+                "1-2-6",
+                "2-4-6",
+                "2-3-6",
+                "3-4-5",
+                "2-5-6",
+                "3-4-6",
+                "1-3-4",
+                "2-3-4",
+                "1-4-5"
+              ]
+            },
+            "plansTanRikutsu": {
+              "teppan": [
+                "1→2→4",
+                "1→2→3",
+                "1→4→3",
+                "1→3→4"
+              ],
+              "balance": [
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "1→4→2",
+                "1→2→5",
+                "2→1→3",
+                "1→4→3",
+                "1→3→4"
+              ],
+              "shoubu": [
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "1→4→2",
+                "1→2→5",
+                "2→1→3",
+                "1→3→2",
+                "2→1→5",
+                "1→5→2",
+                "4→1→2",
+                "1→4→3",
+                "1→3→4"
+              ]
+            },
+            "wideRikutsu": [
+              "1-2",
+              "1-4"
+            ],
             "rikutsu": {
-              "applied": false,
-              "form": "rikutsu-3types",
-              "fallback": "sim-unavailable"
+              "applied": true,
+              "form": "rikutsu-3types"
             },
             "widePl": {
               "applied": true,
@@ -72247,11 +72311,29 @@
                 ]
               }
             },
-            "gensenTanRikutsu": null,
+            "gensenTanRikutsu": [
+              "1→2→4",
+              "1→2→3",
+              "2→1→4",
+              "1→4→2",
+              "1→2→5",
+              "2→1→3",
+              "1→3→2",
+              "2→1→5",
+              "1→5→2",
+              "1→2→6",
+              "1→4→3",
+              "1→3→4"
+            ],
             "rikutsuGensen": {
-              "applied": false,
+              "applied": true,
               "form": "mid12+bothPos-swap2",
-              "fallback": "sim-unavailable"
+              "removed": [
+                "1→6→2"
+              ],
+              "added": [
+                "1→2→7"
+              ]
             },
             "shadowT10ExcludeOld": null,
             "t10Exclude": {
@@ -72260,18 +72342,54 @@
               "fallback": "sim-unavailable",
               "from": "2026-12-17"
             },
-            "shadowRikutsuGensenOld": null,
+            "shadowRikutsuGensenOld": [
+              "1→2→4",
+              "1→2→3",
+              "2→1→4",
+              "1→4→2",
+              "1→2→5",
+              "2→1→3",
+              "1→3→2",
+              "2→1→5",
+              "1→5→2",
+              "1→2→6",
+              "1→2→7",
+              "2→1→6"
+            ],
             "rikutsuGensenExclude": {
-              "applied": false,
+              "applied": true,
               "form": "bestgoal-any-exclude-refill",
-              "fallback": "rikutsu-gensen-unavailable",
+              "removed": [],
+              "added": [],
               "from": "2026-12-17"
             },
-            "shadowRikutsuGensenEOrderOld": null,
+            "shadowRikutsuGensenEOrderOld": [
+              "1→2→4",
+              "1→2→3",
+              "2→1→4",
+              "1→4→2",
+              "1→2→5",
+              "2→1→3",
+              "1→3→2",
+              "2→1→5",
+              "1→5→2",
+              "1→2→6",
+              "1→2→7",
+              "2→1→6"
+            ],
             "rikutsuGensenEOrder": {
-              "applied": false,
+              "applied": true,
               "form": "e-order-exclude-refill",
-              "fallback": "rikutsu-gensen-unavailable",
+              "removed": [
+                "1→2→5",
+                "2→1→5",
+                "1→2→7"
+              ],
+              "added": [
+                "4→1→2",
+                "2→4→1",
+                "3→1→2"
+              ],
               "from": "2026-12-17"
             },
             "shadowT10SimPairPosOld": null,
@@ -72281,18 +72399,46 @@
               "fallback": "sim-unavailable",
               "from": "2026-12-17"
             },
-            "shadowRikutsuGensenSimOld": null,
+            "shadowRikutsuGensenSimOld": [
+              "1→2→4",
+              "1→2→3",
+              "2→1→4",
+              "1→4→2",
+              "2→1→3",
+              "1→3→2",
+              "1→5→2",
+              "1→2→6",
+              "2→1→6",
+              "4→1→2",
+              "2→4→1",
+              "3→1→2"
+            ],
             "rikutsuGensenSim": {
-              "applied": false,
+              "applied": true,
               "form": "pre-eorder+goalfin2-swap",
-              "fallback": "rikutsu-gensen-unavailable",
+              "removed": [],
+              "added": [],
               "from": "2026-12-17"
             },
-            "shadowRikutsuGensenABasisOld": null,
+            "shadowRikutsuGensenABasisOld": [
+              "1→2→4",
+              "1→2→3",
+              "2→1→4",
+              "1→4→2",
+              "1→2→5",
+              "2→1→3",
+              "1→3→2",
+              "2→1→5",
+              "1→5→2",
+              "1→2→6",
+              "1→2→7",
+              "2→1→6"
+            ],
             "rikutsuGensenABasis": {
-              "applied": false,
+              "applied": true,
               "form": "a-pairPos2-swap",
-              "fallback": "rikutsu-gensen-unavailable",
+              "removed": [],
+              "added": [],
               "from": "2026-12-18"
             },
             "shadowT10Add3Old": null,
@@ -72310,10 +72456,61 @@
               "from": "2026-12-21"
             },
             "gensenMeyasu2": {
-              "applied": false,
+              "applied": true,
               "form": "meyasu2-fin-condalloc+fuku4",
-              "fallback": "sim-unavailable",
-              "from": "2026-12-19"
+              "pattern": "B",
+              "pair": [
+                2,
+                6
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "1→4→2",
+                "1→2→5",
+                "2→1→3",
+                "1→3→2",
+                "2→1→5",
+                "1→5→2",
+                "1→2→6",
+                "1→4→3",
+                "1→3→4"
+              ],
+              "shadowTanOrders": [
+                "2→6→1",
+                "6→2→1",
+                "2→6→4",
+                "2→6→3",
+                "1→2→6",
+                "2→1→6",
+                "1→6→2",
+                "6→1→2",
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "1→2→5"
+              ],
+              "alloc": [
+                3,
+                4,
+                5
+              ],
+              "pctDiff": 19,
+              "from": "2026-12-19",
+              "nineCar": {
+                "applied": false,
+                "form": "meyasu2-9car-goal1-pairPos4-swap",
+                "reason": "not-9car",
+                "from": "2026-12-23"
+              },
+              "shadowNineCarOldTanOrders": null
             },
             "gensenFukuKarame": {
               "applied": true,
@@ -72336,15 +72533,34 @@
                 ]
               },
               "meyasu2": {
-                "applied": false,
+                "applied": true,
                 "form": "tan-sets-pl-top4",
-                "fallback": "gensen-meyasu2-unavailable",
-                "shadowFukuSets": null
+                "fukuSets": [
+                  "1-2-4",
+                  "1-2-3",
+                  "1-2-5",
+                  "1-2-6"
+                ],
+                "shadowFukuSets": [
+                  "1-2-4",
+                  "1-2-3",
+                  "1-2-5",
+                  "1-2-6"
+                ]
               },
               "rikutsu": {
-                "applied": false,
+                "applied": true,
                 "form": "pair-axis-r1r2",
-                "fallback": "rikutsu-gensen-unavailable",
+                "axis": [
+                  1,
+                  2
+                ],
+                "fukuSets": [
+                  "1-2-4",
+                  "1-2-3",
+                  "1-2-5",
+                  "1-2-6"
+                ],
                 "shadowFukuSets": [
                   "1-2-4",
                   "1-2-3",
@@ -72374,10 +72590,24 @@
                 ]
               },
               "rikutsuFuku": {
-                "applied": false,
+                "applied": true,
                 "form": "style-nige-boost-beta0.20-fuku4",
-                "fallback": "rikutsu-gensen-unavailable",
-                "shadowFukuSets": null
+                "axis": [
+                  1,
+                  2
+                ],
+                "fukuSets": [
+                  "1-2-4",
+                  "1-2-5",
+                  "1-2-3",
+                  "1-2-6"
+                ],
+                "shadowFukuSets": [
+                  "1-2-4",
+                  "1-2-3",
+                  "1-2-5",
+                  "1-2-6"
+                ]
               },
               "mainTan": {
                 "applied": true,
@@ -72405,14 +72635,46 @@
               }
             },
             "patternGuarantee": {
-              "applied": false,
+              "applied": true,
               "form": "pattern-set-guarantee-2forms",
               "from": "2026-12-28",
               "meyasu2Tan": {
-                "applied": false,
+                "applied": true,
                 "form": "pattern-top-best-perm-swap1",
-                "fallback": "sim-unavailable",
-                "shadowTanOrders": null
+                "tanOrders": [
+                  "2→6→1",
+                  "6→2→1",
+                  "1→2→6",
+                  "2→1→6",
+                  "1→6→2",
+                  "6→1→2",
+                  "1→2→4",
+                  "1→2→3",
+                  "2→1→4",
+                  "1→2→5",
+                  "2→1→3",
+                  "1→4→3"
+                ],
+                "removed": [
+                  "2→6→4"
+                ],
+                "added": [
+                  "1→4→3"
+                ],
+                "shadowTanOrders": [
+                  "2→6→1",
+                  "6→2→1",
+                  "2→6→4",
+                  "1→2→6",
+                  "2→1→6",
+                  "1→6→2",
+                  "6→1→2",
+                  "1→2→4",
+                  "1→2→3",
+                  "2→1→4",
+                  "1→2→5",
+                  "2→1→3"
+                ]
               },
               "mainFuku": {
                 "applied": false,
@@ -72427,32 +72689,114 @@
               }
             },
             "thinReturn": {
-              "applied": false,
+              "applied": true,
               "form": "thin-return-2forms",
               "from": "2026-12-28",
               "rikutsuTan": {
-                "applied": false,
+                "applied": true,
                 "form": "lowpat-thin-lowsup-swap2",
-                "fallback": "sim-unavailable",
-                "shadowTanOrders": null
+                "tanOrders": [
+                  "1→2→4",
+                  "1→2→3",
+                  "2→1→4",
+                  "1→4→2",
+                  "1→2→5",
+                  "2→1→3",
+                  "1→3→2",
+                  "2→1→5",
+                  "1→5→2",
+                  "1→2→6",
+                  "1→4→3",
+                  "1→3→4"
+                ],
+                "removed": [
+                  "2→1→6",
+                  "1→2→7"
+                ],
+                "added": [
+                  "1→4→3",
+                  "1→3→4"
+                ],
+                "shadowTanOrders": [
+                  "1→2→4",
+                  "1→2→3",
+                  "2→1→4",
+                  "1→4→2",
+                  "1→2→5",
+                  "2→1→3",
+                  "1→3→2",
+                  "2→1→5",
+                  "1→5→2",
+                  "1→2→6",
+                  "1→2→7",
+                  "2→1→6"
+                ]
               },
               "meyasu2Fuku": {
                 "applied": false,
                 "form": "top2ge60-lowpat-top-lowsup-swap1",
-                "fallback": "sim-unavailable",
-                "shadowFukuSets": null,
-                "top2": null
+                "fallback": "top2-lt60",
+                "shadowFukuSets": [
+                  "1-2-4",
+                  "1-2-3",
+                  "1-2-5",
+                  "1-2-6"
+                ],
+                "top2": 57
               }
             },
             "finalDaySwitch": {
-              "applied": false,
+              "applied": true,
               "form": "final-day-meyasu2-to-rikutsu-tan",
               "from": "2026-12-28",
               "isFinalDay": true,
               "meetingDay": 2,
               "determination": "next-day-racecard:2026-12-29:venue-absent",
-              "shadowTanOrders": null,
-              "fallback": "gensen-meyasu2-unavailable"
+              "shadowTanOrders": [
+                "2→6→1",
+                "6→2→1",
+                "1→2→6",
+                "2→1→6",
+                "1→6→2",
+                "6→1→2",
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "1→2→5",
+                "2→1→3",
+                "1→4→3"
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "1→4→2",
+                "1→2→5",
+                "2→1→3",
+                "1→3→2",
+                "2→1→5",
+                "1→5→2",
+                "1→2→6",
+                "1→4→3",
+                "1→3→4"
+              ]
+            },
+            "gensenFukuRikutsu": [
+              "1-2-4",
+              "1-2-5",
+              "1-2-3",
+              "1-2-6"
+            ],
+            "lateBuild": {
+              "applied": true,
+              "form": "lineup-late-build",
+              "label": "並び取得後に構築",
+              "at": "2026-12-28T14:24:05.498Z",
+              "versions": [
+                "rikutsu",
+                "gensenMeyasu2"
+              ],
+              "from": "2026-12-28"
             }
           },
           "odds": {

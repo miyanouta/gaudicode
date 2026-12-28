@@ -17,6 +17,7 @@ import { JSDOM } from 'jsdom';
 import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyFinalDaySwitch } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
+import { applyLateBuildMissingVersions } from './late-build-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -376,6 +377,25 @@ async function main() {
 
   // 並びの補完 (表示専用・予想は変更しない)
   try { await backfillLineup(data, dateStr, venueFilter); } catch { /* 並び補完失敗で結果取得は止めない */ }
+
+  // 並び取得後の後付け構築 (2026-12-28 ユーザー指示「拾えますよね？」):
+  // 朝生成時に並び未公開で厳選（目安2位）版・理屈版が
+  // sim-unavailable だった未発走レースは、並び補完後に欠けた版だけを
+  // 構築して追加する (本線の公開済み買い目は変更しない。記録は
+  // prediction.lateBuild、表示ラベル「並び取得後に構築」)。
+  // 発走済み・結果入り・過去日は触らない。
+  if (dateStr >= '2026-12-28' && dateStr === jstToday()) {
+    for (const v of data.venues) for (const r of v.races) {
+      if (venueFilter && v.id !== venueFilter) continue;
+      if (!r.prediction || r.result || raceStarted(r)) continue;
+      try {
+        const built = applyLateBuildMissingVersions(r, dateStr);
+        if (built.length) console.log(`[並び取得後に構築] ${v.id} ${r.no}R: ${built.join(', ')}`);
+      } catch (e) {
+        console.log(`[並び取得後に構築] ${v.id} ${r.no}R 失敗 (次回更新で再試行): ${e.message || e}`);
+      }
+    }
+  }
 
   // 出走取消の把握 (発走前チェック、表示専用・予想は変更しない)
   try { await checkScratched(data, dateStr, venueFilter); } catch { /* 取消チェック失敗で結果取得は止めない */ }
