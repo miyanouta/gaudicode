@@ -1535,13 +1535,17 @@ function buildTicker(){
     tk.style.display = '';
     return;
   }
-  const recText = d ? tickerRecommendHitText(d) : '';
+  // 理屈版表示中は理屈の的中率だけを流す (本線の推奨・鉄板/バランス/
+  // 勝負率は流さない。2026-12-28 雅樹さん指摘で分別)。
+  const recText = (d && pmMode === 'current') ? tickerRecommendHitText(d) : '';
   if(!fin.length && !recText){ tk.style.display = 'none'; inner.innerHTML = ''; return; }
   const parts = [];
   if(recText) parts.push(recText);
   if(fin.length){
     const rate = (key) => Math.round(fin.filter(x => (x.r.result.hits || {})[key]).length / fin.length * 100);
-    let text = '📊 ' + (d.date === todayStrJST() ? '本日' : d.date) + 'の的中率（終了' + fin.length + 'R） 三連複：鉄板' + rate('teppan') + '%・バランス' + rate('balance') + '%・勝負' + rate('shoubu') + '% ／ 三連単：鉄板' + rate('tanTeppan') + '%・バランス' + rate('tanBalance') + '%・勝負' + rate('tanShoubu') + '%';
+    let text = pmMode === 'rikutsu'
+      ? '🧪 理屈版の的中率（終了' + fin.length + 'R）'
+      : '📊 ' + (d.date === todayStrJST() ? '本日' : d.date) + 'の的中率（終了' + fin.length + 'R） 三連複：鉄板' + rate('teppan') + '%・バランス' + rate('balance') + '%・勝負' + rate('shoubu') + '% ／ 三連単：鉄板' + rate('tanTeppan') + '%・バランス' + rate('tanBalance') + '%・勝負' + rate('tanShoubu') + '%';
     // 厳選セットの的中件数 (三連単・勝負が厳選セットの全順序で構成されているレースが対象。組=三連複、並び=三連単)
     {
       const normS = (s) => String(s || '').split('-').map(Number).sort((a, b) => a - b).join('-');
@@ -1582,9 +1586,9 @@ function buildTicker(){
         const cd = String((r.result.sanrentan || {}).combo || '');
         if(cd && p.plansTan.shoubu.some(o => String(o).replace(/→/g, '-') === cd)) gT++;
       }
-      if(gN) text += '　　✦ 厳選セット的中：三連複' + gF + '件・三連単' + gT + '件（対象' + gN + 'R）';
+      if(gN) text += '　　✦ ' + (pmMode === 'rikutsu' ? '理屈版厳選セット的中' : '厳選セット的中') + '：三連複' + gF + '件・三連単' + gT + '件（対象' + gN + 'R）';
     }
-    // 理屈版表示中は理屈版三連複の的中率も併記する (現行の的中率とは別計算)
+    // 理屈版表示中は理屈版三連複の的中率だけを流す
     if(pmMode === 'rikutsu'){
       const rkRate = (tier) => {
         let n = 0, hit = 0;
@@ -1693,8 +1697,12 @@ function renderRaces(){
     const manHit = !!(vg && vg.man);
     b.className = 'race' + (i===state.raceIdx?' active':'') + (r.status!=='ready'?' pending':'') + (r.result?(anyHit?' hit':' miss'):'') + (manHit?' man':'') + (i===lv.nextIdx?' next':'');
     const chips = vg ? vg.chips : '';
-    const rk = recTierKey(r.prediction, r);
-    const rkT = recTierKeyTan(r.prediction, r);
+    // 推奨マーク (⭐複バ単勝等) は現行版の段の表示。厳選（目安2位）版は
+    // 厳複・厳単だけ、理屈版は理屈の判定だけにするため出さない
+    // (2026-12-28 雅樹さん指摘「厳選は厳選だけのはずですがバランス的中
+    // とかになってる」)。
+    const rk = pmMode === 'current' ? recTierKey(r.prediction, r) : null;
+    const rkT = pmMode === 'current' ? recTierKeyTan(r.prediction, r) : null;
     const recMark = rk ? '<span class="rec-mark">⭐複' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rk] + (rkT ? '単' + ({teppan:'鉄', balance:'バ', shoubu:'勝'})[rkT] : '') + '</span>' : '';
     const scr = scratchedOf(r);
     b.innerHTML = r.no + 'R' + (manHit?'💴':'') + chips + (scr.length? '<span class="scratch-chip">欠車' + scr.map(s=>s.num).join('・') + '</span>' : '') + recMark + (r.startTime? '<span class="rt">'+r.startTime+'</span>' : '');
@@ -2172,7 +2180,7 @@ function renderContent(){
   }
   const ctip = classTierTip(r);
   if(ctip) html += '<div><span class="class-chip">🏷 ' + ctip + '</span></div>';
-  if(finMapOf(r)) html += '<div class="missed-banner">全プラン不的中 ― 実際に来た展開は緑色（着順バッジ付き）で示しています</div>';
+  if(finMapOf(r)) html += '<div class="missed-banner">' + (pmMode === 'gensen2' ? '厳複不的中' : pmMode === 'rikutsu' ? '理屈版不的中' : '全プラン不的中') + ' ― 実際に来た展開は緑色（着順バッジ付き）で示しています</div>';
   const ymd = (state.data.date || '').replace(/-/g, '');
   let vid = '';
   const lu = liveUrl(v);
@@ -2183,9 +2191,13 @@ function renderContent(){
   const dispRec = dispSplit ? dispSplit.puku : null;
   const recK = dispRec ? recTierKey(r.prediction, r) : null;
   const recKTan = dispSplit ? recTierKeyTan(r.prediction, r) : null;
-  if(recK) vid += '<span class="osusume-chip">⭐ おすすめ：複 ' + ({teppan:'鉄板', balance:'バランス', shoubu:'勝負'})[recK] + (recKTan ? '／単 ' + ({teppan:'鉄板', balance:'バランス', shoubu:'勝負'})[recKTan] : '') + '</span>';
-  else if(dispRec) vid += '<span class="osusume-chip">⭐ ' + esc(dispRec.label) + '</span>';
-  else vid += '<span class="osusume-none">推奨なし</span>';
+  // おすすめ (現行版の段) は現行版だけ。厳選版は厳複・厳単だけ、
+  // 理屈版は理屈の判定だけにする (2026-12-28 雅樹さん指摘)。
+  if(pmMode === 'current'){
+    if(recK) vid += '<span class="osusume-chip">⭐ おすすめ：複 ' + ({teppan:'鉄板', balance:'バランス', shoubu:'勝負'})[recK] + (recKTan ? '／単 ' + ({teppan:'鉄板', balance:'バランス', shoubu:'勝負'})[recKTan] : '') + '</span>';
+    else if(dispRec) vid += '<span class="osusume-chip">⭐ ' + esc(dispRec.label) + '</span>';
+    else vid += '<span class="osusume-none">推奨なし</span>';
+  }
   if(vid) html += '<div class="vid-row">' + vid + '</div>';
   updateHeaderLive();
 
@@ -2204,17 +2216,24 @@ function renderContent(){
       const hb = (label,hit,cls)=>'<span class="hit-badge'+(hit?' hit'+(cls?' '+cls:''):'')+'">'+label+(hit?' 的中':'')+'</span>';
       const gh = gensenHitInfo(r);
       const vg = versionGlowInfo(r);
-      if(vg && vg.mode === 'gensen2'){
-        // 厳選（目安2位）版は厳選の厳複・厳単だけを光らせる
-        html += '<div style="margin-top:8px">' + (gh ? hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') : '') + hb('ワイド', vg.wide) + '</div>';
-      } else if(vg && vg.mode === 'rikutsu'){
-        html += '<div style="margin-top:8px">' +
-          hb('三連複・鉄板', vg.tierPuku.teppan, 'hb-tep') +
-          hb('三連複・バランス', vg.tierPuku.balance) +
-          hb('三連複・勝負', vg.tierPuku.shoubu, 'hb-sho') +
-          hb('三連単・バランス', vg.tierTan.balance, 'hb-tan') +
-          hb('三連単・勝負', vg.tierTan.shoubu, 'hb-tan') +
-          (gh ? hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') : '') + hb('ワイド', vg.wide) +
+      if(pmMode === 'gensen2'){
+        // 厳選（目安2位）版は厳選の厳複・厳単だけ。厳選を表示できない
+        // レースでも本線のバランス的中等のバッジは出さない
+        // (2026-12-28 雅樹さん指摘「厳選は厳選だけのはずですが
+        // バランス的中とかになってる」)。
+        const g2ok = vg && vg.mode === 'gensen2';
+        html += '<div style="margin-top:8px">' + (g2ok && gh ? hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') : '') + (vg ? hb('ワイド', vg.wide) : '') + '</div>';
+      } else if(pmMode === 'rikutsu'){
+        // 理屈版は理屈の判定だけ (段名に理屈版と付けて本線と分別)。
+        // 理屈版を表示できないレースでも本線バッジは出さない。
+        const rkOk = vg && vg.mode === 'rikutsu';
+        html += '<div style="margin-top:8px">' + (rkOk ?
+          hb('理屈版・三連複・鉄板', vg.tierPuku.teppan, 'hb-tep') +
+          hb('理屈版・三連複・バランス', vg.tierPuku.balance) +
+          hb('理屈版・三連複・勝負', vg.tierPuku.shoubu, 'hb-sho') +
+          hb('理屈版・三連単・バランス', vg.tierTan.balance, 'hb-tan') +
+          hb('理屈版・三連単・勝負', vg.tierTan.shoubu, 'hb-tan') +
+          (gh ? hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') : '') : '') + (vg ? hb('ワイド', vg.wide) : '') +
           '</div>';
       } else if(z.hits || gh){
         html += '<div style="margin-top:8px">' +
