@@ -818,3 +818,68 @@ export function applyF6dBalance(race, dateStr = null) {
   p.f6d = { applied: true, dropped, added: addKey };
   return true;
 }
+
+// 開催最終日切替 本番適用 (2026-12-28 ユーザー指示「今からの分を
+// 切り替える」。単12点不変):
+//   開催最終日のレースだけ、厳選（目安2位）版単12点を理屈版単12点
+//   (薄め差替適用後の現在値) に切り替える。厳選版複・理屈版・本線は
+//   従来どおり。
+// 測定 (theory-set/keirin-environment-20261228): 目安2位版導入後391R
+// で 39.6/72.3→41.4/85.0 (最大除外67.7→80.0)、両半分とも両方上。
+// ただし最終日部分は73Rと小さく、条件は今日の悪さを見てから選んだ
+// 選択バイアスがある。影で判定する前提の本番適用 (ユーザー指示)。
+// 最終日判定は呼び出し側が info で渡す: 翌日の出走表一覧に同場が
+// 無ければ最終日 (朝生成時点で判定可能)。限界: 翌日に同場で別開催が
+// 始まる場合は最終日でも切り替わらず、翌日一覧が取れない場合は
+// 切り替えない (fallback='determination-unavailable')。
+// 日付ゲート2026-12-28。今日の未発走分から適用し、発走済み・過去日・
+// 公開済みは呼び出し側で触らない。旧形 (目安2位版単) は
+// prediction.finalDaySwitch.shadowTanOrders に影保存し週次別集計㉒で
+// 判定する。再適用時は現在値が記録の新形と一致する場合だけ影を土台
+// にして冪等にし、土台が作り直されていたら現在値を土台にする。
+// 新しい区分値は足さない。呼び出し側は applyPatternGuarantee /
+// applyThinReturn の後に呼ぶこと (影にはそれら適用後の目安2位版単、
+// 新形には薄め適用後の理屈版単が残る)。
+const FINAL_DAY_SWITCH_FROM = '2026-12-28';
+export function applyFinalDaySwitch(race, dateStr = null, info = null) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  if (typeof dateStr !== 'string' || dateStr < FINAL_DAY_SWITCH_FROM) return false;
+  const gm = p.gensenMeyasu2;
+  const cur = (gm && gm.applied && Array.isArray(gm.tanOrders) && gm.tanOrders.length === 12)
+    ? gm.tanOrders : null;
+  const rik = (Array.isArray(p.gensenTanRikutsu) && p.gensenTanRikutsu.length === 12)
+    ? p.gensenTanRikutsu : null;
+  const prev = (p.finalDaySwitch && p.finalDaySwitch.applied) ? p.finalDaySwitch : null;
+  const base = (prev && cur && Array.isArray(prev.tanOrders) &&
+    JSON.stringify(cur) === JSON.stringify(prev.tanOrders) &&
+    Array.isArray(prev.shadowTanOrders) && prev.shadowTanOrders.length === 12)
+    ? [...prev.shadowTanOrders]
+    : (cur ? [...cur] : null);
+  const isFinalDay = info && typeof info.isFinalDay === 'boolean' ? info.isFinalDay : null;
+  const rec = {
+    applied: false, form: 'final-day-meyasu2-to-rikutsu-tan',
+    from: FINAL_DAY_SWITCH_FROM, isFinalDay,
+    meetingDay: info && Number.isFinite(info.meetingDay) ? info.meetingDay : null,
+    determination: info && typeof info.determination === 'string' ? info.determination : null,
+    shadowTanOrders: base,
+  };
+  if (prev && cur && JSON.stringify(cur) === JSON.stringify(prev.tanOrders)) {
+    // 適用済みで現在値も新形のまま: 判定が後から変わっても戻さない
+    rec.applied = true;
+    rec.tanOrders = [...cur];
+    rec.isFinalDay = true;
+  } else if (isFinalDay === null) {
+    rec.fallback = 'determination-unavailable';
+  } else if (!isFinalDay) {
+    rec.fallback = 'not-final-day';
+  } else if (!cur || !rik) {
+    rec.fallback = !cur ? 'gensen-meyasu2-unavailable' : 'rikutsu-gensen-unavailable';
+  } else {
+    gm.tanOrders = [...rik];
+    rec.applied = true;
+    rec.tanOrders = [...rik];
+  }
+  p.finalDaySwitch = rec;
+  return rec.applied;
+}

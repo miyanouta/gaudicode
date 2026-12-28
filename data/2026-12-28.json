@@ -25523,43 +25523,67 @@
             }
           },
           "odds": {
-            "1-2-3": 9999.9,
-            "1-2-4": 9999.9,
-            "1-2-5": 9999.9,
-            "1-2-6": 9999.9,
-            "1-2-7": 9999.9,
-            "1-3-4": 9999.9,
-            "1-3-5": 9999.9,
-            "1-3-6": 9999.9,
-            "1-3-7": 9999.9,
-            "1-4-5": 9999.9,
-            "1-4-6": 2.2,
-            "1-4-7": 9999.9,
-            "1-5-6": 9999.9,
-            "1-5-7": 9999.9,
-            "1-6-7": 9999.9,
-            "2-3-4": 9999.9,
-            "2-3-5": 9999.9,
-            "2-3-6": 9999.9,
-            "2-3-7": 9999.9,
-            "2-4-5": 9999.9,
-            "2-4-6": 9999.9,
-            "2-4-7": 9999.9,
-            "2-5-6": 9999.9,
-            "2-5-7": 9999.9,
-            "2-6-7": 9999.9,
-            "3-4-5": 9999.9,
-            "3-4-6": 1.1,
-            "3-4-7": 9999.9,
-            "3-5-6": 9999.9,
-            "3-5-7": 9999.9,
-            "3-6-7": 9999.9,
-            "4-5-6": 9999.9,
-            "4-5-7": 9999.9,
-            "4-6-7": 9999.9,
-            "5-6-7": 9999.9
+            "1-2-3": 873.1,
+            "1-2-4": 517.4,
+            "1-2-5": 873.1,
+            "1-2-6": 148.6,
+            "1-2-7": 931.4,
+            "1-3-4": 63.2,
+            "1-3-5": 303.7,
+            "1-3-6": 15.5,
+            "1-3-7": 332.6,
+            "1-4-5": 245.1,
+            "1-4-6": 12.3,
+            "1-4-7": 388,
+            "1-5-6": 101.2,
+            "1-5-7": 735.3,
+            "1-6-7": 93.1,
+            "2-3-4": 221.7,
+            "2-3-5": 450.6,
+            "2-3-6": 64,
+            "2-3-7": 665.2,
+            "2-4-5": 291,
+            "2-4-6": 52.3,
+            "2-4-7": 997.9,
+            "2-5-6": 232.8,
+            "2-5-7": 776.1,
+            "2-6-7": 367.6,
+            "3-4-5": 75.9,
+            "3-4-6": 1.2,
+            "3-4-7": 102.7,
+            "3-5-6": 14.4,
+            "3-5-7": 450.6,
+            "3-6-7": 24.3,
+            "4-5-6": 16,
+            "4-5-7": 268.6,
+            "4-6-7": 31.3,
+            "5-6-7": 158.7
           },
-          "oddsAt": "2026-12-27T21:58:21.481Z"
+          "oddsAt": "2026-12-28T09:27:03.830Z",
+          "result": {
+            "top3": [
+              4,
+              6,
+              3
+            ],
+            "sanrenpuku": {
+              "combo": "3-4-6",
+              "payout": 120
+            },
+            "sanrentan": {
+              "combo": "4-6-3",
+              "payout": 1170
+            },
+            "hits": {
+              "teppan": true,
+              "balance": true,
+              "shoubu": true,
+              "tanTeppan": false,
+              "tanBalance": true,
+              "tanShoubu": true,
+              "sanrentan": false
+            }
+          }
         },
         {
           "no": 7,
@@ -26562,18 +26586,18 @@
                 "2-3-6"
               ],
               "tanOrders": [
-                "5→7→2",
-                "7→5→2",
-                "5→2→7",
-                "2→5→7",
-                "2→7→5",
-                "7→2→5",
                 "5→2→3",
                 "2→5→3",
+                "5→2→7",
                 "5→3→2",
-                "3→5→2",
+                "2→5→7",
+                "2→3→5",
+                "5→7→2",
                 "5→2→1",
-                "5→3→1"
+                "2→5→1",
+                "5→2→4",
+                "5→1→2",
+                "2→1→5"
               ],
               "shadowTanOrders": [
                 "5→7→2",
@@ -26866,6 +26890,42 @@
                 ],
                 "top2": 61
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "5→7→2",
+                "7→5→2",
+                "5→2→7",
+                "2→5→7",
+                "2→7→5",
+                "7→2→5",
+                "5→2→3",
+                "2→5→3",
+                "5→3→2",
+                "3→5→2",
+                "5→2→1",
+                "5→3→1"
+              ],
+              "tanOrders": [
+                "5→2→3",
+                "2→5→3",
+                "5→2→7",
+                "5→3→2",
+                "2→5→7",
+                "2→3→5",
+                "5→7→2",
+                "5→2→1",
+                "2→5→1",
+                "5→2→4",
+                "5→1→2",
+                "2→1→5"
+              ]
             }
           },
           "odds": {
@@ -27946,16 +28006,16 @@
               "tanOrders": [
                 "1→4→5",
                 "4→1→5",
-                "5→1→4",
-                "1→5→4",
-                "5→4→1",
-                "4→5→1",
-                "5→1→3",
-                "1→5→3",
-                "1→3→5",
-                "3→1→5",
                 "5→1→2",
-                "5→4→7"
+                "1→5→2",
+                "5→1→7",
+                "1→5→7",
+                "5→7→1",
+                "1→4→3",
+                "4→1→3",
+                "5→1→3",
+                "1→7→5",
+                "7→5→1"
               ],
               "shadowTanOrders": [
                 "1→4→5",
@@ -28237,6 +28297,42 @@
                 ],
                 "top2": 48
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "1→4→5",
+                "4→1→5",
+                "5→1→4",
+                "1→5→4",
+                "5→4→1",
+                "4→5→1",
+                "5→1→3",
+                "1→5→3",
+                "1→3→5",
+                "3→1→5",
+                "5→1→2",
+                "5→4→7"
+              ],
+              "tanOrders": [
+                "1→4→5",
+                "4→1→5",
+                "5→1→2",
+                "1→5→2",
+                "5→1→7",
+                "1→5→7",
+                "5→7→1",
+                "1→4→3",
+                "4→1→3",
+                "5→1→3",
+                "1→7→5",
+                "7→5→1"
+              ]
             }
           },
           "odds": {
@@ -29311,18 +29407,18 @@
                 "1-5-7"
               ],
               "tanOrders": [
-                "5→7→2",
-                "7→5→2",
-                "5→7→1",
-                "2→5→7",
-                "2→7→5",
-                "5→2→7",
-                "7→2→5",
+                "2→1→3",
+                "1→2→3",
+                "2→3→1",
+                "2→1→5",
+                "2→1→7",
                 "2→5→1",
-                "2→7→1",
+                "2→1→6",
                 "5→2→1",
-                "1→5→2",
-                "2→1→5"
+                "2→5→3",
+                "6→1→2",
+                "1→2→6",
+                "1→5→2"
               ],
               "shadowTanOrders": [
                 "5→7→2",
@@ -29604,6 +29700,42 @@
                 ],
                 "top2": 53
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "5→7→2",
+                "7→5→2",
+                "5→7→1",
+                "2→5→7",
+                "2→7→5",
+                "5→2→7",
+                "7→2→5",
+                "2→5→1",
+                "2→7→1",
+                "5→2→1",
+                "1→5→2",
+                "2→1→5"
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "1→2→3",
+                "2→3→1",
+                "2→1→5",
+                "2→1→7",
+                "2→5→1",
+                "2→1→6",
+                "5→2→1",
+                "2→5→3",
+                "6→1→2",
+                "1→2→6",
+                "1→5→2"
+              ]
             }
           },
           "odds": {
@@ -30722,18 +30854,18 @@
                 "1-3-4"
               ],
               "tanOrders": [
-                "1→4→2",
-                "4→1→2",
-                "1→2→4",
-                "2→1→4",
-                "2→4→1",
-                "4→2→1",
                 "1→2→3",
                 "2→1→3",
                 "1→3→2",
                 "1→2→5",
+                "1→3→4",
+                "1→4→3",
+                "5→1→4",
+                "1→4→2",
                 "2→1→5",
-                "1→3→5"
+                "3→1→2",
+                "4→1→2",
+                "4→2→1"
               ],
               "shadowTanOrders": [
                 "1→4→2",
@@ -31015,6 +31147,42 @@
                 ],
                 "top2": 52
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "1→4→2",
+                "4→1→2",
+                "1→2→4",
+                "2→1→4",
+                "2→4→1",
+                "4→2→1",
+                "1→2→3",
+                "2→1→3",
+                "1→3→2",
+                "1→2→5",
+                "2→1→5",
+                "1→3→5"
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "2→1→3",
+                "1→3→2",
+                "1→2→5",
+                "1→3→4",
+                "1→4→3",
+                "5→1→4",
+                "1→4→2",
+                "2→1→5",
+                "3→1→2",
+                "4→1→2",
+                "4→2→1"
+              ]
             }
           },
           "odds": {
@@ -32088,18 +32256,18 @@
                 "1-3-5"
               ],
               "tanOrders": [
-                "5→6→1",
-                "6→5→1",
-                "5→1→6",
-                "1→5→6",
-                "1→6→5",
-                "6→1→5",
                 "5→1→2",
                 "1→5→2",
                 "5→1→4",
                 "1→5→4",
                 "5→2→1",
-                "5→1→3"
+                "1→2→5",
+                "1→4→5",
+                "5→1→3",
+                "1→5→3",
+                "5→1→7",
+                "5→3→1",
+                "1→3→5"
               ],
               "shadowTanOrders": [
                 "5→6→1",
@@ -32392,6 +32560,42 @@
                 ],
                 "top2": 67
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "5→6→1",
+                "6→5→1",
+                "5→1→6",
+                "1→5→6",
+                "1→6→5",
+                "6→1→5",
+                "5→1→2",
+                "1→5→2",
+                "5→1→4",
+                "1→5→4",
+                "5→2→1",
+                "5→1→3"
+              ],
+              "tanOrders": [
+                "5→1→2",
+                "1→5→2",
+                "5→1→4",
+                "1→5→4",
+                "5→2→1",
+                "1→2→5",
+                "1→4→5",
+                "5→1→3",
+                "1→5→3",
+                "5→1→7",
+                "5→3→1",
+                "1→3→5"
+              ]
             }
           },
           "odds": {
@@ -65153,6 +65357,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -65983,6 +66197,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -66822,6 +67046,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -67662,6 +67896,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -68492,6 +68736,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -69343,6 +69597,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -70186,6 +70450,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -71018,6 +71292,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -71871,6 +72155,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -82721,18 +83015,18 @@
                 "1-5-6"
               ],
               "tanOrders": [
-                "5→6→3",
-                "5→6→1",
-                "5→3→6",
-                "5→1→6",
-                "3→5→6",
-                "1→5→6",
-                "5→3→1",
-                "5→1→3",
-                "3→5→1",
                 "5→3→2",
-                "1→5→3",
-                "5→2→4"
+                "5→6→1",
+                "5→6→3",
+                "5→2→3",
+                "5→1→2",
+                "3→5→2",
+                "5→2→1",
+                "2→5→3",
+                "1→5→2",
+                "2→5→1",
+                "3→1→2",
+                "1→3→2"
               ],
               "shadowTanOrders": [
                 "5→6→3",
@@ -83014,6 +83308,42 @@
                 ],
                 "top2": 50
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "5→6→3",
+                "5→6→1",
+                "5→3→6",
+                "5→1→6",
+                "3→5→6",
+                "1→5→6",
+                "5→3→1",
+                "5→1→3",
+                "3→5→1",
+                "5→3→2",
+                "1→5→3",
+                "5→2→4"
+              ],
+              "tanOrders": [
+                "5→3→2",
+                "5→6→1",
+                "5→6→3",
+                "5→2→3",
+                "5→1→2",
+                "3→5→2",
+                "5→2→1",
+                "2→5→3",
+                "1→5→2",
+                "2→5→1",
+                "3→1→2",
+                "1→3→2"
+              ]
             }
           },
           "odds": {
@@ -84082,18 +84412,18 @@
                 "1-2-4"
               ],
               "tanOrders": [
-                "2→7→4",
-                "7→2→4",
-                "2→4→7",
-                "4→2→7",
-                "4→7→2",
-                "7→4→2",
                 "2→4→5",
                 "4→2→5",
                 "2→5→4",
                 "5→2→4",
-                "2→4→1",
-                "2→5→7"
+                "2→4→7",
+                "4→2→7",
+                "2→5→7",
+                "2→7→5",
+                "5→2→7",
+                "2→5→1",
+                "2→4→3",
+                "4→2→3"
               ],
               "shadowTanOrders": [
                 "2→7→4",
@@ -84375,6 +84705,42 @@
                 ],
                 "top2": 54
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "2→7→4",
+                "7→2→4",
+                "2→4→7",
+                "4→2→7",
+                "4→7→2",
+                "7→4→2",
+                "2→4→5",
+                "4→2→5",
+                "2→5→4",
+                "5→2→4",
+                "2→4→1",
+                "2→5→7"
+              ],
+              "tanOrders": [
+                "2→4→5",
+                "4→2→5",
+                "2→5→4",
+                "5→2→4",
+                "2→4→7",
+                "4→2→7",
+                "2→5→7",
+                "2→7→5",
+                "5→2→7",
+                "2→5→1",
+                "2→4→3",
+                "4→2→3"
+              ]
             }
           },
           "odds": {
@@ -85445,18 +85811,18 @@
                 "5-6-7"
               ],
               "tanOrders": [
-                "5→6→2",
-                "6→5→2",
-                "5→6→7",
-                "5→2→6",
-                "2→5→6",
-                "5→7→6",
-                "2→6→5",
                 "5→2→7",
-                "5→7→2",
-                "2→5→7",
-                "5→2→4",
-                "5→2→3"
+                "5→2→3",
+                "2→5→3",
+                "5→3→2",
+                "5→7→3",
+                "3→5→2",
+                "2→3→5",
+                "5→3→7",
+                "3→5→7",
+                "5→3→4",
+                "3→2→5",
+                "7→5→3"
               ],
               "shadowTanOrders": [
                 "5→6→2",
@@ -85738,6 +86104,42 @@
                 ],
                 "top2": 48
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "5→6→2",
+                "6→5→2",
+                "5→6→7",
+                "5→2→6",
+                "2→5→6",
+                "5→7→6",
+                "2→6→5",
+                "5→2→7",
+                "5→7→2",
+                "2→5→7",
+                "5→2→4",
+                "5→2→3"
+              ],
+              "tanOrders": [
+                "5→2→7",
+                "5→2→3",
+                "2→5→3",
+                "5→3→2",
+                "5→7→3",
+                "3→5→2",
+                "2→3→5",
+                "5→3→7",
+                "3→5→7",
+                "5→3→4",
+                "3→2→5",
+                "7→5→3"
+              ]
             }
           },
           "odds": {
@@ -86791,15 +87193,15 @@
                 "7→1→4",
                 "7→1→3",
                 "1→7→4",
+                "1→7→3",
                 "7→4→1",
                 "7→3→1",
-                "1→4→7",
-                "4→7→1",
-                "7→4→3",
-                "7→3→4",
-                "4→7→3",
-                "3→7→4",
-                "1→4→3"
+                "3→7→1",
+                "7→1→5",
+                "1→7→5",
+                "7→1→6",
+                "3→1→7",
+                "7→5→1"
               ],
               "shadowTanOrders": [
                 "7→1→4",
@@ -87078,6 +87480,42 @@
                 ],
                 "top2": 72
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "7→1→4",
+                "7→1→3",
+                "1→7→4",
+                "7→4→1",
+                "7→3→1",
+                "1→4→7",
+                "4→7→1",
+                "7→4→3",
+                "7→3→4",
+                "4→7→3",
+                "3→7→4",
+                "1→4→3"
+              ],
+              "tanOrders": [
+                "7→1→4",
+                "7→1→3",
+                "1→7→4",
+                "1→7→3",
+                "7→4→1",
+                "7→3→1",
+                "3→7→1",
+                "7→1→5",
+                "1→7→5",
+                "7→1→6",
+                "3→1→7",
+                "7→5→1"
+              ]
             }
           },
           "odds": {
@@ -88165,18 +88603,18 @@
                 "1-3-6"
               ],
               "tanOrders": [
-                "3→6→1",
-                "3→6→2",
-                "3→1→6",
-                "3→2→6",
-                "3→7→6",
-                "1→3→6",
                 "3→1→2",
                 "3→2→1",
                 "3→1→7",
                 "3→7→1",
                 "3→2→7",
-                "3→7→4"
+                "1→3→2",
+                "3→1→5",
+                "2→3→1",
+                "3→6→1",
+                "3→6→2",
+                "3→7→4",
+                "3→4→7"
               ],
               "shadowTanOrders": [
                 "3→6→1",
@@ -88458,6 +88896,42 @@
                 ],
                 "top2": 55
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "3→6→1",
+                "3→6→2",
+                "3→1→6",
+                "3→2→6",
+                "3→7→6",
+                "1→3→6",
+                "3→1→2",
+                "3→2→1",
+                "3→1→7",
+                "3→7→1",
+                "3→2→7",
+                "3→7→4"
+              ],
+              "tanOrders": [
+                "3→1→2",
+                "3→2→1",
+                "3→1→7",
+                "3→7→1",
+                "3→2→7",
+                "1→3→2",
+                "3→1→5",
+                "2→3→1",
+                "3→6→1",
+                "3→6→2",
+                "3→7→4",
+                "3→4→7"
+              ]
             }
           },
           "odds": {
@@ -89328,6 +89802,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -90184,6 +90668,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -91042,6 +91536,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -91879,6 +92383,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -92730,6 +93244,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -93579,6 +94103,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -94412,6 +94946,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -95251,6 +95795,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -96086,6 +96640,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 2,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -96918,6 +97482,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -97721,6 +98295,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -98525,6 +99109,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -99359,6 +99953,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -100213,6 +100817,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -101084,6 +101698,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -101943,6 +102567,16 @@
                 "shadowFukuSets": null,
                 "top2": null
               }
+            },
+            "finalDaySwitch": {
+              "applied": false,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 3,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": null,
+              "fallback": "gensen-meyasu2-unavailable"
             }
           },
           "odds": {
@@ -122409,17 +123043,17 @@
                 "2-3-4"
               ],
               "tanOrders": [
-                "3→5→4",
-                "5→3→4",
-                "3→5→1",
-                "3→4→5",
-                "4→3→5",
-                "4→5→3",
-                "3→1→5",
                 "3→4→1",
                 "3→1→4",
                 "4→3→1",
-                "1→3→4",
+                "3→5→4",
+                "5→3→4",
+                "4→1→3",
+                "3→4→6",
+                "4→3→6",
+                "3→5→1",
+                "5→3→1",
+                "1→4→3",
                 "4→1→5"
               ],
               "shadowTanOrders": [
@@ -122702,6 +123336,42 @@
                 ],
                 "top2": 50
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 1,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "3→5→4",
+                "5→3→4",
+                "3→5→1",
+                "3→4→5",
+                "4→3→5",
+                "4→5→3",
+                "3→1→5",
+                "3→4→1",
+                "3→1→4",
+                "4→3→1",
+                "1→3→4",
+                "4→1→5"
+              ],
+              "tanOrders": [
+                "3→4→1",
+                "3→1→4",
+                "4→3→1",
+                "3→5→4",
+                "5→3→4",
+                "4→1→3",
+                "3→4→6",
+                "4→3→6",
+                "3→5→1",
+                "5→3→1",
+                "1→4→3",
+                "4→1→5"
+              ]
             }
           },
           "odds": {
@@ -123781,18 +124451,18 @@
                 "3-5-7"
               ],
               "tanOrders": [
-                "5→6→3",
-                "6→5→3",
-                "3→5→6",
-                "3→6→5",
-                "5→3→6",
-                "6→3→5",
                 "3→5→4",
                 "5→3→4",
-                "3→5→1",
                 "3→5→2",
+                "3→2→5",
+                "3→4→2",
+                "5→3→2",
+                "3→5→6",
+                "3→6→5",
+                "3→5→1",
                 "3→5→7",
-                "3→4→2"
+                "4→3→2",
+                "2→3→4"
               ],
               "shadowTanOrders": [
                 "5→6→3",
@@ -124074,6 +124744,42 @@
                 ],
                 "top2": 58
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 1,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "5→6→3",
+                "6→5→3",
+                "3→5→6",
+                "3→6→5",
+                "5→3→6",
+                "6→3→5",
+                "3→5→4",
+                "5→3→4",
+                "3→5→1",
+                "3→5→2",
+                "3→5→7",
+                "3→4→2"
+              ],
+              "tanOrders": [
+                "3→5→4",
+                "5→3→4",
+                "3→5→2",
+                "3→2→5",
+                "3→4→2",
+                "5→3→2",
+                "3→5→6",
+                "3→6→5",
+                "3→5→1",
+                "3→5→7",
+                "4→3→2",
+                "2→3→4"
+              ]
             }
           },
           "odds": {
@@ -125126,18 +125832,18 @@
                 "3-5-7"
               ],
               "tanOrders": [
-                "4→1→5",
-                "1→4→5",
-                "5→4→1",
-                "4→5→1",
-                "5→1→4",
-                "1→5→4",
                 "5→4→2",
                 "4→5→2",
                 "5→4→3",
+                "5→2→4",
                 "4→5→3",
+                "5→4→1",
                 "4→2→5",
-                "5→3→7"
+                "4→5→1",
+                "5→3→4",
+                "5→4→7",
+                "5→3→7",
+                "5→7→3"
               ],
               "shadowTanOrders": [
                 "4→1→5",
@@ -125430,6 +126136,42 @@
                 ],
                 "top2": 63
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 1,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "4→1→5",
+                "1→4→5",
+                "5→4→1",
+                "4→5→1",
+                "5→1→4",
+                "1→5→4",
+                "5→4→2",
+                "4→5→2",
+                "5→4→3",
+                "4→5→3",
+                "4→2→5",
+                "5→3→7"
+              ],
+              "tanOrders": [
+                "5→4→2",
+                "4→5→2",
+                "5→4→3",
+                "5→2→4",
+                "4→5→3",
+                "5→4→1",
+                "4→2→5",
+                "4→5→1",
+                "5→3→4",
+                "5→4→7",
+                "5→3→7",
+                "5→7→3"
+              ]
             }
           },
           "odds": {
@@ -126485,18 +127227,18 @@
                 "2-4-6"
               ],
               "tanOrders": [
-                "1→7→4",
-                "7→1→4",
-                "4→1→7",
-                "4→7→1",
-                "1→4→7",
-                "7→4→1",
+                "4→3→1",
                 "4→1→3",
+                "3→4→1",
+                "4→3→5",
                 "1→4→3",
-                "3→1→4",
-                "1→3→4",
+                "4→5→3",
+                "3→4→5",
                 "4→1→5",
-                "4→3→1"
+                "1→4→5",
+                "4→1→7",
+                "5→4→3",
+                "3→5→4"
               ],
               "shadowTanOrders": [
                 "1→7→4",
@@ -126789,6 +127531,42 @@
                 ],
                 "top2": 60
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 1,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "1→7→4",
+                "7→1→4",
+                "4→1→7",
+                "4→7→1",
+                "1→4→7",
+                "7→4→1",
+                "4→1→3",
+                "1→4→3",
+                "3→1→4",
+                "1→3→4",
+                "4→1→5",
+                "4→3→1"
+              ],
+              "tanOrders": [
+                "4→3→1",
+                "4→1→3",
+                "3→4→1",
+                "4→3→5",
+                "1→4→3",
+                "4→5→3",
+                "3→4→5",
+                "4→1→5",
+                "1→4→5",
+                "4→1→7",
+                "5→4→3",
+                "3→5→4"
+              ]
             }
           },
           "odds": {
@@ -127889,18 +128667,18 @@
                 "1-3-7"
               ],
               "tanOrders": [
-                "7→1→4",
-                "7→1→3",
-                "7→4→1",
-                "7→3→1",
-                "4→7→1",
-                "3→7→1",
                 "7→4→3",
                 "7→3→4",
                 "4→7→3",
-                "3→7→4",
-                "7→4→2",
-                "7→4→6"
+                "7→4→1",
+                "7→4→6",
+                "7→1→4",
+                "7→3→1",
+                "7→1→3",
+                "1→7→4",
+                "1→7→3",
+                "7→3→6",
+                "7→6→4"
               ],
               "shadowTanOrders": [
                 "7→1→4",
@@ -128182,6 +128960,42 @@
                 ],
                 "top2": 58
               }
+            },
+            "finalDaySwitch": {
+              "applied": true,
+              "form": "final-day-meyasu2-to-rikutsu-tan",
+              "from": "2026-12-28",
+              "isFinalDay": true,
+              "meetingDay": 1,
+              "determination": "next-day-racecard:2026-12-29:venue-absent",
+              "shadowTanOrders": [
+                "7→1→4",
+                "7→1→3",
+                "7→4→1",
+                "7→3→1",
+                "4→7→1",
+                "3→7→1",
+                "7→4→3",
+                "7→3→4",
+                "4→7→3",
+                "3→7→4",
+                "7→4→2",
+                "7→4→6"
+              ],
+              "tanOrders": [
+                "7→4→3",
+                "7→3→4",
+                "4→7→3",
+                "7→4→1",
+                "7→4→6",
+                "7→1→4",
+                "7→3→1",
+                "7→1→3",
+                "1→7→4",
+                "1→7→3",
+                "7→3→6",
+                "7→6→4"
+              ]
             }
           },
           "odds": {
@@ -137939,5 +138753,5 @@
     "warnings": 43,
     "checkedAt": "2026-12-27T22:06:56.044Z"
   },
-  "resultsUpdatedAt": "2026-12-28T09:17:58.188Z"
+  "resultsUpdatedAt": "2026-12-28T09:30:12.273Z"
 }

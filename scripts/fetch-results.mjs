@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance } from './odds-lib.mjs';
+import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyFinalDaySwitch } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
 
@@ -103,6 +103,57 @@ function parseResult(html) {
 }
 
 const norm = (s) => s.split('-').map(Number).sort((a, b) => a - b).join('-');
+
+// 開催最終日の判定 (2026-12-28 最終日切替): 翌日の出走表一覧に同場が
+// 無ければ最終日と判定する (朝生成時点で判定可能)。翌日一覧が取れない
+// 場合は isFinalDay=null で切り替えない。限界: 翌日に同場で別開催が
+// 始まる場合は最終日でも切り替わらない。開催日目は保存済み前日データ
+// の連続開催日から推定する (記録用、判定には使わない)。
+async function finalDayInfoByVenue(dateStr, venueIds) {
+  const out = new Map();
+  if (dateStr < '2026-12-28') return out;
+  const next = new Date(`${dateStr}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  const p2 = (n) => String(n).padStart(2, '0');
+  const nextStr = `${next.getUTCFullYear()}-${p2(next.getUTCMonth() + 1)}-${p2(next.getUTCDate())}`;
+  let tomorrowSlugs = null;
+  try {
+    const [Y, M, D] = nextStr.split('-');
+    const html = await fetchHtml(`https://keirin.kdreams.jp/racecard/${Y}/${M}/${D}/`);
+    tomorrowSlugs = new Set();
+    const re = /href="([^"]*racedetail[^"]*)"/gi;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      try {
+        const seg = new URL(m[1], `https://keirin.kdreams.jp/racecard/${Y}/${M}/${D}/`).pathname.split('/').filter(Boolean);
+        if (seg[0]) tomorrowSlugs.add(seg[0]);
+      } catch { /* 無視 */ }
+    }
+    if (!tomorrowSlugs.size) tomorrowSlugs = null;
+  } catch { tomorrowSlugs = null; }
+  for (const id of venueIds) {
+    let meetingDay = 1;
+    for (let back = 1; back <= 6; back++) {
+      const d = new Date(`${dateStr}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() - back);
+      const ds = `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`;
+      try {
+        const prev = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `${ds}.json`), 'utf8'));
+        if ((prev.venues || []).some((v) => v.id === id)) meetingDay++;
+        else break;
+      } catch { break; }
+    }
+    out.set(id, {
+      isFinalDay: tomorrowSlugs ? !tomorrowSlugs.has(id) : null,
+      meetingDay,
+      determination: tomorrowSlugs
+        ? `next-day-racecard:${nextStr}:${tomorrowSlugs.has(id) ? 'venue-present' : 'venue-absent'}`
+        : `next-day-racecard:${nextStr}:unavailable`,
+    });
+  }
+  return out;
+}
+
 
 // 発走済みかどうか (startTime は JST の "H:MM" 表記)。発走後は三連単・勝負
 // (厳選版) を凍結し、レース後のオッズで予想を作り直さない。オッズ自体は
@@ -328,6 +379,24 @@ async function main() {
 
   // 出走取消の把握 (発走前チェック、表示専用・予想は変更しない)
   try { await checkScratched(data, dateStr, venueFilter); } catch { /* 取消チェック失敗で結果取得は止めない */ }
+
+  // 開催最終日切替 (2026-12-28〜): 未発走レースだけ、最終日は厳選
+  // （目安2位）版単を理屈版単に切り替える (冪等)。発走済み・結果入り・
+  // 過去日は触らない。判定は翌日出走表一覧 (同場が無ければ最終日)。
+  if (dateStr >= '2026-12-28' && dateStr === jstToday()) {
+    try {
+      const finalDayInfo = await finalDayInfoByVenue(dateStr, data.venues.map((v) => v.id));
+      for (const v of data.venues) for (const r of v.races) {
+        if (!r.prediction || r.result || raceStarted(r)) continue;
+        const rec = r.prediction.finalDaySwitch;
+        const gm = r.prediction.gensenMeyasu2;
+        const ok = rec && ((rec.applied && gm &&
+          JSON.stringify(gm.tanOrders) === JSON.stringify(rec.tanOrders)) ||
+          (!rec.applied && rec.fallback === 'not-final-day'));
+        if (!ok) applyFinalDaySwitch(r, dateStr, finalDayInfo.get(v.id));
+      }
+    } catch (e) { console.log(`[最終日切替] 失敗 (結果取得は止めない): ${e.message || e}`); }
+  }
 
   const [Y, M, D] = dateStr.split('-');
   const indexUrl = `https://keirin.kdreams.jp/raceresult/${Y}/${M}/${D}/`;
