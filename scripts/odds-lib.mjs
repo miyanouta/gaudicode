@@ -1,4 +1,4 @@
-import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1, meyasu2BanteTanSwap2, lineLeaderBanteTanSwap2, lineSame3FukuSwap1 } from './pm-lib.mjs';
+import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1, meyasu2BanteTanSwap2, lineLeaderBanteTanSwap2, lineSame3FukuSwap1, leaderBantePairFukuSwap1, youngLineLeaderBanteTanSwap1 } from './pm-lib.mjs';
 
 // 三連複オッズの取得・解析と、期待値モデル (共有ライブラリ)
 // オッズページ: racedetail URL + ?pageType=odds&kakeshikiType=3renhuku
@@ -2331,5 +2331,182 @@ export function applyLineDecision(race, dateStr = null) {
     }
   }
   p.lineDecision = rec;
+  return rec.applied;
+}
+
+// 本線複 先頭+番手組差替1 本番適用 (2026-12-29 ユーザー指示
+// 「さっきのと合わせて入れて」。無料、複4点不変):
+//   先頭→番手差替4形 (lineDecision) 適用後の本線複の上に、
+//   同線ペアを含まない最弱1組を先頭+番手を含む組の素PL上位1組
+//   (「先頭番手組」表示) と差し替える: 1,541Rで
+//   46.9/79.3(除77.9)→49.2/81.9(除80.5)、両半分両方上、
+//   厳密ゲート通過 (pm-lib参照。29+12形探索で選択バイアスあり)。
+// 日付ゲート2026-12-29。今日の未発走分から適用し、発走済み・
+// 過去日・公開済みは呼び出し側で触らない。呼び出し側は
+// applyLineDecision の後に呼ぶこと (土台はライン形の本線複)。
+// 旧形は prediction.leaderBantePairFuku.shadowFukuSets に影保存
+// し週次別集計㉖で判定する。再適用時は現在値が記録の新形・影・
+// 土台のいずれかと一致すれば記録の土台・影を使って冪等に
+// 再構築し、土台が作り直されていたら現在値を土台にする。
+// 材料が無い場合は fallback 記録で従来形のまま。本線複の
+// portion は既存値 'karame' のまま (新しい区分値を足さない)。
+const LEADER_BANTE_PAIR_FUKU_FROM = '2026-12-29';
+export function applyLeaderBantePairFuku(race, dateStr = null) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  if (typeof dateStr !== 'string' || dateStr < LEADER_BANTE_PAIR_FUKU_FROM) return false;
+  const eq = (a, b) => Array.isArray(a) && Array.isArray(b) &&
+    JSON.stringify(a) === JSON.stringify(b);
+  const normKey = (s) => String(s).replace(/→/g, '-').split('-').map(Number)
+    .sort((a, b) => a - b).join('-');
+  const cur = (p.gensenPicks && Array.isArray(p.gensenPicks.fukuSets) &&
+    p.gensenPicks.fukuSets.length === 4 &&
+    p.gensenPicks.fukuSets.every((s) => s && typeof s.key === 'string'))
+    ? p.gensenPicks.fukuSets.map((s) => normKey(s.key)) : null;
+  const prev = (p.leaderBantePairFuku && p.leaderBantePairFuku.applied)
+    ? p.leaderBantePairFuku : null;
+  let base = null, shadow = null;
+  if (prev && cur && (eq(cur, prev.fukuSets) ||
+      eq(cur, prev.shadowFukuSets) || eq(cur, prev.baseFukuSets)) &&
+      Array.isArray(prev.baseFukuSets) && prev.baseFukuSets.length === 4 &&
+      Array.isArray(prev.shadowFukuSets) && prev.shadowFukuSets.length === 4) {
+    base = [...prev.baseFukuSets];
+    shadow = [...prev.shadowFukuSets];
+  } else if (cur) {
+    base = [...cur];
+    shadow = [...cur];
+  }
+  const built = base ? leaderBantePairFukuSwap1(base, race.riders, race.lineup) : null;
+  const rec = {
+    applied: false, form: 'leader-bante-pair-fuku-swap1',
+    from: LEADER_BANTE_PAIR_FUKU_FROM,
+    baseFukuSets: base, shadowFukuSets: shadow,
+  };
+  if (built) {
+    p.gensenPicks.fukuSets = built.fukuSets.map((key) => ({ key, portion: 'karame' }));
+    rec.applied = true;
+    rec.fukuSets = built.fukuSets;
+    rec.removed = built.removed;
+    rec.added = built.added;
+  } else if (prev && cur && eq(cur, prev.fukuSets)) {
+    // 材料が消えても、現在値が記録の新形のままなら記録を落とさない
+    p.leaderBantePairFuku = prev;
+    return true;
+  } else {
+    rec.fallback = cur ? 'lineup-unavailable' : 'gensen-unavailable';
+  }
+  p.leaderBantePairFuku = rec;
+  return rec.applied;
+}
+
+// 拮抗時若いライン先頭→番手差替1 本番適用 (2026-12-29 ユーザー
+// 指示「さっきのと合わせて入れて」。無料、単12点不変):
+//   先頭→番手差替4形 (lineDecision) 適用後の本線単・厳選
+//   （目安2位）版単の上に、先頭得点上位2ラインが拮抗し両先頭の
+//   年齢差が5歳以上のレースだけ、1-2着同線でない最弱1点を
+//   若いラインの先頭→番手順列 (「若ライン補充」表示) と
+//   差し替える。本線単は拮抗<5で 39.1/75.1(除73.6)→
+//   39.7/77.1(除75.7) (1,541R)、厳選版単は拮抗<3で
+//   42.1/77.4→42.7/79.7 (499R)。両半分両方上・厳密ゲート通過
+//   (pm-lib参照。112形+対照探索で選択バイアスあり)。
+// 日付ゲート2026-12-29。今日の未発走分から適用し、発走済み・
+// 過去日・公開済みは呼び出し側で触らない。呼び出し側は
+// applyLineDecision の後に呼ぶこと (最終日切替→番手差替→
+// ライン差替の順序はそのまま。厳選版単の土台はライン形)。
+// 記録は prediction.youngLineTan の1記録に2形 (mainTan /
+// meyasu2Tan) を入れ、各形に applied/form/threshold/condition/
+// tokDiff/ageDiff/youngLine/tanOrders/baseTanOrders/
+// shadowTanOrders/removed/added を保存する。条件不成立は
+// fallback='condition-not-met' で従来形のまま。旧形影は
+// 週次別集計㉗で判定する。再適用時は現在値が記録の新形・影・
+// 土台のいずれかと一致すれば記録の土台・影を使って冪等に
+// 再構築し、土台が作り直されていたら現在値を土台にする。
+// 新しい区分値は足さない。
+const YOUNG_LINE_TAN_FROM = '2026-12-29';
+export function applyYoungLineTan(race, dateStr = null) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  if (typeof dateStr !== 'string' || dateStr < YOUNG_LINE_TAN_FROM) return false;
+  const eq = (a, b) => Array.isArray(a) && Array.isArray(b) &&
+    JSON.stringify(a) === JSON.stringify(b);
+  const prev = (p.youngLineTan && typeof p.youngLineTan === 'object')
+    ? p.youngLineTan : null;
+  const rec = {
+    applied: false, form: 'young-line-leader-bante-swap1',
+    from: YOUNG_LINE_TAN_FROM,
+  };
+  const buildTan = (key, cur, fallbackCur, threshold) => {
+    const form = 'young-line-leader-bante-swap1';
+    const prevPart = (prev && prev[key] && prev[key].applied) ? prev[key] : null;
+    let base = null, shadow = null;
+    if (prevPart && cur && (eq(cur, prevPart.tanOrders) ||
+        eq(cur, prevPart.shadowTanOrders) || eq(cur, prevPart.baseTanOrders)) &&
+        Array.isArray(prevPart.baseTanOrders) && prevPart.baseTanOrders.length === 12 &&
+        Array.isArray(prevPart.shadowTanOrders) && prevPart.shadowTanOrders.length === 12) {
+      base = [...prevPart.baseTanOrders];
+      shadow = [...prevPart.shadowTanOrders];
+    } else if (cur) {
+      base = [...cur];
+      shadow = [...cur];
+    }
+    const built = base
+      ? youngLineLeaderBanteTanSwap1(base, race.riders, race.lineup, threshold)
+      : null;
+    if (!built) {
+      if (prevPart && cur && eq(cur, prevPart.tanOrders)) return { part: prevPart, picks: null };
+      return {
+        part: {
+          applied: false, form, threshold, condition: false,
+          fallback: cur ? 'lineup-unavailable' : fallbackCur,
+          baseTanOrders: base, shadowTanOrders: shadow,
+        },
+        picks: null,
+      };
+    }
+    if (!built.condition) {
+      return {
+        part: {
+          applied: false, form, threshold, condition: false,
+          fallback: 'condition-not-met',
+          tokDiff: built.tokDiff, ageDiff: built.ageDiff,
+          baseTanOrders: base, shadowTanOrders: shadow,
+        },
+        picks: null,
+      };
+    }
+    return {
+      part: {
+        applied: true, form, threshold, condition: true,
+        tokDiff: built.tokDiff, ageDiff: built.ageDiff,
+        youngLine: built.youngLine, tanOrders: built.picks,
+        baseTanOrders: base, shadowTanOrders: shadow,
+        removed: built.removed, added: built.added,
+      },
+      picks: built.picks,
+    };
+  };
+  // 本線単 (拮抗<5)
+  {
+    const cur = (p.gensenPicks && p.gensenPicks.tanOrders &&
+      Array.isArray(p.gensenPicks.tanOrders.hit) &&
+      p.gensenPicks.tanOrders.hit.length === 12)
+      ? p.gensenPicks.tanOrders.hit : null;
+    const { part, picks } = buildTan('mainTan', cur, 'gensen-unavailable', 5);
+    if (picks) p.gensenPicks.tanOrders.hit = picks;
+    rec.mainTan = part;
+    if (part.applied) rec.applied = true;
+  }
+  // 厳選（目安2位）版単 (拮抗<3)
+  {
+    const gm = p.gensenMeyasu2;
+    const cur = (gm && gm.applied && Array.isArray(gm.tanOrders) &&
+      gm.tanOrders.length === 12) ? gm.tanOrders : null;
+    const { part, picks } = buildTan('meyasu2Tan', cur,
+      'gensen-meyasu2-unavailable', 3);
+    if (picks) gm.tanOrders = picks;
+    rec.meyasu2Tan = part;
+    if (part.applied) rec.applied = true;
+  }
+  p.youngLineTan = rec;
   return rec.applied;
 }

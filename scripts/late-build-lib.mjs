@@ -56,6 +56,8 @@ import {
   applyPatternGuarantee,
   applyThinReturn,
   applyLineDecision,
+  applyLeaderBantePairFuku,
+  applyYoungLineTan,
 } from './odds-lib.mjs';
 import { buildPlansRikutsu } from './pm-lib.mjs';
 
@@ -134,7 +136,14 @@ export function applyLateBuildMissingVersions(race, dateStr, nowIso = null) {
   applyPatternGuarantee(clone, dateStr);
   applyThinReturn(clone, dateStr);
   applyLineDecision(clone, dateStr);
-  // 厳選版単はライン差替前の形に戻してから写す (上記コメント参照)
+  applyLeaderBantePairFuku(clone, dateStr);
+  applyYoungLineTan(clone, dateStr);
+  // 厳選版単は若ライン差替前→ライン差替前の形に戻してから写す
+  // (上記コメント参照)
+  const ylMey = cp.youngLineTan && cp.youngLineTan.meyasu2Tan &&
+    cp.youngLineTan.meyasu2Tan.applied ? cp.youngLineTan.meyasu2Tan : null;
+  if (ylMey && cp.gensenMeyasu2 && Array.isArray(ylMey.shadowTanOrders))
+    cp.gensenMeyasu2.tanOrders = [...ylMey.shadowTanOrders];
   const ldMey = cp.lineDecision && cp.lineDecision.meyasu2Tan &&
     cp.lineDecision.meyasu2Tan.applied ? cp.lineDecision.meyasu2Tan : null;
   if (ldMey && cp.gensenMeyasu2 && Array.isArray(ldMey.shadowTanOrders))

@@ -1744,6 +1744,7 @@ function lineDecisionContext(riders, lineup) {
   const lineOf = (x) => (lo.has(x) ? lo.get(x) : -999);
   return {
     lines, permP, trioP, lineOf,
+    byNum: new Map(list.map((r) => [r.num, r])),
     nums: list.map((r) => r.num).sort((a, b) => a - b),
   };
 }
@@ -1806,4 +1807,111 @@ export function lineSame3FukuSwap1(fukuSets, riders, lineup) {
   for (let i = 0; i < n; i++) out[out.indexOf(removed[i])] = added[i];
   if (out.length !== 4 || new Set(out).size !== 4) return null;
   return { fukuSets: out, removed, added };
+}
+
+// 本線複 先頭+番手組差替1 + 拮抗時若いライン先頭→番手差替1
+// (2026-12-29 ユーザー指示「さっきのと合わせて入れて」。無料、
+// 単12点・複4点不変)。土台は先頭→番手差替4形 (lineDecision)
+// 適用後の形で、測定もその再構成の上に重ねて判定している:
+//   本線複 先頭+番手組差替1 (theory-set/keirin-mark-20261229、
+//     29+12形探索で選択バイアスあり、厳密ゲート通過):
+//     3人同線差替1の上にもう1組、同線ペアを含まない素PL組確率
+//     最弱1組を、先頭+番手 (各ラインL[0],L[1]) を両方含む組の
+//     素PL組確率上位1組 (既存除く) と差替。
+//     1,541Rで 46.9/79.3(除77.9)→49.2/81.9(除80.5)、両半分両方上。
+//     dev条件を付けると弱くなるため無条件 (効いているのは
+//     マーク/偏差ではなく先頭+番手組そのもの)。
+//   拮抗時若いライン先頭→番手差替1
+//     (theory-set/keirin-line-age-timing-20261229、112形+対照探索
+//     で選択バイアスあり、厳密ゲート通過): 先頭得点上位2ラインの
+//     先頭得点差が拮抗し、両先頭の年齢差が5歳以上のとき、
+//     1-2着同線でない素PL最弱1点を若いラインの先頭→番手順列
+//     (若ラインL[0]→L[1]→x) の素PL上位1点 (既存除く) と差替。
+//     本線単は拮抗<5で 39.1/75.1(除73.6)→39.7/77.1(除75.7)
+//     (1,541R)、厳選（目安2位）版単は拮抗<3で
+//     42.1/77.4→42.7/79.7 (499R)。
+// 定義は測定スクリプト (mark measure2.py の cond_fuku_anypair /
+// line-age measure.py の make_form young leadmark) と完全一致:
+//   素PL・同線判定・省く側・候補順・その場差替は lineDecision と
+//   同じ (lineDecisionContext 共通)。拮抗判定の2ラインは
+//   2人以上のラインのうち先頭・番手とも材料 (得点) があるもの
+//   から先頭得点降順 (同率は並び順の安定ソート) で上位2つ。
+//   年齢が取れない場合は条件不成立として従来形。
+// 旧形は odds-lib 側で影保存し週次別集計㉖㉗で判定する。
+
+// 本線複: 同線ペアを含まない最弱1組を、先頭+番手を含む組の
+// 素PL上位1組と差替。
+export function leaderBantePairFukuSwap1(fukuSets, riders, lineup) {
+  if (!Array.isArray(fukuSets) || fukuSets.length !== 4) return null;
+  const base = fukuSets.map((s) => styleCombo(styleParseO(s)));
+  if (new Set(base).size !== 4) return null;
+  const ctx = lineDecisionContext(riders, lineup);
+  if (!ctx) return null;
+  const cand = [];
+  const nums = ctx.nums;
+  for (let i = 0; i < nums.length; i++)
+    for (let j = i + 1; j < nums.length; j++)
+      for (let k = j + 1; k < nums.length; k++) {
+        const c = [nums[i], nums[j], nums[k]];
+        if (ctx.lines.some((L) => c.includes(L[0]) && c.includes(L[1])))
+          cand.push({ c, p: ctx.trioP(c) });
+      }
+  cand.sort((x, y) => y.p - x.p);
+  const addedAll = cand.map((x) => x.c.join('-')).filter((k) => !base.includes(k));
+  const weak = base.filter((k) => {
+    const o = styleParseO(k);
+    return ![[o[0], o[1]], [o[0], o[2]], [o[1], o[2]]]
+      .some(([a, b]) => ctx.lineOf(a) === ctx.lineOf(b) && ctx.lineOf(a) >= 0);
+  }).map((k) => ({ k, p: ctx.trioP(styleParseO(k)) }))
+    .sort((x, y) => x.p - y.p).map((x) => x.k);
+  const n = Math.min(1, weak.length, addedAll.length);
+  const removed = weak.slice(0, n), added = addedAll.slice(0, n);
+  const out = [...base];
+  for (let i = 0; i < n; i++) out[out.indexOf(removed[i])] = added[i];
+  if (out.length !== 4 || new Set(out).size !== 4) return null;
+  return { fukuSets: out, removed, added };
+}
+
+// 単: 拮抗 (先頭得点差<tokDiffMax) かつ両先頭の年齢差5歳以上の
+// ときだけ、1-2着同線でない最弱1点を若いラインの先頭→番手順列
+// の素PL上位1点と差替。条件不成立は condition:false で返す
+// (材料不足は null)。
+export function youngLineLeaderBanteTanSwap1(orders, riders, lineup, tokDiffMax) {
+  if (!Array.isArray(orders) || orders.length !== 12) return null;
+  if (new Set(orders).size !== 12) return null;
+  const ctx = lineDecisionContext(riders, lineup);
+  if (!ctx) return null;
+  const lines = ctx.lines.filter((L) => ctx.byNum.has(L[0]) && ctx.byNum.has(L[1]));
+  if (lines.length < 2)
+    return { picks: [...orders], removed: [], added: [], condition: false,
+      tokDiff: null, ageDiff: null, youngLine: null };
+  const sorted = [...lines].sort((a, b) =>
+    ctx.byNum.get(b[0]).tokuten - ctx.byNum.get(a[0]).tokuten);
+  const [A, B] = [sorted[0], sorted[1]];
+  const tokDiff = ctx.byNum.get(A[0]).tokuten - ctx.byNum.get(B[0]).tokuten;
+  const ageA = ctx.byNum.get(A[0]).age, ageB = ctx.byNum.get(B[0]).age;
+  const agesOk = typeof ageA === 'number' && Number.isFinite(ageA) &&
+    typeof ageB === 'number' && Number.isFinite(ageB);
+  const ageDiff = agesOk ? Math.abs(ageA - ageB) : null;
+  if (!(tokDiff < tokDiffMax) || ageDiff === null || ageDiff < 5)
+    return { picks: [...orders], removed: [], added: [], condition: false,
+      tokDiff, ageDiff, youngLine: null };
+  const young = ageA < ageB ? A : B;
+  const cand = [];
+  for (const c of ctx.nums) if (c !== young[0] && c !== young[1])
+    cand.push({ o: [young[0], young[1], c], p: ctx.permP([young[0], young[1], c]) });
+  cand.sort((x, y) => y.p - x.p);
+  const addedAll = cand.map((x) => x.o.join('→')).filter((k) => !orders.includes(k));
+  const weak = orders.filter((k) => {
+    const o = styleParseO(k);
+    return !(ctx.lineOf(o[0]) === ctx.lineOf(o[1]) && ctx.lineOf(o[0]) >= 0);
+  }).map((k) => ({ k, p: ctx.permP(styleParseO(k)) }))
+    .sort((x, y) => x.p - y.p).map((x) => x.k);
+  const n = Math.min(1, weak.length, addedAll.length);
+  const removed = weak.slice(0, n), added = addedAll.slice(0, n);
+  const picks = [...orders];
+  for (let i = 0; i < n; i++) picks[picks.indexOf(removed[i])] = added[i];
+  if (picks.length !== 12 || new Set(picks).size !== 12) return null;
+  return { picks, removed, added, condition: true, tokDiff, ageDiff,
+    youngLine: [...young] };
 }

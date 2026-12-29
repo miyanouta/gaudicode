@@ -23865,6 +23865,99 @@
                   "1-4-6"
                 ]
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": false,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-4-5",
+                "1-2-4",
+                "1-4-7",
+                "1-4-6"
+              ],
+              "shadowFukuSets": [
+                "1-4-5",
+                "1-2-4",
+                "1-4-7",
+                "1-4-6"
+              ],
+              "fallback": "lineup-unavailable"
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "4→1→2",
+                  "4→1→6",
+                  "4→1→7",
+                  "4→1→5",
+                  "1→2→4",
+                  "1→4→3",
+                  "1→6→4",
+                  "1→4→2",
+                  "1→4→6",
+                  "1→4→7",
+                  "1→4→5",
+                  "1→5→4"
+                ],
+                "shadowTanOrders": [
+                  "4→1→2",
+                  "4→1→6",
+                  "4→1→7",
+                  "4→1→5",
+                  "1→2→4",
+                  "1→4→3",
+                  "1→6→4",
+                  "1→4→2",
+                  "1→4→6",
+                  "1→4→7",
+                  "1→4→5",
+                  "1→5→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "1→4→5",
+                  "1→4→7",
+                  "1→4→6",
+                  "1→5→4",
+                  "1→7→4",
+                  "1→6→4",
+                  "1→2→4",
+                  "1→5→7",
+                  "1→5→6",
+                  "1→7→5",
+                  "1→6→5",
+                  "1→4→2"
+                ],
+                "shadowTanOrders": [
+                  "1→4→5",
+                  "1→4→7",
+                  "1→4→6",
+                  "1→5→4",
+                  "1→7→4",
+                  "1→6→4",
+                  "1→2→4",
+                  "1→5→7",
+                  "1→5→6",
+                  "1→7→5",
+                  "1→6→5",
+                  "1→4→2"
+                ]
+              }
             }
           },
           "odds": {
@@ -24414,7 +24507,7 @@
                   "4→2→1",
                   "1→4→3",
                   "1→4→7",
-                  "1→5→4",
+                  "5→7→4",
                   "4→1→2",
                   "4→1→3",
                   "1→4→5",
@@ -24942,7 +25035,7 @@
                 "4→2→5",
                 "2→4→1",
                 "4→1→2",
-                "4→5→2",
+                "5→7→4",
                 "1→4→2",
                 "1→4→7",
                 "4→1→5",
@@ -25507,6 +25600,158 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-4-5",
+                "1-3-4",
+                "1-5-7",
+                "3-5-7"
+              ],
+              "shadowFukuSets": [
+                "1-4-5",
+                "1-3-4",
+                "1-5-7",
+                "3-5-7"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-3-4",
+                "1-5-7",
+                "3-5-7"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 1.5,
+                "ageDiff": 19,
+                "youngLine": [
+                  5,
+                  7,
+                  3
+                ],
+                "tanOrders": [
+                  "4→2→5",
+                  "1→4→2",
+                  "4→2→1",
+                  "1→4→3",
+                  "1→4→7",
+                  "5→7→4",
+                  "4→1→2",
+                  "4→1→3",
+                  "1→4→5",
+                  "4→5→1",
+                  "4→1→5",
+                  "5→4→1"
+                ],
+                "baseTanOrders": [
+                  "4→2→5",
+                  "1→4→2",
+                  "4→2→1",
+                  "1→4→3",
+                  "1→4→7",
+                  "1→5→4",
+                  "4→1→2",
+                  "4→1→3",
+                  "1→4→5",
+                  "4→5→1",
+                  "4→1→5",
+                  "5→4→1"
+                ],
+                "shadowTanOrders": [
+                  "4→2→5",
+                  "1→4→2",
+                  "4→2→1",
+                  "1→4→3",
+                  "1→4→7",
+                  "1→5→4",
+                  "4→1→2",
+                  "4→1→3",
+                  "1→4→5",
+                  "4→5→1",
+                  "4→1→5",
+                  "5→4→1"
+                ],
+                "removed": [
+                  "1→5→4"
+                ],
+                "added": [
+                  "5→7→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": true,
+                "tokDiff": 1.5,
+                "ageDiff": 19,
+                "youngLine": [
+                  5,
+                  7,
+                  3
+                ],
+                "tanOrders": [
+                  "4→2→1",
+                  "4→2→5",
+                  "2→4→1",
+                  "4→1→2",
+                  "5→7→4",
+                  "1→4→2",
+                  "1→4→7",
+                  "4→1→5",
+                  "4→5→1",
+                  "1→4→5",
+                  "5→4→1",
+                  "1→4→3"
+                ],
+                "baseTanOrders": [
+                  "4→2→1",
+                  "4→2→5",
+                  "2→4→1",
+                  "4→1→2",
+                  "4→5→2",
+                  "1→4→2",
+                  "1→4→7",
+                  "4→1→5",
+                  "4→5→1",
+                  "1→4→5",
+                  "5→4→1",
+                  "1→4→3"
+                ],
+                "shadowTanOrders": [
+                  "4→2→1",
+                  "4→2→5",
+                  "2→4→1",
+                  "4→1→2",
+                  "4→5→2",
+                  "1→4→2",
+                  "1→4→7",
+                  "4→1→5",
+                  "4→5→1",
+                  "1→4→5",
+                  "5→4→1",
+                  "1→4→3"
+                ],
+                "removed": [
+                  "4→5→2"
+                ],
+                "added": [
+                  "5→7→4"
+                ]
+              }
             }
           },
           "odds": {
@@ -26034,7 +26279,7 @@
                   "portion": "karame"
                 },
                 {
-                  "key": "3-4-7",
+                  "key": "2-4-7",
                   "portion": "karame"
                 },
                 {
@@ -27163,6 +27408,114 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "2-3-4",
+                "3-4-7",
+                "3-4-6",
+                "2-4-5"
+              ],
+              "shadowFukuSets": [
+                "2-3-4",
+                "3-4-7",
+                "3-4-6",
+                "2-4-5"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "2-4-7",
+                "3-4-6",
+                "2-4-5"
+              ],
+              "removed": [
+                "3-4-7"
+              ],
+              "added": [
+                "2-4-7"
+              ]
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.329999999999998,
+                "ageDiff": 11,
+                "baseTanOrders": [
+                  "2→4→1",
+                  "2→4→7",
+                  "4→2→7",
+                  "4→3→7",
+                  "2→4→3",
+                  "4→2→3",
+                  "3→4→7",
+                  "2→3→4",
+                  "4→3→2",
+                  "3→2→4",
+                  "3→4→2",
+                  "6→3→4"
+                ],
+                "shadowTanOrders": [
+                  "2→4→1",
+                  "2→4→7",
+                  "4→2→7",
+                  "4→3→7",
+                  "2→4→3",
+                  "4→2→3",
+                  "3→4→7",
+                  "2→3→4",
+                  "4→3→2",
+                  "3→2→4",
+                  "3→4→2",
+                  "6→3→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.329999999999998,
+                "ageDiff": 11,
+                "baseTanOrders": [
+                  "2→6→3",
+                  "2→4→1",
+                  "2→4→7",
+                  "3→2→6",
+                  "2→3→6",
+                  "3→6→2",
+                  "6→3→2",
+                  "3→2→4",
+                  "2→3→4",
+                  "4→2→3",
+                  "2→4→3",
+                  "3→4→6"
+                ],
+                "shadowTanOrders": [
+                  "2→6→3",
+                  "2→4→1",
+                  "2→4→7",
+                  "3→2→6",
+                  "2→3→6",
+                  "3→6→2",
+                  "6→3→2",
+                  "3→2→4",
+                  "2→3→4",
+                  "4→2→3",
+                  "2→4→3",
+                  "3→4→6"
+                ]
+              }
             }
           },
           "odds": {
@@ -27708,7 +28061,7 @@
                 "hit": [
                   "5→1→3",
                   "1→5→2",
-                  "5→7→2",
+                  "1→5→4",
                   "5→7→3",
                   "7→1→5",
                   "1→5→7",
@@ -28252,7 +28605,7 @@
                 "7→5→1",
                 "1→5→7",
                 "5→7→3",
-                "7→1→2"
+                "1→5→4"
               ],
               "shadowTanOrders": [
                 "5→6→7",
@@ -28841,6 +29194,158 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-5-7",
+                "3-5-7",
+                "1-2-7",
+                "1-5-6"
+              ],
+              "shadowFukuSets": [
+                "1-5-7",
+                "3-5-7",
+                "1-2-7",
+                "1-5-6"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "3-5-7",
+                "1-2-7",
+                "1-5-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 1.6099999999999994,
+                "ageDiff": 12,
+                "youngLine": [
+                  1,
+                  5,
+                  6
+                ],
+                "tanOrders": [
+                  "5→1→3",
+                  "1→5→2",
+                  "1→5→4",
+                  "5→7→3",
+                  "7→1→5",
+                  "1→5→7",
+                  "7→5→1",
+                  "5→1→7",
+                  "5→7→1",
+                  "1→7→5",
+                  "1→5→3",
+                  "5→1→6"
+                ],
+                "baseTanOrders": [
+                  "5→1→3",
+                  "1→5→2",
+                  "5→7→2",
+                  "5→7→3",
+                  "7→1→5",
+                  "1→5→7",
+                  "7→5→1",
+                  "5→1→7",
+                  "5→7→1",
+                  "1→7→5",
+                  "1→5→3",
+                  "5→1→6"
+                ],
+                "shadowTanOrders": [
+                  "5→1→3",
+                  "1→5→2",
+                  "5→7→2",
+                  "5→7→3",
+                  "7→1→5",
+                  "1→5→7",
+                  "7→5→1",
+                  "5→1→7",
+                  "5→7→1",
+                  "1→7→5",
+                  "1→5→3",
+                  "5→1→6"
+                ],
+                "removed": [
+                  "5→7→2"
+                ],
+                "added": [
+                  "1→5→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": true,
+                "tokDiff": 1.6099999999999994,
+                "ageDiff": 12,
+                "youngLine": [
+                  1,
+                  5,
+                  6
+                ],
+                "tanOrders": [
+                  "5→6→7",
+                  "5→6→1",
+                  "1→5→2",
+                  "1→5→3",
+                  "5→1→6",
+                  "1→5→6",
+                  "5→7→1",
+                  "5→1→7",
+                  "7→5→1",
+                  "1→5→7",
+                  "5→7→3",
+                  "1→5→4"
+                ],
+                "baseTanOrders": [
+                  "5→6→7",
+                  "5→6→1",
+                  "1→5→2",
+                  "1→5→3",
+                  "5→1→6",
+                  "1→5→6",
+                  "5→7→1",
+                  "5→1→7",
+                  "7→5→1",
+                  "1→5→7",
+                  "5→7→3",
+                  "7→1→2"
+                ],
+                "shadowTanOrders": [
+                  "5→6→7",
+                  "5→6→1",
+                  "1→5→2",
+                  "1→5→3",
+                  "5→1→6",
+                  "1→5→6",
+                  "5→7→1",
+                  "5→1→7",
+                  "7→5→1",
+                  "1→5→7",
+                  "5→7→3",
+                  "7→1→2"
+                ],
+                "removed": [
+                  "7→1→2"
+                ],
+                "added": [
+                  "1→5→4"
+                ]
               }
             }
           },
@@ -30494,6 +30999,110 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "3-4-5",
+                "3-4-7",
+                "4-5-7",
+                "2-3-6"
+              ],
+              "shadowFukuSets": [
+                "3-4-5",
+                "3-4-7",
+                "4-5-7",
+                "2-3-6"
+              ],
+              "fukuSets": [
+                "3-4-5",
+                "3-4-7",
+                "4-5-7",
+                "2-3-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.819999999999993,
+                "ageDiff": 7,
+                "baseTanOrders": [
+                  "6→2→3",
+                  "3→2→5",
+                  "7→4→3",
+                  "3→2→7",
+                  "4→7→3",
+                  "3→2→4",
+                  "3→2→1",
+                  "4→3→7",
+                  "3→7→4",
+                  "3→4→7",
+                  "3→4→5",
+                  "4→3→5"
+                ],
+                "shadowTanOrders": [
+                  "6→2→3",
+                  "3→2→5",
+                  "7→4→3",
+                  "3→2→7",
+                  "4→7→3",
+                  "3→2→4",
+                  "3→2→1",
+                  "4→3→7",
+                  "3→7→4",
+                  "3→4→7",
+                  "3→4→5",
+                  "4→3→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.819999999999993,
+                "ageDiff": 7,
+                "baseTanOrders": [
+                  "2→6→3",
+                  "6→2→3",
+                  "3→2→6",
+                  "3→6→2",
+                  "2→3→6",
+                  "6→3→2",
+                  "3→2→4",
+                  "3→2→5",
+                  "3→2→7",
+                  "2→3→4",
+                  "7→4→3",
+                  "3→2→1"
+                ],
+                "shadowTanOrders": [
+                  "2→6→3",
+                  "6→2→3",
+                  "3→2→6",
+                  "3→6→2",
+                  "2→3→6",
+                  "6→3→2",
+                  "3→2→4",
+                  "3→2→5",
+                  "3→2→7",
+                  "2→3→4",
+                  "7→4→3",
+                  "3→2→1"
+                ]
+              }
             }
           },
           "odds": {
@@ -31030,7 +31639,7 @@
                 "hit": [
                   "7→5→1",
                   "7→5→4",
-                  "4→5→7",
+                  "4→2→1",
                   "7→1→4",
                   "4→1→7",
                   "7→4→5",
@@ -31568,7 +32177,7 @@
                 "4→2→7",
                 "2→4→7",
                 "4→7→2",
-                "7→4→2",
+                "4→2→1",
                 "7→5→1",
                 "7→5→4",
                 "4→7→1",
@@ -32148,6 +32757,156 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-4-7",
+                "4-5-7",
+                "1-5-7",
+                "2-4-7"
+              ],
+              "shadowFukuSets": [
+                "1-4-7",
+                "4-5-7",
+                "1-5-7",
+                "2-4-7"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "4-5-7",
+                "1-5-7",
+                "2-4-7"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 0.15000000000000568,
+                "ageDiff": 9,
+                "youngLine": [
+                  4,
+                  2
+                ],
+                "tanOrders": [
+                  "7→5→1",
+                  "7→5→4",
+                  "4→2→1",
+                  "7→1→4",
+                  "4→1→7",
+                  "7→4→5",
+                  "4→7→5",
+                  "7→4→1",
+                  "4→7→1",
+                  "7→5→2",
+                  "7→1→5",
+                  "4→2→7"
+                ],
+                "baseTanOrders": [
+                  "7→5→1",
+                  "7→5→4",
+                  "4→5→7",
+                  "7→1→4",
+                  "4→1→7",
+                  "7→4→5",
+                  "4→7→5",
+                  "7→4→1",
+                  "4→7→1",
+                  "7→5→2",
+                  "7→1→5",
+                  "4→2→7"
+                ],
+                "shadowTanOrders": [
+                  "7→5→1",
+                  "7→5→4",
+                  "4→5→7",
+                  "7→1→4",
+                  "4→1→7",
+                  "7→4→5",
+                  "4→7→5",
+                  "7→4→1",
+                  "4→7→1",
+                  "7→5→2",
+                  "7→1→5",
+                  "4→2→7"
+                ],
+                "removed": [
+                  "4→5→7"
+                ],
+                "added": [
+                  "4→2→1"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": true,
+                "tokDiff": 0.15000000000000568,
+                "ageDiff": 9,
+                "youngLine": [
+                  4,
+                  2
+                ],
+                "tanOrders": [
+                  "4→2→7",
+                  "2→4→7",
+                  "4→7→2",
+                  "4→2→1",
+                  "7→5→1",
+                  "7→5→4",
+                  "4→7→1",
+                  "7→4→1",
+                  "4→7→5",
+                  "7→4→5",
+                  "4→1→7",
+                  "7→1→5"
+                ],
+                "baseTanOrders": [
+                  "4→2→7",
+                  "2→4→7",
+                  "4→7→2",
+                  "7→4→2",
+                  "7→5→1",
+                  "7→5→4",
+                  "4→7→1",
+                  "7→4→1",
+                  "4→7→5",
+                  "7→4→5",
+                  "4→1→7",
+                  "7→1→5"
+                ],
+                "shadowTanOrders": [
+                  "4→2→7",
+                  "2→4→7",
+                  "4→7→2",
+                  "7→4→2",
+                  "7→5→1",
+                  "7→5→4",
+                  "4→7→1",
+                  "7→4→1",
+                  "4→7→5",
+                  "7→4→5",
+                  "4→1→7",
+                  "7→1→5"
+                ],
+                "removed": [
+                  "7→4→2"
+                ],
+                "added": [
+                  "4→2→1"
+                ]
               }
             }
           },
@@ -33697,6 +34456,99 @@
                   "1-5-7",
                   "1-2-7",
                   "1-6-7"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": false,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-4-7",
+                "1-5-7",
+                "1-2-7",
+                "1-6-7"
+              ],
+              "shadowFukuSets": [
+                "1-4-7",
+                "1-5-7",
+                "1-2-7",
+                "1-6-7"
+              ],
+              "fallback": "lineup-unavailable"
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "1→7→6",
+                  "7→1→6",
+                  "1→7→2",
+                  "7→5→1",
+                  "7→1→2",
+                  "1→7→5",
+                  "4→7→1",
+                  "7→1→5",
+                  "7→4→1",
+                  "1→7→4",
+                  "7→1→4",
+                  "1→4→7"
+                ],
+                "shadowTanOrders": [
+                  "1→7→6",
+                  "7→1→6",
+                  "1→7→2",
+                  "7→5→1",
+                  "7→1→2",
+                  "1→7→5",
+                  "4→7→1",
+                  "7→1→5",
+                  "7→4→1",
+                  "1→7→4",
+                  "7→1→4",
+                  "1→4→7"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "7→1→4",
+                  "1→7→4",
+                  "7→1→5",
+                  "7→4→1",
+                  "4→7→1",
+                  "7→5→1",
+                  "1→4→7",
+                  "7→4→5",
+                  "7→5→4",
+                  "7→4→2",
+                  "4→7→5",
+                  "7→2→4"
+                ],
+                "shadowTanOrders": [
+                  "7→1→4",
+                  "1→7→4",
+                  "7→1→5",
+                  "7→4→1",
+                  "4→7→1",
+                  "7→5→1",
+                  "1→4→7",
+                  "7→4→5",
+                  "7→5→4",
+                  "7→4→2",
+                  "4→7→5",
+                  "7→2→4"
                 ]
               }
             }
@@ -35373,6 +36225,110 @@
                 ],
                 "added": [
                   "2-6-7"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "2-6-7",
+                "1-2-4",
+                "2-4-6",
+                "1-4-6"
+              ],
+              "shadowFukuSets": [
+                "2-6-7",
+                "1-2-4",
+                "2-4-6",
+                "1-4-6"
+              ],
+              "fukuSets": [
+                "2-6-7",
+                "1-2-4",
+                "2-4-6",
+                "1-4-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 0.3499999999999943,
+                "ageDiff": 0,
+                "baseTanOrders": [
+                  "4→1→5",
+                  "1→4→5",
+                  "5→3→2",
+                  "2→4→5",
+                  "4→2→1",
+                  "2→5→1",
+                  "2→1→5",
+                  "2→4→1",
+                  "2→1→4",
+                  "1→2→4",
+                  "4→1→2",
+                  "1→4→6"
+                ],
+                "shadowTanOrders": [
+                  "4→1→5",
+                  "1→4→5",
+                  "5→3→2",
+                  "2→4→5",
+                  "4→2→1",
+                  "2→5→1",
+                  "2→1→5",
+                  "2→4→1",
+                  "2→1→4",
+                  "1→2→4",
+                  "4→1→2",
+                  "1→4→6"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 0.3499999999999943,
+                "ageDiff": 0,
+                "baseTanOrders": [
+                  "2→7→1",
+                  "2→7→4",
+                  "2→1→7",
+                  "2→4→7",
+                  "1→2→7",
+                  "4→1→5",
+                  "2→1→4",
+                  "2→4→1",
+                  "2→1→5",
+                  "1→2→4",
+                  "2→5→1",
+                  "4→1→2"
+                ],
+                "shadowTanOrders": [
+                  "2→7→1",
+                  "2→7→4",
+                  "2→1→7",
+                  "2→4→7",
+                  "1→2→7",
+                  "4→1→5",
+                  "2→1→4",
+                  "2→4→1",
+                  "2→1→5",
+                  "1→2→4",
+                  "2→5→1",
+                  "4→1→2"
                 ]
               }
             }
@@ -51827,7 +52783,7 @@
                   "portion": "karame"
                 },
                 {
-                  "key": "1-3-6",
+                  "key": "1-2-5",
                   "portion": "karame"
                 },
                 {
@@ -52760,6 +53716,114 @@
                 ],
                 "added": [
                   "1-2-4"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-3-6",
+                "1-2-4"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-3-6",
+                "1-2-4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-2-5",
+                "1-2-4"
+              ],
+              "removed": [
+                "1-3-6"
+              ],
+              "added": [
+                "1-2-5"
+              ]
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 6.25,
+                "ageDiff": 15,
+                "baseTanOrders": [
+                  "1→2→4",
+                  "1→2→6",
+                  "1→6→3",
+                  "1→3→6",
+                  "5→3→1",
+                  "2→1→3",
+                  "5→1→3",
+                  "1→3→2",
+                  "1→3→5",
+                  "1→2→3",
+                  "1→5→3",
+                  "1→2→5"
+                ],
+                "shadowTanOrders": [
+                  "1→2→4",
+                  "1→2→6",
+                  "1→6→3",
+                  "1→3→6",
+                  "5→3→1",
+                  "2→1→3",
+                  "5→1→3",
+                  "1→3→2",
+                  "1→3→5",
+                  "1→2→3",
+                  "1→5→3",
+                  "1→2→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 6.25,
+                "ageDiff": 15,
+                "baseTanOrders": [
+                  "2→4→1",
+                  "4→2→1",
+                  "1→2→4",
+                  "1→4→2",
+                  "2→1→4",
+                  "4→1→2",
+                  "1→2→5",
+                  "1→2→3",
+                  "1→4→5",
+                  "2→1→5",
+                  "1→4→3",
+                  "1→2→6"
+                ],
+                "shadowTanOrders": [
+                  "2→4→1",
+                  "4→2→1",
+                  "1→2→4",
+                  "1→4→2",
+                  "2→1→4",
+                  "4→1→2",
+                  "1→2→5",
+                  "1→2→3",
+                  "1→4→5",
+                  "2→1→5",
+                  "1→4→3",
+                  "1→2→6"
                 ]
               }
             }
@@ -54230,6 +55294,110 @@
                   "1-3-4"
                 ]
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-3-6",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-3-6",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-6",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 7.63000000000001,
+                "ageDiff": 12,
+                "baseTanOrders": [
+                  "1→3→4",
+                  "3→1→6",
+                  "1→4→2",
+                  "1→3→5",
+                  "1→2→4",
+                  "1→2→6",
+                  "1→6→3",
+                  "3→1→2",
+                  "1→3→6",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3"
+                ],
+                "shadowTanOrders": [
+                  "1→3→4",
+                  "3→1→6",
+                  "1→4→2",
+                  "1→3→5",
+                  "1→2→4",
+                  "1→2→6",
+                  "1→6→3",
+                  "3→1→2",
+                  "1→3→6",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 7.63000000000001,
+                "ageDiff": 12,
+                "baseTanOrders": [
+                  "3→4→1",
+                  "4→3→1",
+                  "1→3→4",
+                  "1→4→3",
+                  "3→1→4",
+                  "4→1→3",
+                  "1→3→2",
+                  "1→3→6",
+                  "3→1→2",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→3→7"
+                ],
+                "shadowTanOrders": [
+                  "3→4→1",
+                  "4→3→1",
+                  "1→3→4",
+                  "1→4→3",
+                  "3→1→4",
+                  "4→1→3",
+                  "1→3→2",
+                  "1→3→6",
+                  "3→1→2",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→3→7"
+                ]
+              }
             }
           },
           "odds": {
@@ -54761,7 +55929,7 @@
                   "5→1→3",
                   "5→1→2",
                   "1→5→2",
-                  "1→2→5",
+                  "3→6→1",
                   "1→5→3",
                   "3→1→5",
                   "1→3→5",
@@ -55129,7 +56297,7 @@
                 "1→7→3",
                 "7→1→3",
                 "1→3→7",
-                "3→1→7",
+                "3→6→1",
                 "5→1→2",
                 "5→1→3",
                 "1→3→2",
@@ -55697,6 +56865,156 @@
                   "1-5-7"
                 ]
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-5-7",
+                "1-3-5",
+                "1-2-5",
+                "1-3-7"
+              ],
+              "shadowFukuSets": [
+                "1-5-7",
+                "1-3-5",
+                "1-2-5",
+                "1-3-7"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-3-5",
+                "1-2-5",
+                "1-3-7"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 2.1699999999999875,
+                "ageDiff": 23,
+                "youngLine": [
+                  3,
+                  6
+                ],
+                "tanOrders": [
+                  "1→5→4",
+                  "5→1→3",
+                  "5→1→2",
+                  "1→5→2",
+                  "3→6→1",
+                  "1→5→3",
+                  "3→1→5",
+                  "1→3→5",
+                  "1→2→3",
+                  "3→1→2",
+                  "1→3→2",
+                  "2→1→3"
+                ],
+                "baseTanOrders": [
+                  "1→5→4",
+                  "5→1→3",
+                  "5→1→2",
+                  "1→5→2",
+                  "1→2→5",
+                  "1→5→3",
+                  "3→1→5",
+                  "1→3→5",
+                  "1→2→3",
+                  "3→1→2",
+                  "1→3→2",
+                  "2→1→3"
+                ],
+                "shadowTanOrders": [
+                  "1→5→4",
+                  "5→1→3",
+                  "5→1→2",
+                  "1→5→2",
+                  "1→2→5",
+                  "1→5→3",
+                  "3→1→5",
+                  "1→3→5",
+                  "1→2→3",
+                  "3→1→2",
+                  "1→3→2",
+                  "2→1→3"
+                ],
+                "removed": [
+                  "1→2→5"
+                ],
+                "added": [
+                  "3→6→1"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": true,
+                "tokDiff": 2.1699999999999875,
+                "ageDiff": 23,
+                "youngLine": [
+                  3,
+                  6
+                ],
+                "tanOrders": [
+                  "1→7→3",
+                  "7→1→3",
+                  "1→3→7",
+                  "3→6→1",
+                  "5→1→2",
+                  "5→1→3",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→3→4",
+                  "1→3→5"
+                ],
+                "baseTanOrders": [
+                  "1→7→3",
+                  "7→1→3",
+                  "1→3→7",
+                  "3→1→7",
+                  "5→1→2",
+                  "5→1→3",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→3→4",
+                  "1→3→5"
+                ],
+                "shadowTanOrders": [
+                  "1→7→3",
+                  "7→1→3",
+                  "1→3→7",
+                  "3→1→7",
+                  "5→1→2",
+                  "5→1→3",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→3→4",
+                  "1→3→5"
+                ],
+                "removed": [
+                  "3→1→7"
+                ],
+                "added": [
+                  "3→6→1"
+                ]
+              }
             }
           },
           "odds": {
@@ -56210,7 +57528,7 @@
                   "portion": "karame"
                 },
                 {
-                  "key": "1-3-5",
+                  "key": "2-3-5",
                   "portion": "karame"
                 }
               ],
@@ -56219,7 +57537,7 @@
                 "hit": [
                   "3→2→1",
                   "3→2→4",
-                  "1→5→3",
+                  "3→2→5",
                   "1→2→5",
                   "1→3→5",
                   "1→4→2",
@@ -57136,6 +58454,138 @@
                 ],
                 "added": [
                   "2-3-4"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "2-3-4",
+                "1-3-5"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "2-3-4",
+                "1-3-5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "2-3-4",
+                "2-3-5"
+              ],
+              "removed": [
+                "1-3-5"
+              ],
+              "added": [
+                "2-3-5"
+              ]
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 3.289999999999992,
+                "ageDiff": 6,
+                "youngLine": [
+                  3,
+                  2,
+                  4
+                ],
+                "tanOrders": [
+                  "3→2→1",
+                  "3→2→4",
+                  "3→2→5",
+                  "1→2→5",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→2→4",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→4"
+                ],
+                "baseTanOrders": [
+                  "3→2→1",
+                  "3→2→4",
+                  "1→5→3",
+                  "1→2→5",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→2→4",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→4"
+                ],
+                "shadowTanOrders": [
+                  "3→2→1",
+                  "3→2→4",
+                  "1→5→3",
+                  "1→2→5",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→2→4",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→4"
+                ],
+                "removed": [
+                  "1→5→3"
+                ],
+                "added": [
+                  "3→2→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 3.289999999999992,
+                "ageDiff": 6,
+                "baseTanOrders": [
+                  "1→3→2",
+                  "3→1→2",
+                  "1→3→4",
+                  "1→2→3",
+                  "2→1→3",
+                  "3→2→1",
+                  "2→3→1",
+                  "1→2→4",
+                  "1→4→2",
+                  "3→2→6",
+                  "3→2→5",
+                  "3→2→4"
+                ],
+                "shadowTanOrders": [
+                  "1→3→2",
+                  "3→1→2",
+                  "1→3→4",
+                  "1→2→3",
+                  "2→1→3",
+                  "3→2→1",
+                  "2→3→1",
+                  "1→2→4",
+                  "1→4→2",
+                  "3→2→6",
+                  "3→2→5",
+                  "3→2→4"
                 ]
               }
             }
@@ -58585,6 +60035,110 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 9.689999999999998,
+                "ageDiff": 6,
+                "baseTanOrders": [
+                  "1→2→6",
+                  "1→2→7",
+                  "1→3→4",
+                  "2→1→5",
+                  "1→4→2",
+                  "2→1→3",
+                  "1→5→2",
+                  "1→2→4",
+                  "1→2→5",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ],
+                "shadowTanOrders": [
+                  "1→2→6",
+                  "1→2→7",
+                  "1→3→4",
+                  "2→1→5",
+                  "1→4→2",
+                  "2→1→3",
+                  "1→5→2",
+                  "1→2→4",
+                  "1→2→5",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 9.689999999999998,
+                "ageDiff": 6,
+                "baseTanOrders": [
+                  "2→3→1",
+                  "3→2→1",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→5",
+                  "1→2→4",
+                  "2→1→5",
+                  "2→1→4",
+                  "1→3→5",
+                  "1→2→6"
+                ],
+                "shadowTanOrders": [
+                  "2→3→1",
+                  "3→2→1",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→5",
+                  "1→2→4",
+                  "2→1→5",
+                  "2→1→4",
+                  "1→3→5",
+                  "1→2→6"
+                ]
+              }
             }
           },
           "odds": {
@@ -60032,6 +61586,110 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-2-6",
+                "1-2-5",
+                "1-3-6"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-2-6",
+                "1-2-5",
+                "1-3-6"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-6",
+                "1-2-5",
+                "1-3-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 8.75,
+                "ageDiff": 8,
+                "baseTanOrders": [
+                  "1→2→4",
+                  "1→2→7",
+                  "1→3→6",
+                  "1→5→2",
+                  "1→6→2",
+                  "1→2→5",
+                  "2→1→6",
+                  "1→2→6",
+                  "2→1→3",
+                  "1→3→2",
+                  "1→2→3",
+                  "2→3→1"
+                ],
+                "shadowTanOrders": [
+                  "1→2→4",
+                  "1→2→7",
+                  "1→3→6",
+                  "1→5→2",
+                  "1→6→2",
+                  "1→2→5",
+                  "2→1→6",
+                  "1→2→6",
+                  "2→1→3",
+                  "1→3→2",
+                  "1→2→3",
+                  "2→3→1"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 8.75,
+                "ageDiff": 8,
+                "baseTanOrders": [
+                  "2→3→1",
+                  "3→2→1",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→4",
+                  "1→2→6",
+                  "2→1→4",
+                  "2→1→6",
+                  "1→2→5",
+                  "1→2→7"
+                ],
+                "shadowTanOrders": [
+                  "2→3→1",
+                  "3→2→1",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→4",
+                  "1→2→6",
+                  "2→1→4",
+                  "2→1→6",
+                  "1→2→5",
+                  "1→2→7"
+                ]
               }
             }
           },
@@ -61496,6 +63154,110 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-5",
+                "1-2-3",
+                "1-2-6",
+                "1-5-6"
+              ],
+              "shadowFukuSets": [
+                "1-2-5",
+                "1-2-3",
+                "1-2-6",
+                "1-5-6"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-2-3",
+                "1-2-6",
+                "1-5-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.75,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "1→4→6",
+                  "1→6→5",
+                  "1→4→2",
+                  "1→6→2",
+                  "1→4→5",
+                  "2→1→3",
+                  "1→3→2",
+                  "2→1→5",
+                  "1→2→3",
+                  "1→5→2",
+                  "1→2→5",
+                  "1→2→4"
+                ],
+                "shadowTanOrders": [
+                  "1→4→6",
+                  "1→6→5",
+                  "1→4→2",
+                  "1→6→2",
+                  "1→4→5",
+                  "2→1→3",
+                  "1→3→2",
+                  "2→1→5",
+                  "1→2→3",
+                  "1→5→2",
+                  "1→2→5",
+                  "1→2→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.75,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "4→6→1",
+                  "6→4→1",
+                  "1→4→6",
+                  "1→6→4",
+                  "4→1→6",
+                  "6→1→4",
+                  "1→4→2",
+                  "1→4→5",
+                  "4→1→2",
+                  "1→6→2",
+                  "1→4→3",
+                  "5→2→1"
+                ],
+                "shadowTanOrders": [
+                  "4→6→1",
+                  "6→4→1",
+                  "1→4→6",
+                  "1→6→4",
+                  "4→1→6",
+                  "6→1→4",
+                  "1→4→2",
+                  "1→4→5",
+                  "4→1→2",
+                  "1→6→2",
+                  "1→4→3",
+                  "5→2→1"
+                ]
+              }
             }
           },
           "odds": {
@@ -62003,7 +63765,7 @@
               ],
               "fukuSets": [
                 {
-                  "key": "1-2-5",
+                  "key": "1-2-6",
                   "portion": "karame"
                 },
                 {
@@ -62952,6 +64714,114 @@
                   "2-3-7"
                 ]
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-5",
+                "1-2-3",
+                "2-3-7",
+                "1-4-5"
+              ],
+              "shadowFukuSets": [
+                "1-2-5",
+                "1-2-3",
+                "2-3-7",
+                "1-4-5"
+              ],
+              "fukuSets": [
+                "1-2-6",
+                "1-2-3",
+                "2-3-7",
+                "1-4-5"
+              ],
+              "removed": [
+                "1-2-5"
+              ],
+              "added": [
+                "1-2-6"
+              ]
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.6299999999999955,
+                "ageDiff": 1,
+                "baseTanOrders": [
+                  "1→6→2",
+                  "1→6→4",
+                  "2→3→1",
+                  "1→4→2",
+                  "1→3→2",
+                  "1→5→2",
+                  "2→1→3",
+                  "2→1→5",
+                  "1→2→4",
+                  "1→2→3",
+                  "1→2→5",
+                  "1→2→6"
+                ],
+                "shadowTanOrders": [
+                  "1→6→2",
+                  "1→6→4",
+                  "2→3→1",
+                  "1→4→2",
+                  "1→3→2",
+                  "1→5→2",
+                  "2→1→3",
+                  "2→1→5",
+                  "1→2→4",
+                  "1→2→3",
+                  "1→2→5",
+                  "1→2→6"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.6299999999999955,
+                "ageDiff": 1,
+                "baseTanOrders": [
+                  "1→6→2",
+                  "6→1→2",
+                  "1→2→6",
+                  "2→1→6",
+                  "1→6→5",
+                  "2→3→1",
+                  "1→2→5",
+                  "1→2→3",
+                  "1→2→4",
+                  "2→1→5",
+                  "2→1→3",
+                  "2→3→7"
+                ],
+                "shadowTanOrders": [
+                  "1→6→2",
+                  "6→1→2",
+                  "1→2→6",
+                  "2→1→6",
+                  "1→6→5",
+                  "2→3→1",
+                  "1→2→5",
+                  "1→2→3",
+                  "1→2→4",
+                  "2→1→5",
+                  "2→1→3",
+                  "2→3→7"
+                ]
+              }
             }
           },
           "odds": {
@@ -63487,7 +65357,7 @@
                   "1→4→7",
                   "1→4→3",
                   "3→6→1",
-                  "1→6→3",
+                  "2→7→1",
                   "1→5→2",
                   "1→3→6",
                   "2→1→5",
@@ -63834,7 +65704,7 @@
                 "1→2→4",
                 "1→3→4",
                 "2→1→4",
-                "3→1→4",
+                "2→7→1",
                 "1→2→3",
                 "1→3→2",
                 "2→1→3",
@@ -64395,6 +66265,158 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-4",
+                "1-2-5",
+                "1-3-6",
+                "1-2-7"
+              ],
+              "shadowFukuSets": [
+                "1-2-4",
+                "1-2-5",
+                "1-3-6",
+                "1-2-7"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-5",
+                "1-3-6",
+                "1-2-7"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 0.6500000000000057,
+                "ageDiff": 10,
+                "youngLine": [
+                  2,
+                  7,
+                  5
+                ],
+                "tanOrders": [
+                  "1→4→7",
+                  "1→4→3",
+                  "3→6→1",
+                  "2→7→1",
+                  "1→5→2",
+                  "1→3→6",
+                  "2→1→5",
+                  "1→2→5",
+                  "1→4→2",
+                  "2→1→4",
+                  "1→2→4",
+                  "1→2→3"
+                ],
+                "baseTanOrders": [
+                  "1→4→7",
+                  "1→4→3",
+                  "3→6→1",
+                  "1→6→3",
+                  "1→5→2",
+                  "1→3→6",
+                  "2→1→5",
+                  "1→2→5",
+                  "1→4→2",
+                  "2→1→4",
+                  "1→2→4",
+                  "1→2→3"
+                ],
+                "shadowTanOrders": [
+                  "1→4→7",
+                  "1→4→3",
+                  "3→6→1",
+                  "1→6→3",
+                  "1→5→2",
+                  "1→3→6",
+                  "2→1→5",
+                  "1→2→5",
+                  "1→4→2",
+                  "2→1→4",
+                  "1→2→4",
+                  "1→2→3"
+                ],
+                "removed": [
+                  "1→6→3"
+                ],
+                "added": [
+                  "2→7→1"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": true,
+                "tokDiff": 0.6500000000000057,
+                "ageDiff": 10,
+                "youngLine": [
+                  2,
+                  7,
+                  5
+                ],
+                "tanOrders": [
+                  "1→4→2",
+                  "1→4→3",
+                  "1→2→4",
+                  "1→3→4",
+                  "2→1→4",
+                  "2→7→1",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "3→6→2",
+                  "3→6→1"
+                ],
+                "baseTanOrders": [
+                  "1→4→2",
+                  "1→4→3",
+                  "1→2→4",
+                  "1→3→4",
+                  "2→1→4",
+                  "3→1→4",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "3→6→2",
+                  "3→6→1"
+                ],
+                "shadowTanOrders": [
+                  "1→4→2",
+                  "1→4→3",
+                  "1→2→4",
+                  "1→3→4",
+                  "2→1→4",
+                  "3→1→4",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "3→6→2",
+                  "3→6→1"
+                ],
+                "removed": [
+                  "3→1→4"
+                ],
+                "added": [
+                  "2→7→1"
+                ]
               }
             }
           },
@@ -65768,6 +67790,99 @@
                   "1-4-7"
                 ]
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": false,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-3-4",
+                "1-2-4",
+                "1-2-3",
+                "1-4-7"
+              ],
+              "shadowFukuSets": [
+                "1-3-4",
+                "1-2-4",
+                "1-2-3",
+                "1-4-7"
+              ],
+              "fallback": "lineup-unavailable"
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "1→7→4",
+                  "4→2→1",
+                  "1→3→2",
+                  "1→2→3",
+                  "1→4→7",
+                  "4→1→3",
+                  "1→3→4",
+                  "4→1→2",
+                  "1→4→3",
+                  "1→2→4",
+                  "1→4→2",
+                  "2→1→4"
+                ],
+                "shadowTanOrders": [
+                  "1→7→4",
+                  "4→2→1",
+                  "1→3→2",
+                  "1→2→3",
+                  "1→4→7",
+                  "4→1→3",
+                  "1→3→4",
+                  "4→1→2",
+                  "1→4→3",
+                  "1→2→4",
+                  "1→4→2",
+                  "2→1→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "1→4→2",
+                  "1→4→3",
+                  "4→1→2",
+                  "4→1→3",
+                  "1→2→4",
+                  "1→3→4",
+                  "2→1→4",
+                  "3→1→4",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "1→2→7"
+                ],
+                "shadowTanOrders": [
+                  "1→4→2",
+                  "1→4→3",
+                  "4→1→2",
+                  "4→1→3",
+                  "1→2→4",
+                  "1→3→4",
+                  "2→1→4",
+                  "3→1→4",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "1→2→7"
+                ]
+              }
             }
           },
           "odds": {
@@ -66283,7 +68398,7 @@
               ],
               "fukuSets": [
                 {
-                  "key": "1-2-3",
+                  "key": "1-2-7",
                   "portion": "karame"
                 },
                 {
@@ -67219,6 +69334,114 @@
                 ],
                 "added": [
                   "1-4-7"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-4-7",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-4-7",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-4-7",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "removed": [
+                "1-2-3"
+              ],
+              "added": [
+                "1-2-7"
+              ]
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": null,
+                "ageDiff": null,
+                "baseTanOrders": [
+                  "1→4→5",
+                  "1→4→3",
+                  "1→7→2",
+                  "1→7→3",
+                  "1→5→2",
+                  "1→4→2",
+                  "1→2→5",
+                  "2→1→3",
+                  "1→2→4",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ],
+                "shadowTanOrders": [
+                  "1→4→5",
+                  "1→4→3",
+                  "1→7→2",
+                  "1→7→3",
+                  "1→5→2",
+                  "1→4→2",
+                  "1→2→5",
+                  "2→1→3",
+                  "1→2→4",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": null,
+                "ageDiff": null,
+                "baseTanOrders": [
+                  "1→7→2",
+                  "1→7→3",
+                  "7→1→2",
+                  "1→2→7",
+                  "1→7→5",
+                  "1→7→4",
+                  "1→4→7",
+                  "1→2→3",
+                  "1→3→2",
+                  "1→2→4",
+                  "2→1→3",
+                  "1→2→5"
+                ],
+                "shadowTanOrders": [
+                  "1→7→2",
+                  "1→7→3",
+                  "7→1→2",
+                  "1→2→7",
+                  "1→7→5",
+                  "1→7→4",
+                  "1→4→7",
+                  "1→2→3",
+                  "1→3→2",
+                  "1→2→4",
+                  "2→1→3",
+                  "1→2→5"
                 ]
               }
             }
@@ -68668,6 +70891,110 @@
                   "4-6-7"
                 ]
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "4-6-7",
+                "1-3-5",
+                "1-2-5"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "4-6-7",
+                "1-3-5",
+                "1-2-5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "4-6-7",
+                "1-3-5",
+                "1-2-5"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.4000000000000057,
+                "ageDiff": 2,
+                "baseTanOrders": [
+                  "3→1→4",
+                  "1→5→2",
+                  "3→1→5",
+                  "3→1→6",
+                  "1→5→3",
+                  "1→4→2",
+                  "1→2→4",
+                  "1→3→5",
+                  "3→1→2",
+                  "1→2→3",
+                  "1→3→2",
+                  "1→3→4"
+                ],
+                "shadowTanOrders": [
+                  "3→1→4",
+                  "1→5→2",
+                  "3→1→5",
+                  "3→1→6",
+                  "1→5→3",
+                  "1→4→2",
+                  "1→2→4",
+                  "1→3→5",
+                  "3→1→2",
+                  "1→2→3",
+                  "1→3→2",
+                  "1→3→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.4000000000000057,
+                "ageDiff": 2,
+                "baseTanOrders": [
+                  "1→5→3",
+                  "1→5→2",
+                  "5→1→3",
+                  "1→3→5",
+                  "3→1→6",
+                  "3→1→5",
+                  "1→3→2",
+                  "1→2→3",
+                  "1→3→4",
+                  "3→1→2",
+                  "1→4→3",
+                  "3→1→4"
+                ],
+                "shadowTanOrders": [
+                  "1→5→3",
+                  "1→5→2",
+                  "5→1→3",
+                  "1→3→5",
+                  "3→1→6",
+                  "3→1→5",
+                  "1→3→2",
+                  "1→2→3",
+                  "1→3→4",
+                  "3→1→2",
+                  "1→4→3",
+                  "3→1→4"
+                ]
+              }
             }
           },
           "odds": {
@@ -69212,7 +71539,7 @@
                   "3→1→4",
                   "1→5→2",
                   "3→1→5",
-                  "1→2→5",
+                  "2→6→1",
                   "1→4→2",
                   "1→3→4",
                   "2→1→4",
@@ -69563,7 +71890,7 @@
                 "1→5→2",
                 "1→5→3",
                 "5→1→2",
-                "1→2→5",
+                "2→6→1",
                 "3→1→4",
                 "1→3→5",
                 "3→1→5",
@@ -70129,6 +72456,156 @@
                 ],
                 "added": [
                   "1-3-5"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 0.37999999999999545,
+                "ageDiff": 14,
+                "youngLine": [
+                  2,
+                  6
+                ],
+                "tanOrders": [
+                  "3→1→4",
+                  "1→5→2",
+                  "3→1→5",
+                  "2→6→1",
+                  "1→4→2",
+                  "1→3→4",
+                  "2→1→4",
+                  "1→2→4",
+                  "2→1→3",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ],
+                "baseTanOrders": [
+                  "3→1→4",
+                  "1→5→2",
+                  "3→1→5",
+                  "1→2→5",
+                  "1→4→2",
+                  "1→3→4",
+                  "2→1→4",
+                  "1→2→4",
+                  "2→1→3",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ],
+                "shadowTanOrders": [
+                  "3→1→4",
+                  "1→5→2",
+                  "3→1→5",
+                  "1→2→5",
+                  "1→4→2",
+                  "1→3→4",
+                  "2→1→4",
+                  "1→2→4",
+                  "2→1→3",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ],
+                "removed": [
+                  "1→2→5"
+                ],
+                "added": [
+                  "2→6→1"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": true,
+                "tokDiff": 0.37999999999999545,
+                "ageDiff": 14,
+                "youngLine": [
+                  2,
+                  6
+                ],
+                "tanOrders": [
+                  "1→5→2",
+                  "1→5→3",
+                  "5→1→2",
+                  "2→6→1",
+                  "3→1→4",
+                  "1→3→5",
+                  "3→1→5",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "3→1→6"
+                ],
+                "baseTanOrders": [
+                  "1→5→2",
+                  "1→5→3",
+                  "5→1→2",
+                  "1→2→5",
+                  "3→1→4",
+                  "1→3→5",
+                  "3→1→5",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "3→1→6"
+                ],
+                "shadowTanOrders": [
+                  "1→5→2",
+                  "1→5→3",
+                  "5→1→2",
+                  "1→2→5",
+                  "3→1→4",
+                  "1→3→5",
+                  "3→1→5",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "3→1→6"
+                ],
+                "removed": [
+                  "1→2→5"
+                ],
+                "added": [
+                  "2→6→1"
                 ]
               }
             }
@@ -71591,6 +74068,110 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 6.929999999999993,
+                "ageDiff": 8,
+                "baseTanOrders": [
+                  "1→2→6",
+                  "5→3→1",
+                  "1→5→2",
+                  "1→5→3",
+                  "1→2→5",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→2→4",
+                  "3→1→2",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3"
+                ],
+                "shadowTanOrders": [
+                  "1→2→6",
+                  "5→3→1",
+                  "1→5→2",
+                  "1→5→3",
+                  "1→2→5",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→2→4",
+                  "3→1→2",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 6.929999999999993,
+                "ageDiff": 8,
+                "baseTanOrders": [
+                  "1→2→3",
+                  "2→1→3",
+                  "1→2→4",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→4→2",
+                  "3→2→1",
+                  "1→3→4",
+                  "1→4→3",
+                  "1→2→6",
+                  "1→2→5",
+                  "3→4→5"
+                ],
+                "shadowTanOrders": [
+                  "1→2→3",
+                  "2→1→3",
+                  "1→2→4",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→4→2",
+                  "3→2→1",
+                  "1→3→4",
+                  "1→4→3",
+                  "1→2→6",
+                  "1→2→5",
+                  "3→4→5"
+                ]
+              }
             }
           },
           "odds": {
@@ -72094,7 +74675,7 @@
               ],
               "fukuSets": [
                 {
-                  "key": "1-2-3",
+                  "key": "1-3-5",
                   "portion": "karame"
                 },
                 {
@@ -73047,6 +75628,114 @@
                 ],
                 "added": [
                   "2-6-7"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "2-6-7",
+                "1-2-7",
+                "1-5-7"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "2-6-7",
+                "1-2-7",
+                "1-5-7"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "2-6-7",
+                "1-2-7",
+                "1-5-7"
+              ],
+              "removed": [
+                "1-2-3"
+              ],
+              "added": [
+                "1-3-5"
+              ]
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 0.28999999999999204,
+                "ageDiff": 0,
+                "baseTanOrders": [
+                  "5→1→3",
+                  "5→1→2",
+                  "2→1→3",
+                  "1→7→2",
+                  "1→7→5",
+                  "1→2→7",
+                  "1→5→7",
+                  "1→7→3",
+                  "1→3→7",
+                  "1→2→3",
+                  "1→3→2",
+                  "1→3→5"
+                ],
+                "shadowTanOrders": [
+                  "5→1→3",
+                  "5→1→2",
+                  "2→1→3",
+                  "1→7→2",
+                  "1→7→5",
+                  "1→2→7",
+                  "1→5→7",
+                  "1→7→3",
+                  "1→3→7",
+                  "1→2→3",
+                  "1→3→2",
+                  "1→3→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 0.28999999999999204,
+                "ageDiff": 0,
+                "baseTanOrders": [
+                  "1→5→3",
+                  "1→5→2",
+                  "1→5→7",
+                  "1→3→5",
+                  "1→2→5",
+                  "5→1→2",
+                  "1→3→2",
+                  "1→2→3",
+                  "1→3→7",
+                  "1→7→3",
+                  "3→1→2",
+                  "5→1→3"
+                ],
+                "shadowTanOrders": [
+                  "1→5→3",
+                  "1→5→2",
+                  "1→5→7",
+                  "1→3→5",
+                  "1→2→5",
+                  "5→1→2",
+                  "1→3→2",
+                  "1→2→3",
+                  "1→3→7",
+                  "1→7→3",
+                  "3→1→2",
+                  "5→1→3"
                 ]
               }
             }
@@ -74503,6 +77192,110 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-5"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-5"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.429999999999993,
+                "ageDiff": 5,
+                "baseTanOrders": [
+                  "2→1→6",
+                  "2→1→7",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→5→2",
+                  "1→3→2",
+                  "1→2→4",
+                  "2→1→5",
+                  "1→2→5",
+                  "2→1→3",
+                  "1→2→3",
+                  "2→1→4"
+                ],
+                "shadowTanOrders": [
+                  "2→1→6",
+                  "2→1→7",
+                  "1→3→5",
+                  "1→4→2",
+                  "1→5→2",
+                  "1→3→2",
+                  "1→2→4",
+                  "2→1→5",
+                  "1→2→5",
+                  "2→1→3",
+                  "1→2→3",
+                  "2→1→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.429999999999993,
+                "ageDiff": 5,
+                "baseTanOrders": [
+                  "1→6→2",
+                  "6→1→2",
+                  "1→2→6",
+                  "2→1→6",
+                  "2→6→1",
+                  "6→2→1",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→2→5",
+                  "2→1→5",
+                  "1→2→4",
+                  "2→1→4"
+                ],
+                "shadowTanOrders": [
+                  "1→6→2",
+                  "6→1→2",
+                  "1→2→6",
+                  "2→1→6",
+                  "2→6→1",
+                  "6→2→1",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→2→5",
+                  "2→1→5",
+                  "1→2→4",
+                  "2→1→4"
+                ]
+              }
             }
           },
           "odds": {
@@ -75859,6 +78652,99 @@
                   "1-2-4",
                   "1-2-5",
                   "1-2-6"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": false,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "fallback": "lineup-unavailable"
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "1→4→6",
+                  "1→6→2",
+                  "1→2→6",
+                  "1→5→2",
+                  "1→2→5",
+                  "1→4→2",
+                  "2→1→4",
+                  "1→2→4",
+                  "2→1→3",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ],
+                "shadowTanOrders": [
+                  "1→4→6",
+                  "1→6→2",
+                  "1→2→6",
+                  "1→5→2",
+                  "1→2→5",
+                  "1→4→2",
+                  "2→1→4",
+                  "1→2→4",
+                  "2→1→3",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "lineup-unavailable",
+                "baseTanOrders": [
+                  "1→4→2",
+                  "4→1→2",
+                  "1→4→3",
+                  "1→2→4",
+                  "2→1→4",
+                  "1→3→4",
+                  "2→4→1",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→5"
+                ],
+                "shadowTanOrders": [
+                  "1→4→2",
+                  "4→1→2",
+                  "1→4→3",
+                  "1→2→4",
+                  "2→1→4",
+                  "1→3→4",
+                  "2→4→1",
+                  "1→2→3",
+                  "1→3→2",
+                  "2→1→3",
+                  "3→1→2",
+                  "1→2→5"
                 ]
               }
             }
@@ -77283,6 +80169,110 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 8.340000000000003,
+                "ageDiff": 6,
+                "baseTanOrders": [
+                  "2→1→5",
+                  "1→2→5",
+                  "1→2→6",
+                  "1→2→7",
+                  "1→3→4",
+                  "2→1→4",
+                  "1→4→2",
+                  "2→1→3",
+                  "1→2→4",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ],
+                "shadowTanOrders": [
+                  "2→1→5",
+                  "1→2→5",
+                  "1→2→6",
+                  "1→2→7",
+                  "1→3→4",
+                  "2→1→4",
+                  "1→4→2",
+                  "2→1→3",
+                  "1→2→4",
+                  "1→3→2",
+                  "1→2→3",
+                  "3→1→2"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 8.340000000000003,
+                "ageDiff": 6,
+                "baseTanOrders": [
+                  "2→5→1",
+                  "5→2→1",
+                  "1→2→5",
+                  "2→1→5",
+                  "1→5→2",
+                  "5→1→2",
+                  "1→2→3",
+                  "1→2→4",
+                  "2→1→3",
+                  "2→1→4",
+                  "1→2→6",
+                  "1→2→7"
+                ],
+                "shadowTanOrders": [
+                  "2→5→1",
+                  "5→2→1",
+                  "1→2→5",
+                  "2→1→5",
+                  "1→5→2",
+                  "5→1→2",
+                  "1→2→3",
+                  "1→2→4",
+                  "2→1→3",
+                  "2→1→4",
+                  "1→2→6",
+                  "1→2→7"
+                ]
               }
             }
           },
@@ -93923,7 +96913,7 @@
                   "2→5→1",
                   "1→7→5",
                   "7→1→2",
-                  "1→2→5",
+                  "1→7→6",
                   "1→7→2",
                   "2→3→1",
                   "1→3→2",
@@ -94450,7 +97440,7 @@
                 "1→7→3",
                 "1→2→7",
                 "2→1→7",
-                "2→7→1",
+                "1→7→5",
                 "2→5→1",
                 "1→2→3",
                 "2→1→3",
@@ -95025,6 +98015,156 @@
                 ],
                 "added": [
                   "3-4-6"
+                ]
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "3-4-6",
+                "1-2-7",
+                "1-2-5",
+                "1-3-7"
+              ],
+              "shadowFukuSets": [
+                "3-4-6",
+                "1-2-7",
+                "1-2-5",
+                "1-3-7"
+              ],
+              "fukuSets": [
+                "3-4-6",
+                "1-2-7",
+                "1-2-5",
+                "1-3-7"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 1.5300000000000011,
+                "ageDiff": 5,
+                "youngLine": [
+                  1,
+                  7
+                ],
+                "tanOrders": [
+                  "1→7→4",
+                  "1→7→3",
+                  "2→5→1",
+                  "1→7→5",
+                  "7→1→2",
+                  "1→7→6",
+                  "1→7→2",
+                  "2→3→1",
+                  "1→3→2",
+                  "2→1→3",
+                  "1→2→3",
+                  "1→2→7"
+                ],
+                "baseTanOrders": [
+                  "1→7→4",
+                  "1→7→3",
+                  "2→5→1",
+                  "1→7→5",
+                  "7→1→2",
+                  "1→2→5",
+                  "1→7→2",
+                  "2→3→1",
+                  "1→3→2",
+                  "2→1→3",
+                  "1→2→3",
+                  "1→2→7"
+                ],
+                "shadowTanOrders": [
+                  "1→7→4",
+                  "1→7→3",
+                  "2→5→1",
+                  "1→7→5",
+                  "7→1→2",
+                  "1→2→5",
+                  "1→7→2",
+                  "2→3→1",
+                  "1→3→2",
+                  "2→1→3",
+                  "1→2→3",
+                  "1→2→7"
+                ],
+                "removed": [
+                  "1→2→5"
+                ],
+                "added": [
+                  "1→7→6"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": true,
+                "tokDiff": 1.5300000000000011,
+                "ageDiff": 5,
+                "youngLine": [
+                  1,
+                  7
+                ],
+                "tanOrders": [
+                  "1→7→2",
+                  "7→1→2",
+                  "1→7→3",
+                  "1→2→7",
+                  "2→1→7",
+                  "1→7→5",
+                  "2→5→1",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→7→4"
+                ],
+                "baseTanOrders": [
+                  "1→7→2",
+                  "7→1→2",
+                  "1→7→3",
+                  "1→2→7",
+                  "2→1→7",
+                  "2→7→1",
+                  "2→5→1",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→7→4"
+                ],
+                "shadowTanOrders": [
+                  "1→7→2",
+                  "7→1→2",
+                  "1→7→3",
+                  "1→2→7",
+                  "2→1→7",
+                  "2→7→1",
+                  "2→5→1",
+                  "1→2→3",
+                  "2→1→3",
+                  "1→3→2",
+                  "3→1→2",
+                  "1→7→4"
+                ],
+                "removed": [
+                  "2→7→1"
+                ],
+                "added": [
+                  "1→7→5"
                 ]
               }
             }
@@ -96648,6 +99788,110 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "2-4-5",
+                "2-3-5",
+                "1-4-5",
+                "2-4-6"
+              ],
+              "shadowFukuSets": [
+                "2-4-5",
+                "2-3-5",
+                "1-4-5",
+                "2-4-6"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "2-3-5",
+                "1-4-5",
+                "2-4-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 0.6299999999999955,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "2→6→5",
+                  "4→2→5",
+                  "5→1→4",
+                  "5→1→2",
+                  "2→4→1",
+                  "4→2→3",
+                  "2→4→3",
+                  "4→2→1",
+                  "5→2→1",
+                  "5→2→3",
+                  "5→2→4",
+                  "2→5→4"
+                ],
+                "shadowTanOrders": [
+                  "2→6→5",
+                  "4→2→5",
+                  "5→1→4",
+                  "5→1→2",
+                  "2→4→1",
+                  "4→2→3",
+                  "2→4→3",
+                  "4→2→1",
+                  "5→2→1",
+                  "5→2→3",
+                  "5→2→4",
+                  "2→5→4"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 0.6299999999999955,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "2→6→5",
+                  "2→6→4",
+                  "4→2→1",
+                  "4→2→3",
+                  "2→4→6",
+                  "4→2→6",
+                  "5→2→4",
+                  "2→5→4",
+                  "2→4→5",
+                  "4→2→5",
+                  "5→2→3",
+                  "5→4→1"
+                ],
+                "shadowTanOrders": [
+                  "2→6→5",
+                  "2→6→4",
+                  "4→2→1",
+                  "4→2→3",
+                  "2→4→6",
+                  "4→2→6",
+                  "5→2→4",
+                  "2→5→4",
+                  "2→4→5",
+                  "4→2→5",
+                  "5→2→3",
+                  "5→4→1"
+                ]
+              }
             }
           },
           "odds": {
@@ -97144,7 +100388,7 @@
               ],
               "fukuSets": [
                 {
-                  "key": "1-2-3",
+                  "key": "1-2-4",
                   "portion": "karame"
                 },
                 {
@@ -98255,6 +101499,114 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-3",
+                "2-3-4",
+                "1-2-5",
+                "2-4-6"
+              ],
+              "shadowFukuSets": [
+                "1-2-3",
+                "2-3-4",
+                "1-2-5",
+                "2-4-6"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "2-3-4",
+                "1-2-5",
+                "2-4-6"
+              ],
+              "removed": [
+                "1-2-3"
+              ],
+              "added": [
+                "1-2-4"
+              ]
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.4099999999999966,
+                "ageDiff": 2,
+                "baseTanOrders": [
+                  "1→5→2",
+                  "2→4→1",
+                  "3→4→2",
+                  "1→2→3",
+                  "4→2→3",
+                  "2→1→3",
+                  "3→2→1",
+                  "2→4→3",
+                  "3→2→4",
+                  "2→3→1",
+                  "2→3→4",
+                  "2→4→5"
+                ],
+                "shadowTanOrders": [
+                  "1→5→2",
+                  "2→4→1",
+                  "3→4→2",
+                  "1→2→3",
+                  "4→2→3",
+                  "2→1→3",
+                  "3→2→1",
+                  "2→4→3",
+                  "3→2→4",
+                  "2→3→1",
+                  "2→3→4",
+                  "2→4→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.4099999999999966,
+                "ageDiff": 2,
+                "baseTanOrders": [
+                  "2→1→3",
+                  "1→2→3",
+                  "2→4→5",
+                  "2→3→1",
+                  "3→2→1",
+                  "3→1→2",
+                  "1→3→2",
+                  "2→3→4",
+                  "3→2→4",
+                  "2→4→3",
+                  "4→2→3",
+                  "2→4→1"
+                ],
+                "shadowTanOrders": [
+                  "2→1→3",
+                  "1→2→3",
+                  "2→4→5",
+                  "2→3→1",
+                  "3→2→1",
+                  "3→1→2",
+                  "1→3→2",
+                  "2→3→4",
+                  "3→2→4",
+                  "2→4→3",
+                  "4→2→3",
+                  "2→4→1"
+                ]
+              }
             }
           },
           "odds": {
@@ -98792,7 +102144,7 @@
                   "5→2→7",
                   "1→7→5",
                   "1→7→4",
-                  "1→5→7",
+                  "6→5→1",
                   "2→5→1",
                   "5→1→7",
                   "5→2→1",
@@ -99921,6 +103273,134 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-5-6",
+                "2-5-6"
+              ],
+              "shadowFukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-5-6",
+                "2-5-6"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-5-6",
+                "2-5-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 4.740000000000009,
+                "ageDiff": 9,
+                "youngLine": [
+                  6,
+                  5,
+                  2
+                ],
+                "tanOrders": [
+                  "5→2→7",
+                  "1→7→5",
+                  "1→7→4",
+                  "6→5→1",
+                  "2→5→1",
+                  "5→1→7",
+                  "5→2→1",
+                  "1→5→2",
+                  "5→1→2",
+                  "1→2→5",
+                  "1→7→2",
+                  "5→2→6"
+                ],
+                "baseTanOrders": [
+                  "5→2→7",
+                  "1→7→5",
+                  "1→7→4",
+                  "1→5→7",
+                  "2→5→1",
+                  "5→1→7",
+                  "5→2→1",
+                  "1→5→2",
+                  "5→1→2",
+                  "1→2→5",
+                  "1→7→2",
+                  "5→2→6"
+                ],
+                "shadowTanOrders": [
+                  "5→2→7",
+                  "1→7→5",
+                  "1→7→4",
+                  "1→5→7",
+                  "2→5→1",
+                  "5→1→7",
+                  "5→2→1",
+                  "1→5→2",
+                  "5→1→2",
+                  "1→2→5",
+                  "1→7→2",
+                  "5→2→6"
+                ],
+                "removed": [
+                  "1→5→7"
+                ],
+                "added": [
+                  "6→5→1"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 4.740000000000009,
+                "ageDiff": 9,
+                "baseTanOrders": [
+                  "5→2→1",
+                  "2→5→1",
+                  "5→2→7",
+                  "5→1→2",
+                  "1→5→2",
+                  "1→2→5",
+                  "2→1→5",
+                  "5→1→7",
+                  "1→5→7",
+                  "5→7→1",
+                  "1→7→2",
+                  "1→7→5"
+                ],
+                "shadowTanOrders": [
+                  "5→2→1",
+                  "2→5→1",
+                  "5→2→7",
+                  "5→1→2",
+                  "1→5→2",
+                  "1→2→5",
+                  "2→1→5",
+                  "5→1→7",
+                  "1→5→7",
+                  "5→7→1",
+                  "1→7→2",
+                  "1→7→5"
+                ]
               }
             }
           },
@@ -101579,6 +105059,130 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "2-5-7",
+                "2-4-7",
+                "1-2-7",
+                "1-2-4"
+              ],
+              "shadowFukuSets": [
+                "2-5-7",
+                "2-4-7",
+                "1-2-7",
+                "1-2-4"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "2-4-7",
+                "1-2-7",
+                "1-2-4"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": true,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": true,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": true,
+                "tokDiff": 4.219999999999999,
+                "ageDiff": 20,
+                "youngLine": [
+                  2,
+                  7,
+                  5
+                ],
+                "tanOrders": [
+                  "2→7→6",
+                  "2→5→1",
+                  "7→2→4",
+                  "7→2→1",
+                  "7→2→5",
+                  "2→1→7",
+                  "2→5→7",
+                  "2→7→4",
+                  "2→7→1",
+                  "2→7→5",
+                  "2→4→7",
+                  "2→7→3"
+                ],
+                "baseTanOrders": [
+                  "2→7→6",
+                  "2→5→1",
+                  "7→2→4",
+                  "7→2→1",
+                  "7→2→5",
+                  "2→1→7",
+                  "2→5→7",
+                  "2→7→4",
+                  "2→7→1",
+                  "2→7→5",
+                  "2→4→7",
+                  "2→7→3"
+                ],
+                "shadowTanOrders": [
+                  "2→7→6",
+                  "2→5→1",
+                  "7→2→4",
+                  "7→2→1",
+                  "7→2→5",
+                  "2→1→7",
+                  "2→5→7",
+                  "2→7→4",
+                  "2→7→1",
+                  "2→7→5",
+                  "2→4→7",
+                  "2→7→3"
+                ],
+                "removed": [],
+                "added": []
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 4.219999999999999,
+                "ageDiff": 20,
+                "baseTanOrders": [
+                  "7→5→2",
+                  "5→7→2",
+                  "2→7→5",
+                  "2→5→7",
+                  "7→2→5",
+                  "5→2→7",
+                  "2→7→1",
+                  "2→7→4",
+                  "7→2→1",
+                  "7→2→4",
+                  "2→7→3",
+                  "2→7→6"
+                ],
+                "shadowTanOrders": [
+                  "7→5→2",
+                  "5→7→2",
+                  "2→7→5",
+                  "2→5→7",
+                  "7→2→5",
+                  "5→2→7",
+                  "2→7→1",
+                  "2→7→4",
+                  "7→2→1",
+                  "7→2→4",
+                  "2→7→3",
+                  "2→7→6"
+                ]
               }
             }
           },
@@ -103247,6 +106851,110 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-3-4",
+                "2-3-4",
+                "1-3-7",
+                "2-3-5"
+              ],
+              "shadowFukuSets": [
+                "1-3-4",
+                "2-3-4",
+                "1-3-7",
+                "2-3-5"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "2-3-4",
+                "1-3-7",
+                "2-3-5"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.9599999999999937,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "3→4→7",
+                  "4→3→2",
+                  "3→2→1",
+                  "3→1→2",
+                  "1→3→4",
+                  "4→3→1",
+                  "3→4→2",
+                  "3→1→4",
+                  "3→4→1",
+                  "3→2→4",
+                  "3→4→6",
+                  "3→4→5"
+                ],
+                "shadowTanOrders": [
+                  "3→4→7",
+                  "4→3→2",
+                  "3→2→1",
+                  "3→1→2",
+                  "1→3→4",
+                  "4→3→1",
+                  "3→4→2",
+                  "3→1→4",
+                  "3→4→1",
+                  "3→2→4",
+                  "3→4→6",
+                  "3→4→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 2.9599999999999937,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "3→4→1",
+                  "3→4→2",
+                  "4→3→1",
+                  "3→1→4",
+                  "3→2→4",
+                  "1→3→4",
+                  "2→3→4",
+                  "3→1→2",
+                  "3→2→1",
+                  "1→3→2",
+                  "3→4→5",
+                  "3→4→7"
+                ],
+                "shadowTanOrders": [
+                  "3→4→1",
+                  "3→4→2",
+                  "4→3→1",
+                  "3→1→4",
+                  "3→2→4",
+                  "1→3→4",
+                  "2→3→4",
+                  "3→1→2",
+                  "3→2→1",
+                  "1→3→2",
+                  "3→4→5",
+                  "3→4→7"
+                ]
+              }
             }
           },
           "odds": {
@@ -103784,7 +107492,7 @@
               ],
               "fukuSets": [
                 {
-                  "key": "2-3-5",
+                  "key": "2-4-5",
                   "portion": "karame"
                 },
                 {
@@ -104925,6 +108633,114 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "2-3-5",
+                "2-5-7",
+                "1-4-5",
+                "3-5-6"
+              ],
+              "shadowFukuSets": [
+                "2-3-5",
+                "2-5-7",
+                "1-4-5",
+                "3-5-6"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "2-5-7",
+                "1-4-5",
+                "3-5-6"
+              ],
+              "removed": [
+                "2-3-5"
+              ],
+              "added": [
+                "2-4-5"
+              ]
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.049999999999997,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "4→5→2",
+                  "5→4→2",
+                  "7→2→3",
+                  "5→2→1",
+                  "5→2→4",
+                  "5→3→2",
+                  "2→5→3",
+                  "5→2→3",
+                  "5→2→7",
+                  "2→5→7",
+                  "5→4→1",
+                  "7→2→5"
+                ],
+                "shadowTanOrders": [
+                  "4→5→2",
+                  "5→4→2",
+                  "7→2→3",
+                  "5→2→1",
+                  "5→2→4",
+                  "5→3→2",
+                  "2→5→3",
+                  "5→2→3",
+                  "5→2→7",
+                  "2→5→7",
+                  "5→4→1",
+                  "7→2→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 5.049999999999997,
+                "ageDiff": 3,
+                "baseTanOrders": [
+                  "4→1→5",
+                  "1→4→5",
+                  "5→4→1",
+                  "5→1→4",
+                  "7→2→3",
+                  "7→2→5",
+                  "5→4→2",
+                  "5→1→2",
+                  "2→4→5",
+                  "2→1→5",
+                  "4→5→2",
+                  "5→2→4"
+                ],
+                "shadowTanOrders": [
+                  "4→1→5",
+                  "1→4→5",
+                  "5→4→1",
+                  "5→1→4",
+                  "7→2→3",
+                  "7→2→5",
+                  "5→4→2",
+                  "5→1→2",
+                  "2→4→5",
+                  "2→1→5",
+                  "4→5→2",
+                  "5→2→4"
+                ]
               }
             }
           },
@@ -106580,6 +110396,110 @@
                 ],
                 "removed": [],
                 "added": []
+              }
+            },
+            "leaderBantePairFuku": {
+              "applied": true,
+              "form": "leader-bante-pair-fuku-swap1",
+              "from": "2026-12-29",
+              "baseFukuSets": [
+                "1-4-7",
+                "1-5-7",
+                "1-2-7",
+                "1-4-6"
+              ],
+              "shadowFukuSets": [
+                "1-4-7",
+                "1-5-7",
+                "1-2-7",
+                "1-4-6"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-5-7",
+                "1-2-7",
+                "1-4-6"
+              ],
+              "removed": [],
+              "added": []
+            },
+            "youngLineTan": {
+              "applied": false,
+              "form": "young-line-leader-bante-swap1",
+              "from": "2026-12-29",
+              "mainTan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 5,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 6.730000000000004,
+                "ageDiff": 1,
+                "baseTanOrders": [
+                  "7→1→4",
+                  "1→3→4",
+                  "7→1→3",
+                  "1→3→7",
+                  "1→7→3",
+                  "1→4→5",
+                  "1→7→5",
+                  "1→4→7",
+                  "1→7→4",
+                  "1→5→7",
+                  "1→7→2",
+                  "7→1→5"
+                ],
+                "shadowTanOrders": [
+                  "7→1→4",
+                  "1→3→4",
+                  "7→1→3",
+                  "1→3→7",
+                  "1→7→3",
+                  "1→4→5",
+                  "1→7→5",
+                  "1→4→7",
+                  "1→7→4",
+                  "1→5→7",
+                  "1→7→2",
+                  "7→1→5"
+                ]
+              },
+              "meyasu2Tan": {
+                "applied": false,
+                "form": "young-line-leader-bante-swap1",
+                "threshold": 3,
+                "condition": false,
+                "fallback": "condition-not-met",
+                "tokDiff": 6.730000000000004,
+                "ageDiff": 1,
+                "baseTanOrders": [
+                  "1→3→7",
+                  "1→3→4",
+                  "1→3→5",
+                  "1→7→3",
+                  "7→1→5",
+                  "7→1→4",
+                  "1→7→4",
+                  "1→4→7",
+                  "1→7→5",
+                  "1→5→7",
+                  "1→4→5",
+                  "1→7→2"
+                ],
+                "shadowTanOrders": [
+                  "1→3→7",
+                  "1→3→4",
+                  "1→3→5",
+                  "1→7→3",
+                  "7→1→5",
+                  "7→1→4",
+                  "1→7→4",
+                  "1→4→7",
+                  "1→7→5",
+                  "1→5→7",
+                  "1→4→5",
+                  "1→7→2"
+                ]
               }
             }
           },

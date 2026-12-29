@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch, applyMeyasu2BanteTan, applyLineDecision } from './odds-lib.mjs';
+import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch, applyMeyasu2BanteTan, applyLineDecision, applyLeaderBantePairFuku, applyYoungLineTan } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
 import { applyLateBuildMissingVersions } from './late-build-lib.mjs';
@@ -413,7 +413,10 @@ async function main() {
       const ldMain = r.prediction.lineDecision && r.prediction.lineDecision.mainTan &&
         r.prediction.lineDecision.mainTan.applied &&
         JSON.stringify(cur) === JSON.stringify(r.prediction.lineDecision.mainTan.tanOrders);
-      const ok = ldMain || (rec && rec.applied &&
+      const ylMain = r.prediction.youngLineTan && r.prediction.youngLineTan.mainTan &&
+        r.prediction.youngLineTan.mainTan.applied &&
+        JSON.stringify(cur) === JSON.stringify(r.prediction.youngLineTan.mainTan.tanOrders);
+      const ok = ldMain || ylMain || (rec && rec.applied &&
         JSON.stringify(cur) === JSON.stringify(rec.tanOrders));
       if (!ok) applyMainAxisTan(r, dateStr);
     }
@@ -436,7 +439,11 @@ async function main() {
           r.prediction.lineDecision.meyasu2Tan.applied && gm &&
           JSON.stringify(gm.tanOrders) ===
             JSON.stringify(r.prediction.lineDecision.meyasu2Tan.tanOrders);
-        const ok = banteOnTop || ldMey || (rec && ((rec.applied && gm &&
+        const ylMey = r.prediction.youngLineTan && r.prediction.youngLineTan.meyasu2Tan &&
+          r.prediction.youngLineTan.meyasu2Tan.applied && gm &&
+          JSON.stringify(gm.tanOrders) ===
+            JSON.stringify(r.prediction.youngLineTan.meyasu2Tan.tanOrders);
+        const ok = banteOnTop || ldMey || ylMey || (rec && ((rec.applied && gm &&
           JSON.stringify(gm.tanOrders) === JSON.stringify(rec.tanOrders)) ||
           (!rec.applied && rec.fallback === 'not-final-day')));
         if (!ok) applyFinalDaySwitch(r, dateStr, finalDayInfo.get(v.id));
@@ -456,7 +463,11 @@ async function main() {
         r.prediction.lineDecision.meyasu2Tan.applied && gm &&
         JSON.stringify(gm.tanOrders) ===
           JSON.stringify(r.prediction.lineDecision.meyasu2Tan.tanOrders);
-      const ok = ldMey || (rec && rec.applied && gm &&
+      const ylMey = r.prediction.youngLineTan && r.prediction.youngLineTan.meyasu2Tan &&
+        r.prediction.youngLineTan.meyasu2Tan.applied && gm &&
+        JSON.stringify(gm.tanOrders) ===
+          JSON.stringify(r.prediction.youngLineTan.meyasu2Tan.tanOrders);
+      const ok = ldMey || ylMey || (rec && rec.applied && gm &&
         JSON.stringify(gm.tanOrders) === JSON.stringify(rec.tanOrders));
       if (!ok) applyMeyasu2BanteTan(r, dateStr);
     }
@@ -475,19 +486,79 @@ async function main() {
       const p = r.prediction;
       const curFuku = (p.gensenPicks && Array.isArray(p.gensenPicks.fukuSets))
         ? p.gensenPicks.fukuSets.map((x) => x && x.key) : null;
-      const ok = rec && rec.mainTan && rec.mainTan.applied &&
-        rec.meyasu2Tan && rec.meyasu2Tan.applied &&
+      // 先頭+番手組差替・若ライン差替が上に重なっている場合は
+      // 現在値がその形になるため、影がライン形と一致していれば
+      // ライン差替は適用済みとして再適用しない (再適用すると
+      // 若ライン形・先頭番手組形を土台にして順序と影が壊れる)。
+      const yl = p.youngLineTan;
+      const pair = p.leaderBantePairFuku;
+      const curMain = p.gensenPicks && p.gensenPicks.tanOrders
+        ? p.gensenPicks.tanOrders.hit : null;
+      const curMey = p.gensenMeyasu2 ? p.gensenMeyasu2.tanOrders : null;
+      const mainOk = rec && rec.mainTan && rec.mainTan.applied &&
+        (JSON.stringify(curMain) === JSON.stringify(rec.mainTan.tanOrders) ||
+          (yl && yl.mainTan && yl.mainTan.applied &&
+            JSON.stringify(curMain) === JSON.stringify(yl.mainTan.tanOrders) &&
+            JSON.stringify(yl.mainTan.shadowTanOrders) ===
+              JSON.stringify(rec.mainTan.tanOrders)));
+      const meyOk = rec && rec.meyasu2Tan && rec.meyasu2Tan.applied &&
+        (JSON.stringify(curMey) === JSON.stringify(rec.meyasu2Tan.tanOrders) ||
+          (yl && yl.meyasu2Tan && yl.meyasu2Tan.applied &&
+            JSON.stringify(curMey) === JSON.stringify(yl.meyasu2Tan.tanOrders) &&
+            JSON.stringify(yl.meyasu2Tan.shadowTanOrders) ===
+              JSON.stringify(rec.meyasu2Tan.tanOrders)));
+      const fukuOk = rec && rec.mainFuku && rec.mainFuku.applied &&
+        (JSON.stringify(curFuku) === JSON.stringify(rec.mainFuku.fukuSets) ||
+          (pair && pair.applied &&
+            JSON.stringify(curFuku) === JSON.stringify(pair.fukuSets) &&
+            JSON.stringify(pair.shadowFukuSets) ===
+              JSON.stringify(rec.mainFuku.fukuSets)));
+      const ok = mainOk && meyOk && fukuOk &&
         rec.rikutsuTan && rec.rikutsuTan.applied &&
-        rec.mainFuku && rec.mainFuku.applied &&
-        JSON.stringify(p.gensenPicks && p.gensenPicks.tanOrders
-          ? p.gensenPicks.tanOrders.hit : null) ===
-          JSON.stringify(rec.mainTan.tanOrders) &&
-        JSON.stringify(p.gensenMeyasu2 ? p.gensenMeyasu2.tanOrders : null) ===
-          JSON.stringify(rec.meyasu2Tan.tanOrders) &&
         JSON.stringify(p.gensenTanRikutsu) ===
-          JSON.stringify(rec.rikutsuTan.tanOrders) &&
-        JSON.stringify(curFuku) === JSON.stringify(rec.mainFuku.fukuSets);
+          JSON.stringify(rec.rikutsuTan.tanOrders);
       if (!ok) applyLineDecision(r, dateStr);
+    }
+  }
+
+  // 本線複 先頭+番手組差替1 (2026-12-29〜): 未発走レースだけ、
+  // ライン形の本線複の弱い1組を先頭+番手を含む組と差し替える
+  // (冪等)。ライン差替の後に呼ぶ。並び補完・後付け構築で材料が
+  // そろった fallback 分も再適用する。発走済み・結果入り・
+  // 過去日は触らない。
+  if (dateStr >= '2026-12-29' && dateStr === jstToday()) {
+    for (const v of data.venues) for (const r of v.races) {
+      if (!r.prediction || r.result || raceStarted(r)) continue;
+      const rec = r.prediction.leaderBantePairFuku;
+      const p = r.prediction;
+      const curFuku = (p.gensenPicks && Array.isArray(p.gensenPicks.fukuSets))
+        ? p.gensenPicks.fukuSets.map((x) => x && x.key) : null;
+      const ok = rec && rec.applied &&
+        JSON.stringify(curFuku) === JSON.stringify(rec.fukuSets);
+      if (!ok) applyLeaderBantePairFuku(r, dateStr);
+    }
+  }
+
+  // 拮抗時若いライン先頭→番手差替1 (2026-12-29〜): 未発走
+  // レースだけ、拮抗時 (本線単は先頭得点差<5、厳選（目安2位）
+  // 版単は<3、両先頭の年齢差5歳以上) に弱い1点を若いラインの
+  // 先頭→番手順列と差し替える (冪等)。条件不成立
+  // (condition-not-met) は再試行対象にしない。ライン差替の後に
+  // 呼ぶ。並び補完・後付け構築で材料がそろった fallback 分も
+  // 再適用する。発走済み・結果入り・過去日は触らない。
+  if (dateStr >= '2026-12-29' && dateStr === jstToday()) {
+    for (const v of data.venues) for (const r of v.races) {
+      if (!r.prediction || r.result || raceStarted(r)) continue;
+      const rec = r.prediction.youngLineTan;
+      const p = r.prediction;
+      const partOk = (part, cur) => part && ((part.applied &&
+        JSON.stringify(cur) === JSON.stringify(part.tanOrders)) ||
+        (!part.applied && part.fallback === 'condition-not-met'));
+      const ok = rec &&
+        partOk(rec.mainTan, p.gensenPicks && p.gensenPicks.tanOrders
+          ? p.gensenPicks.tanOrders.hit : null) &&
+        partOk(rec.meyasu2Tan, p.gensenMeyasu2 ? p.gensenMeyasu2.tanOrders : null);
+      if (!ok) applyYoungLineTan(r, dateStr);
     }
   }
 
