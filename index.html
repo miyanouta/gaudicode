@@ -168,6 +168,7 @@
   .gensen-chip .set{font-size:17px;font-weight:800;color:#fff;letter-spacing:.03em;white-space:nowrap}
   .gensen-chip .odds{font-size:14.5px;color:var(--gold);font-weight:800;margin-left:auto;white-space:nowrap}
   .gensen-chip.hit{border-color:var(--gold);box-shadow:0 0 10px rgba(255,176,32,.5)}
+  .sim-match{font-size:11px;color:#38e1c6;font-weight:800;white-space:nowrap}
   .gensen-tan-toggle{margin:6px 0 8px}
   details.ura-fold summary{cursor:pointer;color:var(--gold);font-size:14.5px;font-weight:700}
   .class-chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--accent2);color:var(--accent2);background:rgba(77,163,255,.08);margin-bottom:10px}
@@ -2070,6 +2071,29 @@ function scenarioSimDisplay(race){
   return { s: s2, assumedSolo: !!s2 };
 }
 
+// 厳選買い目とシミュレーション買い目の合致 (2026-12-29 雅樹さん指示
+// 「厳選買い目とシュミレーション買い目が合致したやつを何らかの表示で」):
+// 5パターンの想定上位3車について、三連複の組と想定順位どおりの順列を
+// 集め、厳選セット側で合致した組・順列に「◆合致A」等の印を付ける。
+// 表示専用で買い目・的中判定・形式は変えない。
+function simMatchOf(race){
+  const { s } = scenarioSimDisplay(race);
+  if(!s) return null;
+  const sets = {}, orders = {};
+  [['A', s.topA], ['B', s.topB], ['C', s.topC], ['D', s.topD], ['E', s.topE]].forEach(([L, t]) => {
+    if(!Array.isArray(t) || t.length !== 3 || new Set(t).size !== 3) return;
+    const setKey = t.slice().sort((a, b) => a - b).join('-');
+    const ordKey = t.join('→');
+    (sets[setKey] = sets[setKey] || []).push(L);
+    (orders[ordKey] = orders[ordKey] || []).push(L);
+  });
+  return { sets, orders };
+}
+function simMatchMark(map, key){
+  const ls = map && map[key];
+  return ls ? '<span class="sim-match" title="シミュレーション買い目（パターン' + ls.join('・') + '）と合致">◆合致' + ls.join('') + '</span> ' : '';
+}
+
 function renderScenario(race){
   const { s, assumedSolo } = scenarioSimDisplay(race);
   if(!s) return '<details class="scen-fold"><summary>展開シミュレーション（図式・5パターン） ▼</summary>' +
@@ -2153,7 +2177,7 @@ function renderScenarioBets(race){
     return '<div class="scen-bet-row"><b>' + L + '</b>：' + showCombo(c) + '</div>';
   }).join('');
   return '<div class="card scen-bets-card"><h4>シミュレーション買い目 <span class="anim-note">三連複・表示専用</span></h4>' +
-    '<div class="scen-bets-note">各パターンの想定上位3人をそのまま三連複の組にした参考表示です。GAUDICODE予想の買い目（鉄板／バランス／勝負）とは別枠で、予想には含まれません。' + (assumedSolo ? '並び未取得のため全員単騎と仮定した参考値です。' : '') + '</div>' +
+    '<div class="scen-bets-note">各パターンの想定上位3人をそのまま三連複の組にした参考表示です。GAUDICODE予想の買い目（鉄板／バランス／勝負）とは別枠で、予想には含まれません。厳選買い目と合致した組・順列には、厳選側に<span class="sim-match">◆合致</span>の印が付きます。' + (assumedSolo ? '並び未取得のため全員単騎と仮定した参考値です。' : '') + '</div>' +
     betRows +
     '<div class="scen-bets-total">合計 ' + uniqCombos.length + '点' + (uniqCombos.length ? '：' + uniqCombos.map(showCombo).join(' ／ ') : '') + '</div></div>';
 }
@@ -2327,6 +2351,7 @@ function renderContent(){
       const useG2 = pmMode === 'gensen2' && !!g2Info;
       const rkInfo = pmMode === 'rikutsu' ? rikutsuPlansOf(r) : null;
       const useRK = pmMode === 'rikutsu' && !!rkInfo;
+      const simMatch = simMatchOf(r);
       const dispPlans = useRK ? rkInfo.plans : p.plans;
       const dispPlansTan = (useRK && rkInfo.plansTan) ? rkInfo.plansTan : p.plansTan;
       html += '<p class="pm-current mode-' + pmMode + '"><span style="color:var(--sub)">いま表示している版：</span><span class="pm-current-name">' + VERSION_META[pmMode].label + '</span></p>' +
@@ -2355,9 +2380,9 @@ function renderContent(){
           '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">基準：目安2位パターン' + esc(g2Info.pattern || '') + 'の最終周回1・2着 ' + (Array.isArray(g2Info.pair) ? g2Info.pair.join('・') + '番' : '') + '</div>' +
           (gensenPairIdPctText(r, g2Info.pair) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">' + esc(gensenPairIdPctText(r, g2Info.pair)) + '</div>' : '') +
           '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">厳選・三連複（4組）</div>' +
-          g2Info.fukuSets.map(c=>{ const o = (r.odds && typeof r.odds[c] === 'number' && Number.isFinite(r.odds[c]) && r.odds[c] < 9999) ? r.odds[c].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(c); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + ((thinReturnOf(r, 'meyasu2Fuku') && Array.isArray(thinReturnOf(r, 'meyasu2Fuku').added) && thinReturnOf(r, 'meyasu2Fuku').added.includes(c)) ? '薄め補充' : (gensenFukuKarameOf(r, 'meyasu2') ? '単組上位' : '目安2位')) + '</span><span class="set">' + greenCombo(c) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+          g2Info.fukuSets.map(c=>{ const o = (r.odds && typeof r.odds[c] === 'number' && Number.isFinite(r.odds[c]) && r.odds[c] < 9999) ? r.odds[c].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(c); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + ((thinReturnOf(r, 'meyasu2Fuku') && Array.isArray(thinReturnOf(r, 'meyasu2Fuku').added) && thinReturnOf(r, 'meyasu2Fuku').added.includes(c)) ? '薄め補充' : (gensenFukuKarameOf(r, 'meyasu2') ? '単組上位' : '目安2位')) + '</span><span class="set">' + greenCombo(c) + '</span>' + simMatchMark(simMatch && simMatch.sets, c.split('-').map(Number).sort((a,b)=>a-b).join('-')) + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
           '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">厳選セットの並び（三連単12点）</div>' +
-          '<div class="combos" style="font-size:15px">' + g2Info.tanOrders.map(o=>((finalDaySwitchOf(r) ? '<span style="font-size:11px;color:var(--accent)">最終日切替 </span>' : '') + ((patternGuaranteeOf(r, 'meyasu2Tan') && Array.isArray(patternGuaranteeOf(r, 'meyasu2Tan').added) && patternGuaranteeOf(r, 'meyasu2Tan').added.includes(o)) ? '<span style="font-size:11px;color:var(--accent)">パターン補充 </span>' : '') + ((g2Info.nineCar && Array.isArray(g2Info.nineCar.added) && g2Info.nineCar.added.includes(o)) ? '<span style="font-size:11px;color:var(--accent)">9車補充 </span>' : '') + wrapHit(greenCombo(o), hitTan(o)))).join(' ／ ') + '</div>' +
+          '<div class="combos" style="font-size:15px">' + g2Info.tanOrders.map(o=>(simMatchMark(simMatch && simMatch.orders, o) + (finalDaySwitchOf(r) ? '<span style="font-size:11px;color:var(--accent)">最終日切替 </span>' : '') + ((patternGuaranteeOf(r, 'meyasu2Tan') && Array.isArray(patternGuaranteeOf(r, 'meyasu2Tan').added) && patternGuaranteeOf(r, 'meyasu2Tan').added.includes(o)) ? '<span style="font-size:11px;color:var(--accent)">パターン補充 </span>' : '') + ((g2Info.nineCar && Array.isArray(g2Info.nineCar.added) && g2Info.nineCar.added.includes(o)) ? '<span style="font-size:11px;color:var(--accent)">9車補充 </span>' : '') + wrapHit(greenCombo(o), hitTan(o)))).join(' ／ ') + '</div>' +
           '</div>';
       } else {
       html += '<div class="plan-tabs">' + tiers.map(([k,label])=>
@@ -2500,9 +2525,9 @@ function renderContent(){
               '<button type="button" class="' + (gensenTanMode === 'hit' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'hit') + '" onclick="setGensenTanMode(\'hit\')">的中重視</button>' +
               '<button type="button" class="' + (gensenTanMode === 'rec' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'rec') + '" onclick="setGensenTanMode(\'rec\')">回収重視</button></span></div>' : '') +
             (gsComputed ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">このレースの三連単・勝負は本命頭フォーメーションで作られているため、厳選セットの並びを併記します。</div>' : '') +
-            gsSets.map((s,i)=>{ const o = (r.odds && validOdds(r.odds[s])) ? r.odds[s].toFixed(1) + '倍' : 'オッズ無し'; const hit = !g2Shown && hitPuku(s); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + (gsLabels[i] || '追加') + '</span><span class="set">' + greenCombo(s) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+            gsSets.map((s,i)=>{ const o = (r.odds && validOdds(r.odds[s])) ? r.odds[s].toFixed(1) + '倍' : 'オッズ無し'; const hit = !g2Shown && hitPuku(s); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + (gsLabels[i] || '追加') + '</span><span class="set">' + greenCombo(s) + '</span>' + simMatchMark(simMatch && simMatch.sets, s) + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
             '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">厳選セットの並び（三連単）</div>' +
-            '<div class="combos" style="font-size:15px">' + gsOrders.map(o=>wrapHit(greenCombo(o), !g2Shown && hitTan(o))).join(' ／ ') + '</div>' +
+            '<div class="combos" style="font-size:15px">' + gsOrders.map(o=>simMatchMark(simMatch && simMatch.orders, o) + wrapHit(greenCombo(o), !g2Shown && hitTan(o))).join(' ／ ') + '</div>' +
             '</div>';
         }
         // 厳選・三連複（4点）。2026-12-02 採用 V0 = 方式Dプール4セットそのまま（凍結11/09–12/01で的中49.2%/回収72.6%）。
@@ -2523,7 +2548,7 @@ function renderContent(){
             const fuku4Hit = !g2Shown && fuku4.some(s=>hitPuku(s.key));
             html += '<div class="gensen-box' + (fuku4Hit ? ' hit' : '') + '">' +
               '<div class="gensen-title">✦ 厳選・三連複（4点）' + (rkFukuSets ? '（理屈版）' : '') + (fuku4Hit ? ' <span class="hit-badge hit">🎯 的中</span>' : '') + '</div>' +
-              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = !g2Shown && hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : s.portion === 'outside' ? 'プール外最安' : s.portion === 'market' ? '市場最安' : s.portion === 'karame' ? '単組上位' : s.portion === 'pairAxis' ? '対軸' : s.portion === 'styleSashi' ? '差し度' : s.portion === 'styleNige' ? '逃寄せ' : s.portion === 'patternTop' ? 'パターン組' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+              fuku4.map(s=>{ const o = (r.odds && validOdds(r.odds[s.key])) ? r.odds[s.key].toFixed(1) + '倍' : 'オッズ無し'; const hit = !g2Shown && hitPuku(s.key); const label = s.portion === 'teppan' ? '鉄板' : s.portion === 'balance' ? 'バランス追加' : s.portion === 'shoubu' ? '勝負追加' : s.portion === 'outside' ? 'プール外最安' : s.portion === 'market' ? '市場最安' : s.portion === 'karame' ? '単組上位' : s.portion === 'pairAxis' ? '対軸' : s.portion === 'styleSashi' ? '差し度' : s.portion === 'styleNige' ? '逃寄せ' : s.portion === 'patternTop' ? 'パターン組' : 'プール'; return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">' + label + '</span><span class="set">' + greenCombo(s.key) + '</span>' + simMatchMark(simMatch && simMatch.sets, s.key) + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
               '</div>';
           }
         }
