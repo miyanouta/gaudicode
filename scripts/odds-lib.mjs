@@ -2004,14 +2004,20 @@ export function applyMainPatternTan(race, dateStr = null) {
   return rec.applied;
 }
 
-// 本線単 軸1・2着位置差替 本番適用 (2026-12-29 ユーザー指示「本線単に
-// 軸1・2着位置差替を次の生成から入れる」。単12点不変):
+// 本線単 軸1・2着位置差替 【保留中・本番適用しない】
+// 2026-12-29、選択肢タップを受けて12/30生成から入れる形にしたが、
+// ユーザー指摘「まだ変えるとは言ってない」「いいけど、必ず確認
+// じゃなかった？」により同日保留に戻した。構成変更は数字提示→
+// ユーザーの言葉での判断が必須で、タップは承認ではない。再開は
+// 数字を提示してユーザーの言葉で判断をもらってから、日付ゲートを
+// 設定し直すこと。それまで MAIN_AXIS_TAN_FROM=null で適用されない。
+// (単12点不変の形自体は測定済みとしてコードを残す):
 //   軸=競走得点1位 (欠車除外、同点は車番小さい方) が1・2着位置に
 //   無い点を外し、軸が1・2着位置にある順列の素PL上位で補う
 //   (平均差替1.84点): 33.6/67.3(除66.1)→35.0/71.3(除69.6)
 // 測定は凍結1,535R・約55形探索で選択バイアスあり (pm-lib参照)。
-// 次の生成 (2026-12-30生成分) から適用する日付ゲート。今日分・
-// 過去日・公開済みは触らない。土台は本線単パターン差替2適用後の
+// 日付ゲートは保留のため無効 (null)。今日分・過去日・公開済みは
+// 触らない。土台は本線単パターン差替2適用後の
 // 本線単のため、呼び出し側は applyStylePersonality /
 // applyPatternGuarantee / applyThinReturn / applyMainPatternTan の
 // 後に呼ぶこと (影にはそれら適用後の状態が残る)。旧形は
@@ -2020,11 +2026,11 @@ export function applyMainPatternTan(race, dateStr = null) {
 // 土台にして冪等にし、土台が作り直されていたら現在値を土台にする。
 // 材料が無い場合は fallback 記録で従来形のまま。新しい区分値は
 // 足さない。
-const MAIN_AXIS_TAN_FROM = '2026-12-30';
+const MAIN_AXIS_TAN_FROM = null; // 保留中 (2026-12-29 ユーザー指摘により無効化)
 export function applyMainAxisTan(race, dateStr = null) {
   const p = race && race.prediction;
   if (!p) return false;
-  if (typeof dateStr !== 'string' || dateStr < MAIN_AXIS_TAN_FROM) return false;
+  if (!MAIN_AXIS_TAN_FROM || typeof dateStr !== 'string' || dateStr < MAIN_AXIS_TAN_FROM) return false;
   const cur = (p.gensenPicks && p.gensenPicks.tanOrders &&
     Array.isArray(p.gensenPicks.tanOrders.hit) && p.gensenPicks.tanOrders.hit.length === 12)
     ? p.gensenPicks.tanOrders.hit : null;
