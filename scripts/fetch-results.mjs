@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch } from './odds-lib.mjs';
+import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch, applyMeyasu2BanteTan } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
 import { applyLateBuildMissingVersions } from './late-build-lib.mjs';
@@ -426,12 +426,29 @@ async function main() {
         if (!r.prediction || r.result || raceStarted(r)) continue;
         const rec = r.prediction.finalDaySwitch;
         const gm = r.prediction.gensenMeyasu2;
-        const ok = rec && ((rec.applied && gm &&
+        const banteRec = r.prediction.meyasu2BanteTan;
+        const banteOnTop = banteRec && banteRec.applied && gm &&
+          JSON.stringify(gm.tanOrders) === JSON.stringify(banteRec.tanOrders);
+        const ok = banteOnTop || (rec && ((rec.applied && gm &&
           JSON.stringify(gm.tanOrders) === JSON.stringify(rec.tanOrders)) ||
-          (!rec.applied && rec.fallback === 'not-final-day'));
+          (!rec.applied && rec.fallback === 'not-final-day')));
         if (!ok) applyFinalDaySwitch(r, dateStr, finalDayInfo.get(v.id));
       }
     } catch (e) { console.log(`[最終日切替] 失敗 (結果取得は止めない): ${e.message || e}`); }
+  }
+
+  // 厳選（目安2位）版単 番手1着差替2 (2026-12-29〜): 未発走レースだけ、
+  // 最終日切替適用後の厳選版単の弱い2点を番手1着順列と差し替える
+  // (冪等)。発走済み・結果入り・過去日は触らない。
+  if (dateStr >= '2026-12-29' && dateStr === jstToday()) {
+    for (const v of data.venues) for (const r of v.races) {
+      if (!r.prediction || r.result || raceStarted(r)) continue;
+      const rec = r.prediction.meyasu2BanteTan;
+      const gm = r.prediction.gensenMeyasu2;
+      const ok = rec && rec.applied && gm &&
+        JSON.stringify(gm.tanOrders) === JSON.stringify(rec.tanOrders);
+      if (!ok) applyMeyasu2BanteTan(r, dateStr);
+    }
   }
 
   const [Y, M, D] = dateStr.split('-');

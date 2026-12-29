@@ -1653,3 +1653,41 @@ export function thinMeyasu2FukuSwap1(fukuSets, riders, sim) {
   if (out.length !== 4 || new Set(out).size !== 4) return null;
   return { fukuSets: out, removed: [...drop], added, condition: true, top2 };
 }
+
+// 厳選（目安2位）版単 番手1着差替2 (2026-12-29 ユーザー指示
+// 「いれる今から」)。測定 (theory-set/keirin-sim-deviation-20261229、
+// 厳選版導入後499R、約51形探索で選択バイアスあり、厳密ゲート通過):
+// 展開想定は先頭逃げ切りを過大評価し番手差しが薄いため、厳選版単の
+// 素PL最弱2点を、番手 (並び各ライン2番手) が1着位置にある全順列の
+// 素PL上位2点 (既存分を除く新規) と差し替える:
+//   37.5/67.8(除63.5)→38.7/69.9(除65.6)、前半36.5/74.6→37.8/76.9、
+//   後半38.4/61.1→39.6/62.9 (レポート記載の全体回収71.5は再現時に
+//   69.9で、両半分・最大除きは一致。71.5は差替1の値)。
+// 土台は最終日切替適用後の厳選版単 (測定が公開買い目基準のため)。
+// 単12点不変、旧形は影保存し週次別集計㉔で判定する。
+export function meyasu2BanteTanSwap2(orders, riders, lineup) {
+  if (!Array.isArray(orders) || orders.length !== 12) return null;
+  if (new Set(orders).size !== 12) return null;
+  if (!Array.isArray(lineup) || !lineup.length) return null;
+  const plain = stylePlContext(riders, null);
+  if (!plain) return null;
+  const bante = new Set(lineup.filter((g) => Array.isArray(g) && g.length >= 2).map((g) => g[1]));
+  if (!bante.size) return null;
+  const nums = (riders || []).map((x) => x.num);
+  const all = [];
+  for (const a of nums) if (bante.has(a))
+    for (const b of nums) if (b !== a)
+      for (const c of nums) if (c !== a && c !== b)
+        all.push({ o: [a, b, c], p: plain.p3(a, b, c) });
+  all.sort((x, y) => y.p - x.p);
+  const added = all.map((x) => x.o.join('→')).filter((c) => !orders.includes(c)).slice(0, 2);
+  if (!added.length) return { picks: [...orders], removed: [], added: [] };
+  const scored = orders.map((key) => {
+    const o = styleParseO(key);
+    return { key, p: plain.p3(o[0], o[1], o[2]) };
+  }).sort((a, b) => a.p - b.p);
+  const drop = new Set(scored.slice(0, added.length).map((x) => x.key));
+  const picks = [...orders.filter((x) => !drop.has(x)), ...added];
+  if (picks.length !== 12 || new Set(picks).size !== 12) return null;
+  return { picks, removed: [...drop], added };
+}

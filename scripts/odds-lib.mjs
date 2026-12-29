@@ -1,4 +1,4 @@
-import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1 } from './pm-lib.mjs';
+import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1, meyasu2BanteTanSwap2 } from './pm-lib.mjs';
 
 // 三連複オッズの取得・解析と、期待値モデル (共有ライブラリ)
 // オッズページ: racedetail URL + ?pageType=odds&kakeshikiType=3renhuku
@@ -2123,5 +2123,51 @@ export function applyFinalDaySwitch(race, dateStr = null, info = null) {
     rec.tanOrders = [...rik];
   }
   p.finalDaySwitch = rec;
+  return rec.applied;
+}
+
+// 厳選（目安2位）版単 番手1着差替2 本番適用 (2026-12-29 ユーザー指示
+// 「いれる今から」。単12点不変):
+//   厳選版単の素PL最弱2点を、番手が1着位置にある順列の素PL上位2点
+//   (「番手補充」表示) と差し替える: 499Rで 37.5/67.8(除63.5)→
+//   38.7/69.9(除65.6)、両半分とも両方上、厳密ゲート通過
+//   (pm-lib参照。約51形探索で選択バイアスあり)。
+// 日付ゲート2026-12-29。今日の未発走分から適用し、発走済み・過去日・
+// 公開済みは呼び出し側で触らない。土台は最終日切替適用後の厳選版単
+// (測定が公開買い目基準のため、最終日は理屈版単に重なる)。呼び出し側は
+// applyPatternGuarantee / applyThinReturn / applyFinalDaySwitch の後に
+// 呼ぶこと。旧形は prediction.meyasu2BanteTan.shadowTanOrders に影保存
+// し週次別集計㉔で判定する。再適用時は現在値が記録の新形と一致する
+// 場合だけ影を土台にして冪等にし、土台が作り直されていたら現在値を
+// 土台にする。新しい区分値は足さない。
+const MEYASU2_BANTE_TAN_FROM = '2026-12-29';
+export function applyMeyasu2BanteTan(race, dateStr = null) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  if (typeof dateStr !== 'string' || dateStr < MEYASU2_BANTE_TAN_FROM) return false;
+  const gm = p.gensenMeyasu2;
+  const cur = (gm && gm.applied && Array.isArray(gm.tanOrders) && gm.tanOrders.length === 12)
+    ? gm.tanOrders : null;
+  const prev = (p.meyasu2BanteTan && p.meyasu2BanteTan.applied) ? p.meyasu2BanteTan : null;
+  const base = (prev && cur && Array.isArray(prev.tanOrders) &&
+    JSON.stringify(cur) === JSON.stringify(prev.tanOrders) &&
+    Array.isArray(prev.shadowTanOrders) && prev.shadowTanOrders.length === 12)
+    ? [...prev.shadowTanOrders]
+    : (cur ? [...cur] : null);
+  const built = base ? meyasu2BanteTanSwap2(base, race.riders, race.lineup) : null;
+  const rec = {
+    applied: false, form: 'bante-first-plainpl-swap2',
+    from: MEYASU2_BANTE_TAN_FROM, shadowTanOrders: base,
+  };
+  if (built) {
+    gm.tanOrders = built.picks;
+    rec.applied = true;
+    rec.tanOrders = built.picks;
+    rec.removed = built.removed;
+    rec.added = built.added;
+  } else {
+    rec.fallback = base ? 'lineup-unavailable' : 'gensen-meyasu2-unavailable';
+  }
+  p.meyasu2BanteTan = rec;
   return rec.applied;
 }
