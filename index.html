@@ -117,21 +117,23 @@
   .plan-panel .ana{margin-top:8px;font-size:13.5px;color:var(--accent)}
   /* 版表示・変更ボタン (2026-12-21 雅樹さん指示「現行版の表示を見やすい
      ところに色を目立つように」「変更ボタンも分かりやすく」・表示のみ)。
-     版ごとの色: 現行版=金 / 厳選（目安2位）版=青緑 / 理屈版=紫 / 直感力版=赤橙。
+     版ごとの色: 現行版=金 / 厳選（目安2位）版=青緑 / 理屈版=紫 / 直感力版=赤橙 / 最終形態版=桃。
      アプリ版と同じ色・同じ文言。 */
   .version-banner{margin:10px 12px 0;padding:10px 12px;border:3px solid #ffb020;border-radius:14px;background:var(--panel);box-shadow:0 0 18px rgba(255,176,32,.35)}
   .version-banner.mode-gensen2{border-color:#2ee6c8;box-shadow:0 0 18px rgba(46,230,200,.35)}
   .version-banner.mode-rikutsu{border-color:#c792ff;box-shadow:0 0 18px rgba(167,139,250,.4)}
   .version-banner.mode-tenkai{border-color:#ff7a59;box-shadow:0 0 18px rgba(255,122,89,.4)}
+  .version-banner.mode-mixed{border-color:#ff5da2;box-shadow:0 0 18px rgba(255,93,162,.4)}
   .version-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
   .version-head .vh-label{font-size:12px;font-weight:800;color:var(--sub)}
   .version-head .vh-name{font-size:22px;font-weight:900;line-height:1.2;color:#ffb020}
   .version-banner.mode-gensen2 .vh-name{color:#2ee6c8}
   .version-banner.mode-rikutsu .vh-name{color:#c792ff}
   .version-banner.mode-tenkai .vh-name{color:#ff7a59}
+  .version-banner.mode-mixed .vh-name{color:#ff5da2}
   .version-head .vh-desc{font-size:14px;font-weight:700}
-  .version-btns{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;gap:8px;margin-top:10px}
-  .pm-toggle{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;gap:8px;margin:6px 0 0}
+  .version-btns{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr 1.1fr;gap:8px;margin-top:10px}
+  .pm-toggle{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr 1.1fr;gap:8px;margin:6px 0 0}
   .pm-btn{min-height:56px;border:2px solid #7c8db3;background:var(--panel2);color:var(--text,#eef1f8);border-radius:12px;padding:6px 6px;font-size:15px;line-height:1.25;cursor:pointer;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:.15s}
   .pm-btn .pm-sub{display:block;font-size:11px;font-weight:800;color:var(--sub)}
   .pm-btn.active{border-color:transparent}
@@ -140,14 +142,17 @@
   .pm-btn.active.mode-gensen2{background:linear-gradient(135deg,#2ee6c8,#00b7ff);color:#03202b;box-shadow:0 4px 16px rgba(0,183,255,.55)}
   .pm-btn.active.mode-rikutsu{background:linear-gradient(135deg,#d8b4fe,#a78bfa);color:#2a1065;box-shadow:0 4px 16px rgba(167,139,250,.55)}
   .pm-btn.active.mode-tenkai{background:linear-gradient(135deg,#ffb199,#ff7a59);color:#3d1408;box-shadow:0 4px 16px rgba(255,122,89,.55)}
+  .pm-btn.active.mode-mixed{background:linear-gradient(135deg,#ffb3d1,#ff5da2);color:#3d0a20;box-shadow:0 4px 16px rgba(255,93,162,.55)}
   .pm-current{margin:13px 0 0;font-size:14px;font-weight:800}
   .pm-current .pm-current-name{font-size:18px;font-weight:900;color:#ffb020}
   .pm-current.mode-gensen2 .pm-current-name{color:#2ee6c8}
   .pm-current.mode-rikutsu .pm-current-name{color:#c792ff}
   .pm-current.mode-tenkai .pm-current-name{color:#ff7a59}
+  .pm-current.mode-mixed .pm-current-name{color:#ff5da2}
   .pm-label{display:inline-block;margin-top:8px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#2ee6c8,#00b7ff);color:#03202b}
   .pm-label.mode-rikutsu{background:linear-gradient(135deg,#d8b4fe,#a78bfa);color:#2a1065}
   .pm-label.mode-tenkai{background:linear-gradient(135deg,#ffb199,#ff7a59);color:#3d1408}
+  .pm-label.mode-mixed{background:linear-gradient(135deg,#ffb3d1,#ff5da2);color:#3d0a20}
   .pm-note{margin:8px 0 0;padding:7px 11px;border:1px solid rgba(109,185,255,.5);border-radius:10px;background:rgba(47,127,224,.10);color:#a8d4ff;font-size:12.5px;font-weight:700}
   .pm-hit{margin-top:6px;font-size:13px;font-weight:800;color:#a8d4ff}
   .rec-chip{display:inline-block;margin:2px 0 8px;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700}
@@ -398,15 +403,16 @@ function setGensenTanMode(m){
 // PM単 (三連単・鉄板/バランスの本線) と plansPM 等の影集計用保存は継続し、
 // 外すのはPM版三連複の切替表示のみ。保存済みの 'pm' 選択は厳選版に読み替える。
 let pmMode = 'current';
-try{ const savedPmMode = localStorage.getItem('gaudi-pm-mode'); pmMode = savedPmMode === 'rikutsu' ? 'rikutsu' : savedPmMode === 'tenkai' ? 'tenkai' : (savedPmMode === 'gensen2' || savedPmMode === 'pm') ? 'gensen2' : 'current'; }catch(_){ }
+try{ const savedPmMode = localStorage.getItem('gaudi-pm-mode'); pmMode = savedPmMode === 'rikutsu' ? 'rikutsu' : savedPmMode === 'tenkai' ? 'tenkai' : savedPmMode === 'mixed' ? 'mixed' : (savedPmMode === 'gensen2' || savedPmMode === 'pm') ? 'gensen2' : 'current'; }catch(_){ }
 const VERSION_META = {
   current:{ label:'現行版', desc:'鉄板／バランス／勝負の買い目を表示中' },
   gensen2:{ label:'厳選（目安2位）版', desc:'厳選の三連複・三連単だけを表示中' },
   rikutsu:{ label:'理屈版', desc:'理屈3種類で組んだ買い目を表示中' },
-  tenkai:{ label:'直感力版', desc:'B上位3車の3想定で組んだ買い目を表示中' }
+  tenkai:{ label:'直感力版', desc:'B上位3車の3想定で組んだ買い目を表示中' },
+  mixed:{ label:'最終形態版', desc:'既存4版を版重みで混ぜた買い目を表示中' }
 };
 function versionBtnsHtml(){
-  return ['current','gensen2','rikutsu','tenkai'].map(m =>
+  return ['current','gensen2','rikutsu','tenkai','mixed'].map(m =>
     '<button type="button" class="pm-btn mode-' + m + (pmMode === m ? ' active' : '') + '" aria-pressed="' + (pmMode === m) + '" aria-label="' + VERSION_META[m].label + 'に変更" onclick="setPmMode(\'' + m + '\')">' +
     (pmMode === m ? '✓ ' : '') + VERSION_META[m].label +
     '<span class="pm-sub">' + (pmMode === m ? '表示中' : '押して変更') + '</span></button>'
@@ -423,7 +429,7 @@ function renderVersionBanner(){
     '<div class="version-btns" role="group" aria-label="版の変更">' + versionBtnsHtml() + '</div>';
 }
 function setPmMode(m){
-  if(m !== 'gensen2' && m !== 'current' && m !== 'rikutsu' && m !== 'tenkai') return;
+  if(m !== 'gensen2' && m !== 'current' && m !== 'rikutsu' && m !== 'tenkai' && m !== 'mixed') return;
   pmMode = m;
   try{ localStorage.setItem('gaudi-pm-mode', m); }catch(_){ }
   renderVersionBanner();
@@ -765,6 +771,22 @@ function tenkaiOf(r){
   return null;
 }
 
+// 最終形態版 (2026-12-30 雅樹さん指示「混ぜた最終形態を5個目に作って
+// 過去の反映も」): 既存4版 (現行/厳選（目安2位）/理屈/直感力) の
+// 買い目を版重みで混ぜる5つ目の追加版 (段なし、三連複4組+三連単
+// 12点)。生成側 scripts/odds-lib.mjs applyMixed の保存値
+// (prediction.mixed) だけを使い、後付け計算はしない (2026-12-30の
+// 未発走レースから記録。過去分は後付け参考として保存済み)。
+function mixedOf(r){
+  const p = r && r.prediction; if(!p) return null;
+  const ok = a => Array.isArray(a) && a.length && a.every(c=>typeof c==='string');
+  const mx = p.mixed;
+  if(mx && mx.applied && ok(mx.fukuSets) && ok(mx.tanOrders))
+    return { fukuSets: mx.fukuSets, tanOrders: mx.tanOrders,
+      retrospective: !!mx.retrospective };
+  return null;
+}
+
 // Id% (2026-12-21 雅樹さん指示「Id%を表示に入れる」): コメント【戦術モデル】の
 // Id:高い/強い/中/低い に「1・2着に入る推定%」を併記する表示のみの計算。
 // 式は PL勝率+Id区分のロジスティック (全データfit係数、過去検証2,936Rで
@@ -1019,6 +1041,18 @@ function gensenHitInfo(r){
     // 直感力版が無いレースでも、本線厳選の判定に落とさない
     return null;
   }
+  if(pmMode === 'mixed'){
+    const mx = mixedOf(r);
+    if(mx){
+      const norm2 = c => String(c).replace(/→/g,'-').split('-').map(Number);
+      return {
+        tan: mx.tanOrders.some(o => norm2(o).join('-') === z.top3.map(Number).join('-')),
+        fuku: mx.fukuSets.some(o => norm2(o).slice().sort((a,b)=>a-b).join('-') === z.top3.map(Number).slice().sort((a,b)=>a-b).join('-'))
+      };
+    }
+    // 最終形態版が無いレースでも、本線厳選の判定に落とさない
+    return null;
+  }
   if(pmMode === 'rikutsu'){ const rkG = rikutsuGensenOf(r); if(rkG) orders = rkG.orders; }
   if(!orders){ const t = gensenTanOrdersOf(p); if(t) orders = t[gensenTanMode] || t.hit; }
   if(!orders && p.tanBasis === 'gensen' && p.plansTan && Array.isArray(p.plansTan.shoubu) && p.plansTan.shoubu.length) orders = p.plansTan.shoubu;
@@ -1098,6 +1132,19 @@ function versionGlowInfo(r){
     return { mode:'tenkai', unavailable:true, any:false, wide: false,
       manPuku:false, manTan:false, man:false, gFuku:false, gTan:false, chips:'' };
   }
+  if(pmMode === 'mixed'){
+    const mx = mixedOf(r);
+    if(mx){
+      const fuku = hitP(mx.fukuSets), tan = hitT(mx.tanOrders);
+      // ワイド的中も出さない: 最終形態版の的中表示は終複・終単だけ。
+      return { mode:'mixed', any: fuku || tan, wide: false, manPuku: !!(payP && fuku), manTan: !!(payT && tan),
+        man: !!((payP && fuku) || (payT && tan)), gFuku: fuku, gTan: tan,
+        chips: (fuku ? '<span class="hit-chip chip-gensen">終複</span>' : '') + (tan ? '<span class="hit-chip chip-tan">終単</span>' : '') };
+    }
+    // 最終形態版が無いレースでも本線の的中で光らせない (形式は元のまま)
+    return { mode:'mixed', unavailable:true, any:false, wide: false,
+      manPuku:false, manTan:false, man:false, gFuku:false, gTan:false, chips:'' };
+  }
   if(pmMode === 'rikutsu'){
     const rk = rikutsuPlansOf(r);
     if(rk){
@@ -1138,7 +1185,7 @@ function versionGlowInfo(r){
 }
 // 厳選（目安2位）版を表示できているレースか (厳選以外の光を消す判定用)
 // 厳選（目安2位）版表示中か。表示できないレースでも厳選以外の買い目を光らせない
-function gensen2Shown(r){ return pmMode === 'gensen2' || pmMode === 'tenkai'; }
+function gensen2Shown(r){ return pmMode === 'gensen2' || pmMode === 'tenkai' || pmMode === 'mixed'; }
 
 // 「今日」は閲覧端末のローカル日付ではなく常に日本時間 (Asia/Tokyo) で判定する。
 // 海外・UTC環境でも初期表示・「今日」ボタン・結果自動取込が日本の開催日と一致する。
@@ -1613,7 +1660,8 @@ function buildTicker(){
   // 「厳選万車券表示は流れない」)。
   // 現行版・理屈版は従来どおり。アプリ版 buildTickerText と同じ文言。
   // 直感力版表示中は、その版の三連複・三連単の的中情報だけを流す
-  // (2026-12-29追加。厳選（目安2位）版と同じ扱い)。
+  // (2026-12-29追加。厳選（目安2位）版と同じ扱い)。最終形態版も同じ
+  // (2026-12-30追加、終複・終単だけ)。
   if(pmMode === 'tenkai'){
     let n = 0, fHit = 0, tHit = 0;
     for(const { r } of fin){
@@ -1640,6 +1688,39 @@ function buildTicker(){
       joined += '　　💴 直感力版の的中万車券TOP' + Math.min(5, mans.length) + '：' + mans.slice(0, 5).map(m => m.vn + m.no + 'R ' + m.kind + ' ' + m.combo + ' ¥' + m.pay.toLocaleString()).join(' ／ ');
     } else {
       joined += '　　💴 直感力版の的中万車券はまだありません';
+    }
+    const seg = '<span>' + esc(joined) + '</span><span>　　◆　　</span>';
+    inner.innerHTML = seg + seg;
+    inner.style.animationDuration = Math.max(12, Math.round(joined.length * 0.26)) + 's';
+    tk.style.display = '';
+    return;
+  }
+  if(pmMode === 'mixed'){
+    let n = 0, fHit = 0, tHit = 0;
+    for(const { r } of fin){
+      const info = mixedOf(r);
+      if(!info) continue;
+      n++;
+      const wk = r.result.sanrenpuku ? r.result.sanrenpuku.combo.split('-').map(Number).sort((a,b)=>a-b).join('-') : (r.result.top3 ? [...r.result.top3].sort((a,b)=>a-b).join('-') : null);
+      const tanKey = r.result.sanrentan ? r.result.sanrentan.combo.split('-').map(Number).join('-') : (r.result.top3 ? r.result.top3.map(Number).join('-') : null);
+      if(wk && info.fukuSets.map(c=>c.split('-').map(Number).sort((a,b)=>a-b).join('-')).includes(wk)) fHit++;
+      if(tanKey && info.tanOrders.map(c=>String(c).replace(/→/g,'-').split('-').map(Number).join('-')).includes(tanKey)) tHit++;
+    }
+    if(!n){ tk.style.display = 'none'; inner.innerHTML = ''; return; }
+    let joined = '🧪 最終形態版：三連複（終複）' + Math.round(fHit / n * 100) + '%・三連単（終単）' + Math.round(tHit / n * 100) + '%（対象' + n + 'R）';
+    const mans = [];
+    for(const { v, r } of fin){
+      const vg = versionGlowInfo(r);
+      if(!vg || vg.mode !== 'mixed') continue;
+      const pk = r.result.sanrenpuku, tn = r.result.sanrentan;
+      if(vg.manPuku && pk) mans.push({ vn: v.name, no: r.no, kind: '終複', combo: pk.combo, pay: pk.payout });
+      if(vg.manTan && tn) mans.push({ vn: v.name, no: r.no, kind: '終単', combo: tn.combo, pay: tn.payout });
+    }
+    mans.sort((a, b) => b.pay - a.pay);
+    if(mans.length){
+      joined += '　　💴 最終形態版の的中万車券TOP' + Math.min(5, mans.length) + '：' + mans.slice(0, 5).map(m => m.vn + m.no + 'R ' + m.kind + ' ' + m.combo + ' ¥' + m.pay.toLocaleString()).join(' ／ ');
+    } else {
+      joined += '　　💴 最終形態版の的中万車券はまだありません';
     }
     const seg = '<span>' + esc(joined) + '</span><span>　　◆　　</span>';
     inner.innerHTML = seg + seg;
@@ -2144,7 +2225,7 @@ function allPlansMissed(race){
   const z = race && race.result;
   if(!z || !Array.isArray(z.top3) || z.top3.length !== 3) return false;
   const vg = versionGlowInfo(race);
-  if(vg && (vg.mode === 'gensen2' || vg.mode === 'tenkai')) return vg.unavailable ? false : !(vg.gFuku || vg.gTan);
+  if(vg && (vg.mode === 'gensen2' || vg.mode === 'tenkai' || vg.mode === 'mixed')) return vg.unavailable ? false : !(vg.gFuku || vg.gTan);
   if(vg && vg.mode === 'rikutsu') return !(vg.tierPuku.teppan || vg.tierPuku.balance || vg.tierPuku.shoubu || vg.gFuku);
   const key = z.top3.map(Number).sort((a, b) => a - b).join('-');
   const norm = c => String(c).split('-').map(Number).sort((a, b) => a - b).join('-');
@@ -2377,6 +2458,9 @@ function renderContent(){
       if(vg && vg.mode === 'tenkai'){
         // 直感力版は直複・直単だけを光らせる
         html += '<div style="margin-top:8px">' + (gh ? hb('直複', gh.fuku) + hb('直単', gh.tan, 'hb-tan') : '') + hb('ワイド', vg.wide) + '</div>';
+      } else if(vg && vg.mode === 'mixed'){
+        // 最終形態版は終複・終単だけを光らせる
+        html += '<div style="margin-top:8px">' + (gh ? hb('終複', gh.fuku) + hb('終単', gh.tan, 'hb-tan') : '') + hb('ワイド', vg.wide) + '</div>';
       } else if(vg && vg.mode === 'gensen2'){
         // 厳選（目安2位）版は厳選の厳複・厳単だけを光らせる
         html += '<div style="margin-top:8px">' + (gh ? hb('厳複', gh.fuku) + hb('厳単', gh.tan, 'hb-tan') : '') + hb('ワイド', vg.wide) + '</div>';
@@ -2491,6 +2575,10 @@ function renderContent(){
       // 記録が無いレースは注記を出して現行版を表示する。
       const tkInfo = pmMode === 'tenkai' ? tenkaiOf(r) : null;
       const useTK = pmMode === 'tenkai' && !!tkInfo;
+      // 最終形態版切替 (2026-12-30): 段なしで三連複4組+三連単12点のみ。
+      // 記録が無いレースは注記を出して現行版を表示する。
+      const mxInfo = pmMode === 'mixed' ? mixedOf(r) : null;
+      const useMX = pmMode === 'mixed' && !!mxInfo;
       const simMatch = simMatchOf(r);
       const dispPlans = useRK ? rkInfo.plans : p.plans;
       const dispPlansTan = (useRK && rkInfo.plansTan) ? rkInfo.plansTan : p.plansTan;
@@ -2498,14 +2586,16 @@ function renderContent(){
         '<div class="pm-toggle" role="group" aria-label="買い目プランの版">' + versionBtnsHtml() + '</div>' +
         (pmMode==='gensen2' ? '<span class="pm-label">' + (g2Info && g2Info.retro ? '厳選（目安2位）版（後付け検証）' : '厳選（目安2位）版（検証中）') + '</span>' : '') +
         (pmMode==='rikutsu' ? '<span class="pm-label mode-rikutsu">' + (rkInfo && rkInfo.retro ? '理屈版（後付け検証）' : '理屈版（検証中）') + '</span>' : '') +
-        (pmMode==='tenkai' ? '<span class="pm-label mode-tenkai">' + (tkInfo && tkInfo.retrospective ? '直感力版（後付け参考）' : '直感力版（検証中）') + '</span>' : '');
+        (pmMode==='tenkai' ? '<span class="pm-label mode-tenkai">' + (tkInfo && tkInfo.retrospective ? '直感力版（後付け参考）' : '直感力版（検証中）') + '</span>' : '') +
+        (pmMode==='mixed' ? '<span class="pm-label mode-mixed">' + (mxInfo && mxInfo.retrospective ? '最終形態版（後付け参考）' : '最終形態版（検証中）') + '</span>' : '');
       // 並び取得後に構築 (2026-12-28〜): 朝生成時は並び未公開でこの版が
       // 無く、並び補完後に未発走のまま追加されたレースの通知ラベル。
       const lb = p.lateBuild;
       if(lb && lb.applied && Array.isArray(lb.versions) &&
          ((pmMode === 'gensen2' && lb.versions.includes('gensenMeyasu2')) ||
           (pmMode === 'rikutsu' && lb.versions.includes('rikutsu')) ||
-          (pmMode === 'tenkai' && lb.versions.includes('tenkai')))){
+          (pmMode === 'tenkai' && lb.versions.includes('tenkai')) ||
+          (pmMode === 'mixed' && lb.versions.includes('mixed')))){
         const lbTime = lb.at ? new Date(lb.at).toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' }) : '';
         html += '<div class="pm-note">並び取得後に構築' + (lbTime ? '（' + lbTime + '追加）' : '') + '：朝生成時は並びが未公開でこの版を構築できなかったため、並び取得後・発走前にこの版だけを追加しました。本線の買い目は朝生成のままです。</div>';
       }
@@ -2515,7 +2605,21 @@ function renderContent(){
       if(pmMode === 'gensen2' && !g2Info) html += '<div class="pm-note">このレースは展開シミュレーションが組めない（並び未取得など）ため厳選（目安2位）版を表示できず、現行版を表示しています。</div>';
       if(pmMode === 'tenkai' && tkInfo) html += '<div class="pm-note">' + (tkInfo.retrospective ? '直感力版（後付け参考）：当時の公開予想ではありません。2026-12-29に保存データから同じ計算で後付け再構成した参考表示です（過去2026-11-09〜12-28の結果済み3,379レースで三連単 的中33.6%・回収78.4%、三連複 的中48.7%・回収76.2%）。既存版の買い目は変更していません。' : '変更通知：2026-12-30に展開版から直感力版へ名前を変更しました（中身・買い目は同じです）。2026-12-29の未発走レースから追加した版です（現行版・厳選（目安2位）版・理屈版は従来どおりです。過去日・今日の発走済み分は後付け参考として表示します）。') + 'バック取得回数（B）の上位3車を主役に、「B1位が取る展開・B2位が取る展開・B3位が取る展開」の3想定で組む版です（鉄板/バランス/勝負の段はありません）。三連単12点は、主役が1・2着位置にある順列を「そのラインが前に出た想定」の確率順に、B1位とB3位のB回数差が2以内（拮抗）のレースは配分4/4/4、それ以外は5/4/3で組みます。三連複4組は、主役とライン相手（先頭なら番手、番手なら先頭）のペアを含む組の上位4組です。過去検証3,403レースで三連単 的中33.6%・回収78.5%、三連複 的中48.6%・回収76.3%でした（的中は理屈版・厳選（目安2位）版より低く、回収は高い穴寄りの性格です。約860形探索の中の形で選択バイアスが大きいため、ライブ実績で判定します）。推奨は現行版のままです。</div>';
       if(pmMode === 'tenkai' && !tkInfo) html += '<div class="pm-note">このレースは直感力版を構築できません（並び未取得など）。現行版を表示しています。</div>';
-      if(useTK){
+      if(pmMode === 'mixed' && mxInfo) html += '<div class="pm-note">' + (mxInfo.retrospective ? '最終形態版（後付け参考）：当時の公開予想ではありません。2026-12-30に保存データから同じ計算で後付け再構成した参考表示です（4版の買い目がそろう2026-12-25〜29の結果済み266レースで三連単 的中43.2%・回収122.9%、三連複 的中50.4%・回収80.9%）。既存版の買い目は変更していません。' : '変更通知：2026-12-30の未発走レースから、既存4版を混ぜた最終形態版を5つ目の版として追加しました（現行版・厳選（目安2位）版・理屈版・直感力版は従来どおりです。過去分は後付け参考として表示します）。') + '既存4版（現行・厳選（目安2位）・理屈・直感力）の買い目を版重みで混ぜる版です（鉄板/バランス/勝負の段はありません）。点のスコアは各版の重みをその版での順位で減衰させて合計し（単は理屈3・直感力2・現行1・厳選0.5、複は直感力2・現行1・理屈1・厳選0.5）、4版の買い目の和集合から三連単12点・三連複4組を選びます。測定では単545レースで的中42.6%・回収107.6%、複266レースで的中50.8%・回収82.6%でした（367形探索の中の形で選択バイアスがあり、直感力分はほぼ後付け参考のため、ライブ実績で判定します）。推奨は現行版のままです。</div>';
+      if(pmMode === 'mixed' && !mxInfo) html += '<div class="pm-note">このレースは最終形態版を構築できません（4版の買い目がそろっていません）。現行版を表示しています。</div>';
+      if(useMX){
+        // 最終形態版: 段なしで三連複4組+三連単12点のみ (形式は厳選版と揃える)
+        const mxFukuHit = mxInfo.fukuSets.some(c=>hitPuku(c));
+        const mxTanHit = mxInfo.tanOrders.some(o=>hitTan(o));
+        html += '<div class="gensen-box' + ((mxFukuHit || mxTanHit) ? ' hit' : '') + '">' +
+          '<div class="gensen-title">✦ 最終形態セット（4版の版重み混合）' + (r.result ? ' <span class="hit-badge' + (mxFukuHit ? ' hit' : '') + '">' + (mxFukuHit ? '🎯 ' : '') + '終複' + (mxFukuHit ? '的中' : '') + '</span> <span class="hit-badge' + (mxTanHit ? ' hit hb-tan' : '') + '">' + (mxTanHit ? '🎯 ' : '') + '終単' + (mxTanHit ? '的中' : '') + '</span>' : '') + '</div>' +
+          '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">重み：単 理屈3・直感力2・現行1・厳選0.5／複 直感力2・現行1・理屈1・厳選0.5</div>' +
+          '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">最終形態・三連複（4組）</div>' +
+          mxInfo.fukuSets.map(c=>{ const o = (r.odds && typeof r.odds[c] === 'number' && Number.isFinite(r.odds[c]) && r.odds[c] < 9999) ? r.odds[c].toFixed(1) + '倍' : 'オッズ無し'; const hit = hitPuku(c); return '<div class="gensen-chip' + (hit ? ' hit' : '') + '"><span class="tag">混合</span><span class="set">' + greenCombo(c) + '</span>' + simMatchMark(simMatch && simMatch.sets, c.split('-').map(Number).sort((a,b)=>a-b).join('-')) + (hit ? '<span>🎯</span>' : '') + '<span class="odds">' + o + '</span></div>'; }).join('') +
+          '<div style="font-size:12px;color:var(--sub);margin:8px 0 4px">最終形態セットの並び（三連単12点）</div>' +
+          '<div class="combos" style="font-size:15px">' + mxInfo.tanOrders.map(o=>(simMatchMark(simMatch && simMatch.orders, o) + wrapHit(greenCombo(o), hitTan(o)))).join(' ／ ') + '</div>' +
+          '</div>';
+      } else if(useTK){
         // 直感力版: 段なしで三連複4組+三連単12点のみ (形式は厳選版と揃える)
         const tkFukuHit = tkInfo.fukuSets.some(c=>hitPuku(c));
         const tkTanHit = tkInfo.tanOrders.some(o=>hitTan(o));
@@ -3632,6 +3736,14 @@ function resGensenHits(r, wk){
     }
     return null; // 直感力版表示中は本線厳選の印に落とさない
   }
+  if(typeof pmMode !== 'undefined' && pmMode === 'mixed' && typeof mixedOf === 'function'){
+    const mx = mixedOf(r);
+    if(mx){
+      return { fuku: resPlanHit(mx.fukuSets, wk.puku, resNormPuku),
+        tan: resPlanHit(mx.tanOrders, wk.tan, resNormTan) };
+    }
+    return null; // 最終形態版表示中は本線厳選の印に落とさない
+  }
   if(typeof pmMode !== 'undefined' && pmMode === 'rikutsu' && typeof rikutsuGensenOf === 'function'){
     const rkG = rikutsuGensenOf(r);
     if(rkG && rkG.orders && rkG.orders.length){
@@ -3687,7 +3799,11 @@ function renderResultsPanel(){
       const vg = versionGlowInfo(r);
       const gh = wk ? resGensenHits(r, wk) : null;
       const gHits = gh ? [gh.fuku, gh.v2 ? gh.tanHitMode : gh.tan, gh.v2 ? gh.tanRecMode : null] : [];
-      const gMarks = (vg && vg.mode === 'tenkai')
+      const gMarks = (vg && vg.mode === 'mixed')
+        ? (gh
+          ? '<span class="res-group">最終形態</span>' + resMark('終複', gh.fuku) + resMark('終単', gh.tan)
+          : '<span class="res-group">最終形態</span><span class="res-mark">—</span>')
+        : (vg && vg.mode === 'tenkai')
         ? (gh
           ? '<span class="res-group">直感力</span>' + resMark('直複', gh.fuku) + resMark('直単', gh.tan)
           : '<span class="res-group">直感力</span><span class="res-mark">—</span>')
@@ -3696,8 +3812,9 @@ function renderResultsPanel(){
           : '<span class="res-group">厳選</span><span class="res-mark">—</span>');
       const wMarks = '<span class="res-group">ワイド</span>' + resMark('ワイド', vg ? !!vg.wide : null);
       let marksHtml;
-      if(vg && (vg.mode === 'gensen2' || vg.mode === 'tenkai')){
-        // 厳選（目安2位）版は厳選の厳複・厳単だけ、直感力版は直複・直単だけ
+      if(vg && (vg.mode === 'gensen2' || vg.mode === 'tenkai' || vg.mode === 'mixed')){
+        // 厳選（目安2位）版は厳選の厳複・厳単だけ、直感力版は直複・直単だけ、
+        // 最終形態版は終複・終単だけ
         // (ワイド印は形式のみ・判定なし)
         marksHtml = gMarks + wMarks;
         if(gHits.some(h => h === true)) hitRaces++;

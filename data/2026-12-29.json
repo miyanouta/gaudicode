@@ -1556,6 +1556,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→4→1",
+                "2→1→9",
+                "2→1→7",
+                "4→2→1",
+                "2→7→1",
+                "1→2→7",
+                "2→1→3",
+                "4→2→9",
+                "1→2→3",
+                "2→4→9",
+                "2→1→5",
+                "1→2→5"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-2-9",
+                "1-2-4",
+                "2-4-9"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3201,6 +3239,44 @@
                 "3-7-9"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "3→5→1",
+                "3→5→7",
+                "3→7→5",
+                "3→1→5",
+                "5→3→1",
+                "5→3→7",
+                "7→3→5",
+                "3→5→9",
+                "1→5→3",
+                "5→1→3",
+                "3→1→7",
+                "3→7→9"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "3-5-7",
+                "3-5-9",
+                "1-3-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -4874,6 +4950,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "7→1→3",
+                "7→1→2",
+                "7→3→1",
+                "7→2→1",
+                "7→1→9",
+                "1→7→3",
+                "1→7→2",
+                "7→2→9",
+                "7→9→1",
+                "7→1→5",
+                "4→1→7",
+                "1→7→9"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-2-7",
+                "1-7-9",
+                "1-5-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -6533,6 +6647,44 @@
                 "1-4-9"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "7→9→3",
+                "7→2→9",
+                "2→7→9",
+                "7→8→9",
+                "2→7→3",
+                "7→3→8",
+                "9→8→7",
+                "7→2→8",
+                "7→3→9",
+                "9→7→3",
+                "8→7→9",
+                "2→7→6"
+              ],
+              "fukuSets": [
+                "3-7-9",
+                "1-7-9",
+                "1-2-9",
+                "1-3-9"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -8205,6 +8357,44 @@
                 "1-5-9"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "9→1→7",
+                "9→7→2",
+                "9→1→2",
+                "1→9→7",
+                "9→7→1",
+                "9→2→1",
+                "1→9→2",
+                "7→9→1",
+                "9→1→3",
+                "1→9→6",
+                "9→4→2",
+                "9→7→3"
+              ],
+              "fukuSets": [
+                "1-7-9",
+                "1-2-9",
+                "1-3-9",
+                "2-7-9"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -9906,6 +10096,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→7→3",
+                "1→3→7",
+                "1→7→5",
+                "7→1→5",
+                "5→1→7",
+                "7→8→1",
+                "1→5→7",
+                "1→5→3",
+                "7→8→3",
+                "8→7→1",
+                "5→1→3",
+                "7→8→5"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-3-4",
+                "1-5-7",
+                "3-4-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -11546,6 +11774,44 @@
                 "2-4-7"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "5→2→1",
+                "2→5→1",
+                "5→1→2",
+                "1→5→2",
+                "5→3→1",
+                "5→1→7",
+                "2→5→4",
+                "1→5→7",
+                "5→1→3",
+                "5→4→2",
+                "2→1→5",
+                "5→1→8"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-2-5",
+                "3-5-9",
+                "1-2-4"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -13263,6 +13529,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "9→3→2",
+                "9→3→5",
+                "9→2→3",
+                "9→5→3",
+                "9→1→3",
+                "9→4→2",
+                "3→9→2",
+                "3→9→5",
+                "9→2→5",
+                "2→4→9",
+                "3→5→9",
+                "4→9→2"
+              ],
+              "fukuSets": [
+                "3-5-9",
+                "1-3-9",
+                "2-4-9",
+                "2-3-9"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14932,6 +15236,44 @@
                 "1-2-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "7→6→3",
+                "3→5→7",
+                "6→7→3",
+                "3→7→5",
+                "3→1→7",
+                "3→4→5",
+                "3→7→1",
+                "3→7→9",
+                "5→3→7",
+                "1→3→7",
+                "3→5→2",
+                "3→4→1"
+              ],
+              "fukuSets": [
+                "1-3-9",
+                "2-3-5",
+                "1-3-5",
+                "3-5-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -16631,6 +16973,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→7",
+                "2→1→7",
+                "1→7→2",
+                "9→2→1",
+                "2→9→1",
+                "2→1→9",
+                "7→3→2",
+                "2→9→7",
+                "7→3→1",
+                "2→1→5",
+                "2→7→1",
+                "2→3→7"
+              ],
+              "fukuSets": [
+                "1-2-9",
+                "1-2-7",
+                "1-2-5",
+                "2-3-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -18197,6 +18577,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "1→3→4",
+                "1→2→4",
+                "1→4→3",
+                "1→3→2",
+                "1→4→2",
+                "3→1→4",
+                "1→2→5",
+                "1→3→5",
+                "2→1→3",
+                "1→5→2",
+                "2→1→4"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-2-3",
+                "1-3-5",
+                "1-2-4"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -19716,6 +20134,44 @@
                 "1-3-4"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "7→3→1",
+                "7→1→3",
+                "7→3→2",
+                "3→7→5",
+                "3→7→1",
+                "3→1→7",
+                "7→5→1",
+                "7→1→5",
+                "3→1→5",
+                "7→3→5",
+                "2→7→5",
+                "7→5→3"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "3-5-7",
+                "1-2-3",
+                "2-3-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -21268,6 +21724,44 @@
                 "1-2-3"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "3→5→7",
+                "3→5→2",
+                "3→2→5",
+                "3→7→5",
+                "3→5→1",
+                "5→3→2",
+                "3→2→7",
+                "7→3→1",
+                "3→7→2",
+                "1→3→7",
+                "3→7→1",
+                "2→3→5"
+              ],
+              "fukuSets": [
+                "2-3-5",
+                "3-5-7",
+                "1-3-7",
+                "1-3-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -23007,6 +23501,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→4→7",
+                "2→1→4",
+                "2→4→1",
+                "1→2→4",
+                "4→2→1",
+                "4→2→7",
+                "2→1→7",
+                "1→2→7",
+                "4→1→2",
+                "2→7→1",
+                "1→2→3",
+                "1→4→2"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-7",
+                "2-4-7",
+                "1-2-3"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -24743,6 +25275,44 @@
                 "1-2-4"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→4→6",
+                "1→4→2",
+                "1→4→5",
+                "1→6→4",
+                "1→4→7",
+                "1→2→4",
+                "4→1→2",
+                "4→1→6",
+                "1→5→4",
+                "1→2→5",
+                "2→1→4",
+                "1→5→2"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-4-7",
+                "1-4-6",
+                "1-2-4"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -26608,6 +27178,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "4→5→1",
+                "4→1→5",
+                "1→4→5",
+                "4→2→1",
+                "4→1→2",
+                "4→1→3",
+                "5→4→1",
+                "4→2→5",
+                "1→4→2",
+                "1→4→3",
+                "5→7→4",
+                "1→4→7"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-3-4",
+                "1-2-4",
+                "1-4-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -28441,6 +29049,44 @@
                 "1-2-4"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "3→4→2",
+                "3→2→4",
+                "4→2→3",
+                "2→4→1",
+                "4→3→2",
+                "2→4→3",
+                "3→1→7",
+                "3→4→7",
+                "2→4→7",
+                "4→3→7",
+                "7→1→3",
+                "4→2→7"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "2-4-7",
+                "1-3-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -30342,6 +30988,44 @@
                 "1-2-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "5→1→7",
+                "5→7→1",
+                "1→5→7",
+                "7→5→1",
+                "5→1→3",
+                "7→1→5",
+                "5→7→3",
+                "1→5→2",
+                "7→2→1",
+                "1→7→5",
+                "1→5→3",
+                "7→2→5"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "2-5-7",
+                "3-5-7",
+                "1-3-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -32167,6 +32851,44 @@
                 "2-3-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "3→7→4",
+                "3→4→7",
+                "4→7→3",
+                "7→4→3",
+                "3→2→4",
+                "3→4→2",
+                "4→3→7",
+                "3→2→5",
+                "3→2→7",
+                "6→2→3",
+                "7→3→4",
+                "3→2→1"
+              ],
+              "fukuSets": [
+                "3-4-7",
+                "2-3-4",
+                "3-4-5",
+                "2-3-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -34041,6 +34763,44 @@
                 "1-2-4"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "4→7→1",
+                "4→7→5",
+                "7→5→4",
+                "7→4→1",
+                "7→4→5",
+                "7→5→1",
+                "4→1→7",
+                "4→2→1",
+                "5→7→4",
+                "4→2→7",
+                "7→1→5",
+                "7→5→2"
+              ],
+              "fukuSets": [
+                "4-5-7",
+                "2-4-7",
+                "1-4-7",
+                "1-5-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -35766,6 +36526,44 @@
                 "1-6-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "7→1→4",
+                "1→7→4",
+                "7→2→1",
+                "7→4→1",
+                "1→7→5",
+                "7→5→1",
+                "7→1→5",
+                "4→7→1",
+                "7→1→6",
+                "7→1→2",
+                "1→7→2",
+                "2→7→1"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-5-7",
+                "1-2-7",
+                "1-6-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -37615,6 +38413,44 @@
                 "1-3-4"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→4→1",
+                "2→1→4",
+                "4→2→1",
+                "4→1→2",
+                "1→4→5",
+                "2→1→5",
+                "5→3→2",
+                "2→5→1",
+                "1→4→2",
+                "4→1→5",
+                "4→1→3",
+                "6→2→1"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-4-5",
+                "2-3-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -39106,6 +39942,44 @@
                 "1-4-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→5→4",
+                "5→2→4",
+                "5→2→3",
+                "2→5→3",
+                "5→3→2",
+                "2→4→5",
+                "5→1→2",
+                "5→2→1",
+                "5→1→3",
+                "5→4→2",
+                "2→5→1",
+                "1→5→2"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-2-5",
+                "2-3-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -40626,6 +41500,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "3→4→1",
+                "3→4→2",
+                "4→3→1",
+                "3→2→4",
+                "4→3→2",
+                "2→3→4",
+                "3→1→4",
+                "3→2→1",
+                "4→1→3",
+                "3→6→4",
+                "4→2→3",
+                "3→4→7"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-3-4",
+                "1-2-3",
+                "2-3-6"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -42127,6 +43039,44 @@
                 "2-3-6"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→3→7",
+                "2→7→3",
+                "2→7→5",
+                "2→6→3",
+                "2→3→1",
+                "7→2→3",
+                "3→2→7",
+                "2→5→7",
+                "3→6→2",
+                "6→2→3",
+                "2→3→6",
+                "6→3→2"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "2-5-7",
+                "2-3-6",
+                "2-3-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -43633,6 +44583,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "4→7→2",
+                "4→7→5",
+                "4→2→7",
+                "2→4→7",
+                "7→4→5",
+                "4→3→7",
+                "4→7→3",
+                "7→4→3",
+                "7→3→4",
+                "7→4→2",
+                "4→2→6",
+                "3→4→7"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "3-4-7",
+                "4-5-7",
+                "2-4-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -45112,6 +46100,44 @@
                 "3-4-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "4→5→7",
+                "4→5→2",
+                "4→7→5",
+                "5→4→7",
+                "5→4→2",
+                "4→5→1",
+                "4→2→5",
+                "4→5→3",
+                "7→4→2",
+                "4→7→2",
+                "5→4→1",
+                "5→4→3"
+              ],
+              "fukuSets": [
+                "4-5-7",
+                "2-4-5",
+                "3-4-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -46606,6 +47632,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→7→4",
+                "2→7→1",
+                "7→2→4",
+                "7→2→1",
+                "2→7→5",
+                "2→4→1",
+                "2→1→7",
+                "2→1→4",
+                "7→1→2",
+                "4→1→2",
+                "1→2→4",
+                "7→2→5"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "1-2-7",
+                "2-5-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -48093,6 +49157,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→5→4",
+                "2→1→5",
+                "2→4→5",
+                "5→2→4",
+                "2→5→1",
+                "2→5→3",
+                "5→2→3",
+                "5→2→1",
+                "1→2→5",
+                "2→1→4",
+                "2→4→7",
+                "1→2→4"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-2-5",
+                "2-3-5",
+                "2-5-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -49576,6 +50678,44 @@
                 "1-3-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→5→7",
+                "1→5→4",
+                "1→7→5",
+                "5→1→7",
+                "1→4→5",
+                "5→1→4",
+                "1→2→5",
+                "2→1→5",
+                "1→2→7",
+                "1→4→7",
+                "1→7→4",
+                "1→5→2"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-4-5",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -51061,6 +52201,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→7→2",
+                "1→2→7",
+                "7→1→2",
+                "1→7→4",
+                "1→4→2",
+                "2→4→1",
+                "7→2→1",
+                "7→1→4",
+                "1→4→7",
+                "4→1→2",
+                "2→1→4",
+                "1→2→4"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-4-7",
+                "1-3-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -52544,6 +53722,44 @@
                 "1-2-4"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→5→2",
+                "1→5→7",
+                "1→4→2",
+                "1→2→5",
+                "5→1→2",
+                "5→1→7",
+                "1→7→5",
+                "2→4→1",
+                "4→1→2",
+                "1→5→4",
+                "4→2→1",
+                "5→7→1"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-2-4",
+                "1-4-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -54069,6 +55285,44 @@
                 "1-3-7"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→5→2",
+                "1→5→3",
+                "1→7→5",
+                "1→5→7",
+                "1→3→5",
+                "1→2→3",
+                "5→1→3",
+                "1→2→5",
+                "1→3→2",
+                "1→7→4",
+                "1→7→2",
+                "5→2→3"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-2-7",
+                "1-3-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -55709,6 +56963,44 @@
                 "1-5-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→5",
+                "1→5→3",
+                "1→2→4",
+                "1→2→3",
+                "5→1→3",
+                "1→3→2",
+                "1→5→2",
+                "1→3→5",
+                "2→1→3",
+                "1→2→6",
+                "2→1→5",
+                "5→1→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -57350,6 +58642,44 @@
                 "1-3-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→3→2",
+                "1→3→4",
+                "1→3→6",
+                "1→2→3",
+                "1→3→5",
+                "3→1→2",
+                "3→1→6",
+                "1→6→3",
+                "3→1→4",
+                "1→2→6",
+                "1→3→7",
+                "1→6→5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-6",
+                "1-3-4",
+                "1-3-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -59036,6 +60366,44 @@
                 "1-4-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→3→2",
+                "3→1→2",
+                "1→2→3",
+                "5→1→3",
+                "1→3→5",
+                "1→5→3",
+                "3→1→5",
+                "3→6→1",
+                "5→1→2",
+                "1→5→4",
+                "3→2→1",
+                "1→5→2"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-3-6",
+                "1-2-5",
+                "1-2-3"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -60678,6 +62046,44 @@
                 "1-5-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→3→2",
+                "1→2→3",
+                "3→1→2",
+                "3→2→1",
+                "2→1→3",
+                "1→4→2",
+                "1→5→2",
+                "1→2→4",
+                "2→3→1",
+                "3→2→4",
+                "1→5→3",
+                "1→3→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "2-3-4",
+                "1-2-4",
+                "2-3-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -62298,6 +63704,44 @@
                 "1-2-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "1→3→2",
+                "1→2→5",
+                "1→2→4",
+                "2→1→3",
+                "1→5→2",
+                "1→2→6",
+                "2→1→5",
+                "1→4→2",
+                "2→1→4",
+                "1→2→7",
+                "5→6→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-2-6"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -63919,6 +65363,44 @@
                 "1-2-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "1→3→2",
+                "1→2→4",
+                "1→6→2",
+                "2→1→3",
+                "1→2→6",
+                "1→2→5",
+                "2→1→4",
+                "1→2→7",
+                "2→1→6",
+                "6→1→2",
+                "1→6→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-6",
+                "1-2-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -65555,6 +67037,44 @@
                 "1-3-4"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→5→2",
+                "1→2→5",
+                "1→4→2",
+                "1→2→3",
+                "1→4→5",
+                "2→1→5",
+                "1→4→6",
+                "2→5→1",
+                "5→2→1",
+                "5→1→2",
+                "1→4→7",
+                "1→4→3"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-2-4",
+                "1-4-5",
+                "1-2-3"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -67188,6 +68708,44 @@
                 "1-3-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→5",
+                "1→6→2",
+                "1→2→3",
+                "2→1→5",
+                "2→1→3",
+                "1→2→6",
+                "1→2→4",
+                "2→3→1",
+                "6→1→2",
+                "1→6→5",
+                "1→6→4",
+                "2→1→6"
+              ],
+              "fukuSets": [
+                "1-2-6",
+                "1-2-3",
+                "1-2-5",
+                "1-5-6"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -68853,6 +70411,44 @@
                 "2-3-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→4",
+                "2→1→4",
+                "1→4→3",
+                "1→4→2",
+                "3→1→2",
+                "3→1→6",
+                "1→2→5",
+                "1→3→6",
+                "3→2→1",
+                "3→6→1",
+                "1→3→2",
+                "1→2→3"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-3-6",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -70400,6 +71996,44 @@
                 "1-2-3"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→4→2",
+                "1→7→4",
+                "1→2→4",
+                "1→4→3",
+                "4→1→2",
+                "1→3→4",
+                "4→2→1",
+                "4→1→3",
+                "1→4→7",
+                "7→1→4",
+                "1→7→2",
+                "1→7→3"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-3-4",
+                "1-4-7",
+                "1-2-3"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -72030,6 +73664,44 @@
                 "1-5-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "1→3→2",
+                "1→2→4",
+                "1→2→5",
+                "1→7→2",
+                "2→1→3",
+                "1→7→3",
+                "1→7→4",
+                "1→4→2",
+                "1→5→2",
+                "2→1→4",
+                "1→2→6"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-4-7",
+                "1-2-4",
+                "1-3-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -73650,6 +75322,44 @@
                 "1-3-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→3→2",
+                "1→3→4",
+                "1→3→5",
+                "3→1→2",
+                "1→5→3",
+                "1→2→3",
+                "1→5→2",
+                "1→3→6",
+                "3→1→4",
+                "3→1→5",
+                "3→1→6",
+                "3→1→7"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-3-4",
+                "1-3-6"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -75332,6 +77042,44 @@
                 "1-3-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "2→1→3",
+                "1→3→2",
+                "3→1→4",
+                "3→1→2",
+                "1→3→4",
+                "1→2→4",
+                "1→3→5",
+                "3→1→5",
+                "1→5→2",
+                "2→3→1",
+                "3→2→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-4",
+                "1-3-5",
+                "1-2-6"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -76965,6 +78713,44 @@
                 "1-2-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→3→2",
+                "1→2→3",
+                "1→5→3",
+                "5→3→1",
+                "3→1→2",
+                "2→1→3",
+                "1→2→6",
+                "1→2→4",
+                "1→2→5",
+                "1→3→5",
+                "3→5→1",
+                "1→5→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-2-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -78600,6 +80386,44 @@
                 "1-5-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→3→2",
+                "1→7→2",
+                "1→5→2",
+                "1→2→3",
+                "1→5→7",
+                "5→1→3",
+                "1→2→7",
+                "5→1→2",
+                "7→2→1",
+                "7→1→2",
+                "1→7→5",
+                "1→7→3"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-2-7",
+                "1-2-5",
+                "1-5-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -80227,6 +82051,44 @@
                 "1-2-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "2→1→3",
+                "1→2→5",
+                "2→1→5",
+                "1→2→4",
+                "1→5→2",
+                "1→3→2",
+                "2→1→6",
+                "2→1→4",
+                "1→2→6",
+                "2→1→7",
+                "1→4→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-2-6"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -81760,6 +83622,44 @@
                 "1-2-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→4→2",
+                "1→2→3",
+                "1→3→2",
+                "4→1→2",
+                "2→1→3",
+                "1→2→4",
+                "4→2→1",
+                "2→1→4",
+                "2→4→1",
+                "1→2→5",
+                "1→5→2",
+                "1→6→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-4"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -83356,6 +85256,44 @@
                 "1-2-5"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "1→2→4",
+                "1→3→2",
+                "2→1→3",
+                "1→7→4",
+                "1→2→5",
+                "1→2→6",
+                "2→1→4",
+                "1→4→2",
+                "7→4→1",
+                "1→7→2",
+                "1→2→7"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -84848,6 +86786,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→7→3",
+                "2→3→7",
+                "7→2→3",
+                "2→7→1",
+                "7→2→1",
+                "2→7→4",
+                "3→6→2",
+                "2→7→5",
+                "2→4→7",
+                "2→1→7",
+                "7→2→4",
+                "2→6→3"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-2-7",
+                "2-4-7",
+                "2-5-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -86337,6 +88313,44 @@
                 "1-2-4"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "4→1→3",
+                "4→1→7",
+                "1→4→3",
+                "1→4→7",
+                "4→3→1",
+                "4→6→1",
+                "4→1→6",
+                "1→4→6",
+                "4→7→1",
+                "1→5→4",
+                "4→6→3",
+                "4→1→2"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-4-7",
+                "1-4-6",
+                "1-2-4"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -87837,6 +89851,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "5→7→1",
+                "7→5→1",
+                "5→1→7",
+                "7→1→5",
+                "1→5→7",
+                "5→1→3",
+                "5→1→6",
+                "7→5→2",
+                "5→7→3",
+                "1→5→3",
+                "1→7→5",
+                "5→7→2"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-3-5",
+                "2-5-7",
+                "1-4-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -89307,6 +91359,44 @@
                 "1-2-7"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "7→5→2",
+                "7→2→5",
+                "2→7→5",
+                "5→7→2",
+                "7→2→3",
+                "7→3→2",
+                "7→1→5",
+                "5→2→7",
+                "7→1→2",
+                "1→7→5",
+                "1→7→2",
+                "7→5→3"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "3-5-7",
+                "2-3-7",
+                "1-2-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -90799,6 +92889,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→3→4",
+                "3→1→4",
+                "1→4→3",
+                "1→3→2",
+                "3→1→2",
+                "3→4→1",
+                "1→3→5",
+                "1→2→3",
+                "1→3→7",
+                "4→1→3",
+                "3→7→1",
+                "3→1→5"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-2-3",
+                "1-2-4",
+                "1-3-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -92256,6 +94384,44 @@
                 "1-2-4"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→1→7",
+                "2→7→1",
+                "2→1→3",
+                "1→2→7",
+                "7→2→1",
+                "2→3→1",
+                "1→7→2",
+                "1→2→3",
+                "2→1→4",
+                "2→7→3",
+                "7→2→3",
+                "3→2→1"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-2-3",
+                "1-2-4",
+                "2-3-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -93731,6 +95897,44 @@
                 "5-6-7"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "7→6→3",
+                "7→3→6",
+                "7→6→2",
+                "7→2→6",
+                "7→5→6",
+                "3→7→6",
+                "7→6→5",
+                "6→7→2",
+                "6→7→3",
+                "7→3→2",
+                "3→7→2",
+                "7→3→5"
+              ],
+              "fukuSets": [
+                "3-6-7",
+                "2-6-7",
+                "2-3-7",
+                "5-6-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -95232,6 +97436,44 @@
                 "2-3-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "4→3→5",
+                "3→4→5",
+                "4→3→2",
+                "3→4→2",
+                "3→5→4",
+                "4→2→3",
+                "5→3→4",
+                "4→2→5",
+                "2→4→3",
+                "4→5→3",
+                "4→6→3",
+                "3→2→4"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "3-4-5",
+                "2-3-5",
+                "2-4-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -96746,6 +98988,44 @@
                 "2-3-7"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "3→7→4",
+                "7→3→4",
+                "3→7→1",
+                "3→7→5",
+                "3→5→7",
+                "7→3→5",
+                "3→7→2",
+                "7→3→1",
+                "3→4→7",
+                "3→5→2",
+                "3→4→5",
+                "7→5→3"
+              ],
+              "fukuSets": [
+                "3-4-7",
+                "1-3-7",
+                "3-5-7",
+                "2-3-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -98287,6 +100567,44 @@
                 "3-4-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→5→4",
+                "5→1→4",
+                "1→5→3",
+                "1→4→5",
+                "5→1→3",
+                "5→4→1",
+                "4→3→1",
+                "1→5→7",
+                "1→3→5",
+                "4→1→3",
+                "4→3→5",
+                "3→4→1"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-3-5",
+                "3-4-5",
+                "1-3-4"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -100025,6 +102343,44 @@
                 "1-3-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→3→1",
+                "3→2→1",
+                "2→7→3",
+                "2→1→3",
+                "2→3→7",
+                "2→7→1",
+                "7→2→3",
+                "3→1→2",
+                "1→5→2",
+                "2→1→7",
+                "2→7→5",
+                "3→2→7"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-2-3",
+                "1-2-5",
+                "1-2-7"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -101897,6 +104253,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→2→3",
+                "2→1→3",
+                "1→7→2",
+                "7→1→2",
+                "2→1→5",
+                "1→7→3",
+                "1→7→4",
+                "1→2→5",
+                "2→5→1",
+                "1→7→5",
+                "2→1→7",
+                "2→3→1"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-2-5",
+                "1-3-7",
+                "1-2-3"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -103692,6 +106086,44 @@
               ],
               "from": "2026-12-29",
               "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "5→2→4",
+                "4→2→5",
+                "2→4→5",
+                "5→2→1",
+                "5→4→2",
+                "5→1→2",
+                "5→1→4",
+                "4→2→1",
+                "4→2→3",
+                "2→4→3",
+                "2→6→5",
+                "2→5→4"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-2-5",
+                "2-3-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -105476,6 +107908,44 @@
                 "1-2-5"
               ],
               "from": "2026-12-29",
+              "retrospective": true
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→4→3",
+                "4→2→3",
+                "2→3→4",
+                "2→4→1",
+                "3→2→4",
+                "2→3→1",
+                "1→5→2",
+                "3→4→2",
+                "2→4→5",
+                "4→2→1",
+                "3→2→1",
+                "2→1→4"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-2-4",
+                "2-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-30",
               "retrospective": true
             }
           },
@@ -107341,6 +109811,44 @@
                 "1-5-6"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "5→1→7",
+                "1→5→7",
+                "5→2→7",
+                "1→7→5",
+                "6→5→1",
+                "5→6→1",
+                "5→7→2",
+                "5→6→2",
+                "5→1→2",
+                "5→2→4",
+                "1→5→2",
+                "7→1→5"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-2-5",
+                "1-5-6",
+                "1-2-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -109192,6 +111700,44 @@
                 "2-3-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "2→7→5",
+                "2→7→1",
+                "2→7→4",
+                "2→5→7",
+                "7→2→5",
+                "2→1→7",
+                "2→7→6",
+                "7→2→1",
+                "7→2→4",
+                "2→7→3",
+                "7→2→3",
+                "2→1→4"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "1-2-7",
+                "2-4-7",
+                "2-3-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -111032,6 +113578,44 @@
                 "1-3-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "3→4→1",
+                "3→4→2",
+                "3→1→4",
+                "4→3→1",
+                "1→3→4",
+                "3→1→2",
+                "3→4→7",
+                "4→3→2",
+                "3→2→4",
+                "3→4→5",
+                "1→4→3",
+                "3→4→6"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "2-3-4",
+                "1-3-7",
+                "3-4-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -112888,6 +115472,44 @@
                 "4-5-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "5→2→7",
+                "5→2→3",
+                "5→2→4",
+                "5→4→2",
+                "7→2→5",
+                "2→5→3",
+                "4→5→2",
+                "2→7→5",
+                "5→3→2",
+                "7→2→3",
+                "5→4→1",
+                "5→7→2"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "2-4-5",
+                "2-3-7",
+                "4-5-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {
@@ -114716,6 +117338,44 @@
                 "1-2-7"
               ],
               "from": "2026-12-29"
+            },
+            "mixed": {
+              "applied": true,
+              "form": "mixed-4versions-weighted-decay0.3",
+              "tanWeights": {
+                "rikutsu": 3,
+                "tenkai": 2,
+                "main": 1,
+                "gensen2": 0.5
+              },
+              "fukuWeights": {
+                "tenkai": 2,
+                "main": 1,
+                "rikutsu": 1,
+                "gensen2": 0.5
+              },
+              "tanOrders": [
+                "1→7→4",
+                "1→4→7",
+                "1→7→5",
+                "1→7→3",
+                "1→3→7",
+                "7→1→4",
+                "1→7→2",
+                "1→6→4",
+                "6→1→4",
+                "7→1→3",
+                "7→1→5",
+                "1→6→7"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-5-7",
+                "1-2-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-30",
+              "retrospective": true
             }
           },
           "odds": {

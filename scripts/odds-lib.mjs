@@ -2539,3 +2539,101 @@ export function applyTenkai(race, dateStr = null) {
   };
   return true;
 }
+
+// 最終形態版 (2026-12-30 ユーザー指示「混ぜた最終形態を5個目に作って
+// 過去の反映も」): 既存4版 (現行/厳選（目安2位）/理屈/直感力) の
+// 買い目を版重みで混ぜる5つ目の追加版。既存版の買い目は変更しない。
+//   点のスコア = Σ 版重み / (1 + 0.3 × その版での順位0始まり)
+//   単の重み: 理屈3・直感力2・現行1・厳選0.5
+//   複の重み: 直感力2・現行1・理屈1・厳選0.5
+//   候補は4版の買い目の和集合 (現行→厳選→理屈→直感力の順に
+//   初出順)、スコア降順に単12点・複4組 (同点は初出順で安定)。
+// 測定 (theory-set/keirin-4versions-synthesis-20261230、探索367形・
+// 選択バイアスあり): 単545R (12-19〜29、直感力後付け517R含む)
+// 42.6/107.6 (前41.5/89.8・後43.6/125.4・最大払戻除83.1)、
+// 複266R (12-25〜29、後付け238R含む) 50.8/82.6 (前49.6/82.2・
+// 後51.9/83.0・除78.8)。全4版単独すべてへの厳密ゲートは不通過で、
+// 直感力分はほぼ後付け参考のため、ライブ実績で判定する。
+// 2026-12-30の未発走レースから適用。過去分は retrospective 指定で
+// 後付け参考として追加する (当時の公開予想ではない)。4版の買い目が
+// そろわないレースは fallback 記録にし、並び補完後の後付け構築
+// (late-build-lib) で追加する。同じ入力では同じ出力 (冪等)。
+const MIXED_FROM = '2026-12-30';
+const MIXED_FORM = 'mixed-4versions-weighted-decay0.3';
+function mixedNormTan(a) {
+  if (!Array.isArray(a)) return null;
+  const out = a.map((s) => String(s).replace(/-/g, '→'));
+  return out.length === 12 && new Set(out).size === 12 ? out : null;
+}
+function mixedNormFuku(a) {
+  if (!Array.isArray(a)) return null;
+  const out = [];
+  for (const s of a) {
+    const k = s && typeof s === 'object' ? s.key : s;
+    const ns = String(k).split('-').map(Number);
+    if (ns.length !== 3 || ns.some((n) => !Number.isInteger(n))) return null;
+    out.push([...ns].sort((x, y) => x - y).join('-'));
+  }
+  return out.length === 4 && new Set(out).size === 4 ? out : null;
+}
+export function buildMixed(p) {
+  if (!p) return null;
+  const gp = p.gensenPicks || {};
+  const gm = p.gensenMeyasu2 || {};
+  const tk = p.tenkai || {};
+  const tan = {
+    main: mixedNormTan(gp.tanOrders && gp.tanOrders.hit),
+    mey: gm.applied ? mixedNormTan(gm.tanOrders) : null,
+    rik: mixedNormTan(p.gensenTanRikutsu),
+    ten: tk.applied ? mixedNormTan(tk.tanOrders) : null,
+  };
+  const fuku = {
+    main: mixedNormFuku(gp.fukuSets),
+    mey: gm.applied ? mixedNormFuku(gm.fukuSets) : null,
+    rik: mixedNormFuku(p.gensenFukuRikutsu),
+    ten: tk.applied ? mixedNormFuku(tk.fukuSets) : null,
+  };
+  if (Object.values(tan).some((v) => !v) || Object.values(fuku).some((v) => !v))
+    return null;
+  const pick = (buys, weights, need) => {
+    const union = [];
+    for (const v of ['main', 'mey', 'rik', 'ten'])
+      for (const x of buys[v]) if (!union.includes(x)) union.push(x);
+    const score = (x) => ['main', 'mey', 'rik', 'ten'].reduce((s, v) => {
+      const i = buys[v].indexOf(x);
+      return i < 0 ? s : s + weights[v] / (1 + 0.3 * i);
+    }, 0);
+    return union
+      .map((x, i) => ({ x, i, s: score(x) }))
+      .sort((a, b) => (b.s - a.s) || (a.i - b.i))
+      .slice(0, need).map((o) => o.x);
+  };
+  const tanOrders = pick(tan, { main: 1, mey: 0.5, rik: 3, ten: 2 }, 12);
+  const fukuSets = pick(fuku, { main: 1, mey: 0.5, rik: 1, ten: 2 }, 4);
+  if (tanOrders.length !== 12 || fukuSets.length !== 4) return null;
+  return { tanOrders, fukuSets };
+}
+export function applyMixed(race, dateStr = null, opts = {}) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  const retro = !!(opts && opts.retrospective);
+  if (typeof dateStr !== 'string' || (!retro && dateStr < MIXED_FROM)) return false;
+  const built = buildMixed(p);
+  if (!built) {
+    p.mixed = {
+      applied: false, form: MIXED_FORM,
+      fallback: 'versions-unavailable', from: MIXED_FROM,
+      ...(retro ? { retrospective: true } : {}),
+    };
+    return false;
+  }
+  p.mixed = {
+    applied: true, form: MIXED_FORM,
+    tanWeights: { rikutsu: 3, tenkai: 2, main: 1, gensen2: 0.5 },
+    fukuWeights: { tenkai: 2, main: 1, rikutsu: 1, gensen2: 0.5 },
+    tanOrders: built.tanOrders, fukuSets: built.fukuSets,
+    from: MIXED_FROM,
+    ...(retro ? { retrospective: true } : {}),
+  };
+  return true;
+}

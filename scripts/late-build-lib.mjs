@@ -59,6 +59,7 @@ import {
   applyLeaderBantePairFuku,
   applyYoungLineTan,
   applyTenkai,
+  applyMixed,
 } from './odds-lib.mjs';
 import { buildPlansRikutsu } from './pm-lib.mjs';
 
@@ -98,23 +99,31 @@ export function applyLateBuildMissingVersions(race, dateStr, nowIso = null) {
   // 直感力版 (2026-12-29〜) は sim 不要で並びだけあれば構築できる
   const needTenkai = !!p.tenkai && p.tenkai.applied === false &&
     p.tenkai.fallback === 'lineup-unavailable';
-  if (!needGensen2 && !needRikutsu && !needTenkai) return [];
+  // 最終形態版 (2026-12-30〜) は4版の買い目だけが材料
+  const needMixed = dateStr >= '2026-12-30' &&
+    (!p.mixed || (p.mixed.applied === false &&
+      p.mixed.fallback === 'versions-unavailable'));
+  if (!needGensen2 && !needRikutsu && !needTenkai && !needMixed) return [];
 
   let sim = null;
   try { sim = gensenScenarioSim(race); } catch { sim = null; }
-  if (!sim && !needTenkai) return [];
+  if (!sim && !needTenkai && !needMixed) return [];
   if (!sim) {
-    // sim が組めなくても直感力版だけは追加する (既存版は触らない)
-    if (!applyTenkai(race, dateStr)) return [];
+    // sim が組めなくても直感力版・最終形態版だけは追加する
+    // (既存版は触らない)
+    const builtOnly = [];
+    if (needTenkai && applyTenkai(race, dateStr)) builtOnly.push('tenkai');
+    if (needMixed && applyMixed(race, dateStr)) builtOnly.push('mixed');
+    if (!builtOnly.length) return [];
     const prev = p.lateBuild && Array.isArray(p.lateBuild.versions)
       ? p.lateBuild.versions : [];
     p.lateBuild = {
       applied: true, form: 'lineup-late-build', label: LATE_BUILD_LABEL,
       at: nowIso || new Date().toISOString(),
-      versions: [...new Set([...prev, 'tenkai'])],
+      versions: [...new Set([...prev, ...builtOnly])],
       from: LATE_BUILD_FROM,
     };
-    return ['tenkai'];
+    return builtOnly;
   }
 
   const clone = structuredClone(race);
@@ -196,6 +205,9 @@ export function applyLateBuildMissingVersions(race, dateStr, nowIso = null) {
   }
 
   if (needTenkai && applyTenkai(race, dateStr)) built.push('tenkai');
+  // 最終形態版は写し戻した4版から構築する (呼び出し側の後段
+  // 差し替え後は fetch-results 側で最終形に再構築される)
+  if (needMixed && applyMixed(race, dateStr)) built.push('mixed');
 
   if (built.length) {
     const prev = p.lateBuild && Array.isArray(p.lateBuild.versions)

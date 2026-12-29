@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch, applyMeyasu2BanteTan, applyLineDecision, applyLeaderBantePairFuku, applyYoungLineTan, applyTenkai } from './odds-lib.mjs';
+import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch, applyMeyasu2BanteTan, applyLineDecision, applyLeaderBantePairFuku, applyYoungLineTan, applyTenkai, applyMixed } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
 import { applyLateBuildMissingVersions } from './late-build-lib.mjs';
@@ -277,6 +277,9 @@ async function backfillLineup(data, dateStr, venueFilter) {
       if (!r.prediction || r.result || raceStarted(r)) continue;
       const rec = r.prediction.tenkai;
       if (!rec || !rec.applied) applyTenkai(r, dateStr);
+      // 最終形態版 (2026-12-30〜): 4版そろった未発走レースだけ構築
+      const mx = r.prediction.mixed;
+      if (dateStr >= '2026-12-30' && (!mx || !mx.applied)) applyMixed(r, dateStr);
     }
   }
 
@@ -572,6 +575,18 @@ async function main() {
           ? p.gensenPicks.tanOrders.hit : null) &&
         partOk(rec.meyasu2Tan, p.gensenMeyasu2 ? p.gensenMeyasu2.tanOrders : null);
       if (!ok) applyYoungLineTan(r, dateStr);
+    }
+  }
+
+  // 最終形態版 (2026-12-30〜): 既存4版の買い目がそろった未発走
+  // レースで、4版の最終形から版重み混合を構築する (冪等)。
+  // 並び補完・後付け構築・各差し替えの後に呼ぶことで、土台の
+  // 4版が作り直された分も最終形に一致させる。発走済み・結果
+  // 入り・過去日は触らない。
+  if (dateStr >= '2026-12-30' && dateStr === jstToday()) {
+    for (const v of data.venues) for (const r of v.races) {
+      if (!r.prediction || r.result || raceStarted(r)) continue;
+      applyMixed(r, dateStr);
     }
   }
 
