@@ -1,4 +1,4 @@
-import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1, meyasu2BanteTanSwap2, lineLeaderBanteTanSwap2, lineSame3FukuSwap1, leaderBantePairFukuSwap1, youngLineLeaderBanteTanSwap1 } from './pm-lib.mjs';
+import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1, meyasu2BanteTanSwap2, lineLeaderBanteTanSwap2, lineSame3FukuSwap1, leaderBantePairFukuSwap1, youngLineLeaderBanteTanSwap1, buildTenkai } from './pm-lib.mjs';
 
 // 三連複オッズの取得・解析と、期待値モデル (共有ライブラリ)
 // オッズページ: racedetail URL + ?pageType=odds&kakeshikiType=3renhuku
@@ -2509,4 +2509,33 @@ export function applyYoungLineTan(race, dateStr = null) {
   }
   p.youngLineTan = rec;
   return rec.applied;
+}
+
+// 展開版の本番適用 (2026-12-29 ユーザー指示「3つの想定の展開
+// パターんで新しいキャラ予想を増やして」): B回数上位3車の3想定で
+// 組む追加版 (定義・測定は pm-lib buildTenkai のコメント)。
+// 2026-12-29の未発走レースから適用し、発走済み・過去日は呼び出し側/
+// 日付ゲートで触らない。既存版の買い目は変更しない。並びが無く
+// 構築できない場合は fallback 記録にし、並び補完後の後付け構築
+// (late-build-lib) で追加する。同じ入力では同じ出力 (冪等)。
+const TENKAI_FROM = '2026-12-29';
+export function applyTenkai(race, dateStr = null) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  if (typeof dateStr !== 'string' || dateStr < TENKAI_FROM) return false;
+  const built = buildTenkai(race.riders, race.lineup);
+  if (!built) {
+    p.tenkai = {
+      applied: false, form: 'tenkai-b123-headTop2-boost2-condalloc+fuku4',
+      fallback: 'lineup-unavailable', from: TENKAI_FROM,
+    };
+    return false;
+  }
+  p.tenkai = {
+    applied: true, form: 'tenkai-b123-headTop2-boost2-condalloc+fuku4',
+    heads: built.heads, bCounts: built.bCounts, partners: built.partners,
+    alloc: built.alloc, tanOrders: built.tanOrders, fukuSets: built.fukuSets,
+    from: TENKAI_FROM,
+  };
+  return true;
 }

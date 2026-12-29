@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch, applyMeyasu2BanteTan, applyLineDecision, applyLeaderBantePairFuku, applyYoungLineTan } from './odds-lib.mjs';
+import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch, applyMeyasu2BanteTan, applyLineDecision, applyLeaderBantePairFuku, applyYoungLineTan, applyTenkai } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
 import { applyLateBuildMissingVersions } from './late-build-lib.mjs';
@@ -267,6 +267,19 @@ async function backfillLineup(data, dateStr, venueFilter) {
     }
   }
   if (!missing.length) return 0;
+
+  // 展開版 (2026-12-29〜): 未発走レースだけ、B回数上位3車の3想定で
+  // 組む追加版を構築する (冪等)。朝生成済みで記録が無い分と、並び
+  // 補完で材料がそろった fallback 分が対象。既存版の買い目は変更
+  // しない。発走済み・結果入り・過去日は触らない。
+  if (dateStr >= '2026-12-29' && dateStr === jstToday()) {
+    for (const v of data.venues) for (const r of v.races) {
+      if (!r.prediction || r.result || raceStarted(r)) continue;
+      const rec = r.prediction.tenkai;
+      if (!rec || !rec.applied) applyTenkai(r, dateStr);
+    }
+  }
+
   const [Y, M, D] = dateStr.split('-');
   const indexUrl = `https://keirin.kdreams.jp/racecard/${Y}/${M}/${D}/`;
   let links = [];

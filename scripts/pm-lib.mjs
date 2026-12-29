@@ -1915,3 +1915,103 @@ export function youngLineLeaderBanteTanSwap1(orders, riders, lineup, tokDiffMax)
   return { picks, removed, added, condition: true, tokDiff, ageDiff,
     youngLine: [...young] };
 }
+
+// 展開版 (2026-12-29 ユーザー指示「3つの想定の展開パターんで新しい
+// キャラ予想を増やして」): バック取得回数 (B) 上位3車を主役に、
+// 「B1位が取る展開・B2位が取る展開・B3位が取る展開」の3想定で組む
+// 追加版。既存版 (本線/厳選（目安2位）/理屈) の入力には一切使わない。
+//   主役: 全選手のB回数順 (同数は車番順) 上位3車。
+//   想定iの三連単候補: 主役iが1・2着位置にある順列。候補順位は
+//     素PL強さ (selKey=得点+脚質pt×0.5、exp(0.72z)) で主役とその
+//     ライン相手 (先頭なら番手、番手なら先頭) を2倍にした
+//     「そのラインが前に出た想定」の順列確率降順 (同点は車番順の
+//     生成順で安定ソート、測定と完全一致)。
+//   配分: B1位とB3位のB回数差が2以内 (拮抗) は4/4/4、それ以外は
+//     5/4/3。想定間で重複した順列は次候補で補充し12点・重複なし。
+//   三連複4組: 主役とライン相手のペアを少なくとも1組含む組を
+//     素PL組確率降順に上位4組 (ペアが無いレースは全組から上位4組)。
+// 測定 (theory-set/keirin-tenkai-version-20261229、後付け再構成
+// 3,403R 2026-11-09〜12-29途中): 単33.6/78.5 (前32.6/69.7・
+// 後34.6/87.2・最大払戻除74.6)、複48.6/76.3 (前47.8/76.6・
+// 後49.4/76.0・除75.9)。同条件の既存版は本線単1,541R 33.7/67.9
+// に対し展開35.3/89.1、厳選単499R 37.5/67.8に対し35.3/114.9
+// (最大除88.1)、理屈単605R 42.5/67.9に対し36.0/106.6 (除84.5)。
+// 的中は理屈・厳選より低く回収は高い穴寄りの性格。主役定義・
+// 想定条件・倍率・配分で約860形探索した中の形で選択バイアスが
+// 大きいため、ライブ実績で判定する。並びが無い場合は null
+// (呼び出し側が fallback 記録にし、並び補完後に後付け構築する)。
+export function buildTenkai(riders, lineup) {
+  if (!Array.isArray(lineup) || !lineup.length) return null;
+  const ctx = pmContext(riders);
+  if (!ctx) return null;
+  const { scored, p3, prob } = ctx;
+  if (scored.length < 5) return null;
+  const riderNums = new Set(scored.map((r) => r.num));
+  const bOf = new Map(scored.map((r) => [r.num, typeof r.b === 'number' ? r.b : 0]));
+  const heads = [...riderNums].sort((a, b) => (bOf.get(b) - bOf.get(a)) || (a - b)).slice(0, 3);
+  if (heads.length !== 3) return null;
+  const partner = new Map();
+  for (const L of lineup) {
+    const LL = (L || []).filter((n) => riderNums.has(n));
+    if (LL.length >= 2) { partner.set(LL[0], LL[1]); partner.set(LL[1], LL[0]); }
+  }
+  const sortedNums = [...riderNums].sort((a, b) => a - b);
+  const perms = [];
+  for (const a of sortedNums) for (const b of sortedNums) {
+    if (b === a) continue;
+    for (const c of sortedNums) if (c !== a && c !== b) perms.push([a, b, c]);
+  }
+  const alloc = (bOf.get(heads[0]) - bOf.get(heads[2]) <= 2) ? [4, 4, 4] : [5, 4, 3];
+  const tanOrders = [];
+  const used = new Set();
+  for (let i = 0; i < 3; i++) {
+    const h = heads[i], p = partner.get(h);
+    const w = new Map(sortedNums.map((n) => [n, prob.get(n) * ((n === h || n === p) ? 2 : 1)]));
+    const tot = [...w.values()].reduce((a, x) => a + x, 0);
+    const pw = new Map([...w].map(([n, x]) => [n, x / tot]));
+    const p3b = (a, b, c) => {
+      const pa = pw.get(a), pb = pw.get(b), pc = pw.get(c);
+      return pa * (pb / (1 - pa)) * (pc / (1 - pa - pb));
+    };
+    const cand = perms.filter((o) => o[0] === h || o[1] === h)
+      .sort((a, b) => p3b(b[0], b[1], b[2]) - p3b(a[0], a[1], a[2]));
+    let got = 0;
+    for (const o of cand) {
+      if (got >= alloc[i]) break;
+      const key = o.join('→');
+      if (used.has(key)) continue;
+      used.add(key); tanOrders.push(key); got++;
+    }
+    if (got < alloc[i]) return null;
+  }
+  if (tanOrders.length !== 12 || new Set(tanOrders).size !== 12) return null;
+  const pSet = (s) => {
+    const [a, b, c] = s;
+    return p3(a, b, c) + p3(a, c, b) + p3(b, a, c) + p3(b, c, a) + p3(c, a, b) + p3(c, b, a);
+  };
+  const pairs = heads.filter((h) => partner.has(h)).map((h) => [h, partner.get(h)]);
+  const allSets = [];
+  for (let i = 0; i < sortedNums.length; i++)
+    for (let j = i + 1; j < sortedNums.length; j++)
+      for (let k = j + 1; k < sortedNums.length; k++)
+        allSets.push([sortedNums[i], sortedNums[j], sortedNums[k]]);
+  const pairSets = pairs.length
+    ? allSets.filter((s) => pairs.some((pr) => s.includes(pr[0]) && s.includes(pr[1])))
+    : allSets;
+  const fukuSets = [...pairSets].sort((a, b) => pSet(b) - pSet(a))
+    .slice(0, 4).map((s) => s.join('-'));
+  // 5車立て等でペア入り組が4組に足りない場合は素PL組確率上位で補充
+  if (fukuSets.length < 4) {
+    for (const s of [...allSets].sort((a, b) => pSet(b) - pSet(a))) {
+      if (fukuSets.length >= 4) break;
+      const key = s.join('-');
+      if (!fukuSets.includes(key)) fukuSets.push(key);
+    }
+  }
+  if (fukuSets.length !== 4 || new Set(fukuSets).size !== 4) return null;
+  return {
+    heads, bCounts: heads.map((h) => bOf.get(h)),
+    partners: heads.map((h) => partner.get(h) ?? null),
+    alloc, tanOrders, fukuSets,
+  };
+}
