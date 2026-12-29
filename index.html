@@ -892,6 +892,16 @@ function mainPatternTanOf(r){
   const rec = r && r.prediction && r.prediction.mainPatternTan;
   return (rec && rec.applied) ? rec : null;
 }
+// 本線単 軸1・2着位置差替 (2026-12-29 雅樹さん指示「本線単に軸1・2着
+// 位置差替を次の生成から入れる」、2026-12-30生成分から): 軸=競走
+// 得点1位が1・2着位置に無い点を外し、軸が1・2着位置にある順列の
+// 素PL上位で補う。記録があるレースだけ変更通知・ラベルを出し、
+// 厳単判定は保存された新形の買い目で行う。記録の無い過去日は
+// 従来どおり。
+function mainAxisTanOf(r){
+  const rec = r && r.prediction && r.prediction.mainAxisTan;
+  return (rec && rec.applied) ? rec : null;
+}
 // 開催最終日切替 (2026-12-28 雅樹さん指示「今からの分を切り替える」):
 // 開催最終日のレースだけ厳選（目安2位）版単12点を理屈版単12点に
 // 切り替える。記録があるレースだけ変更通知・ラベルを出し、厳単判定は
@@ -2449,7 +2459,9 @@ function renderContent(){
             const thinTrio = thinRec && Array.isArray(thinRec.added) && thinRec.added.some(o=>normC(String(o).replace(/→/g,'-')) === s);
             const mpRec = (!gsRK && gensenTanMode === 'hit') ? mainPatternTanOf(r) : null;
             const mpTrio = mpRec && Array.isArray(mpRec.added) && mpRec.added.some(o=>normC(String(o).replace(/→/g,'-')) === s);
-            gsLabels.push(mpTrio ? 'パターン補充' : (thinTrio ? '薄め補充' : (portion === 'teppan' ? '鉄板' : portion === 'balance' ? 'バランス追加' : portion === 'shoubu' ? '勝負追加' : (spTrio ? '脚質補充' : (m2Trio ? '目安2位補充' : (add3Trio ? '追加補充' : (aTrio ? 'A補充' : (simTrio ? 'sim補充' : (eoTrio && !(simRec && simRec.applied) ? 'E並び補充' : (exTrio ? '除外補充' : (gsRK ? '理屈版追加' : (f3Trio && s === f3Trio ? 'F3追加' : 'プール外最安'))))))))))));
+            const axRec = (!gsRK && gensenTanMode === 'hit') ? mainAxisTanOf(r) : null;
+            const axTrio = axRec && Array.isArray(axRec.added) && axRec.added.some(o=>normC(String(o).replace(/→/g,'-')) === s);
+            gsLabels.push(axTrio ? '軸補充' : (mpTrio ? 'パターン補充' : (thinTrio ? '薄め補充' : (portion === 'teppan' ? '鉄板' : portion === 'balance' ? 'バランス追加' : portion === 'shoubu' ? '勝負追加' : (spTrio ? '脚質補充' : (m2Trio ? '目安2位補充' : (add3Trio ? '追加補充' : (aTrio ? 'A補充' : (simTrio ? 'sim補充' : (eoTrio && !(simRec && simRec.applied) ? 'E並び補充' : (exTrio ? '除外補充' : (gsRK ? '理屈版追加' : (f3Trio && s === f3Trio ? 'F3追加' : 'プール外最安')))))))))))));
           });
           gsD = true; // 並びは保存値そのまま (組チップのオッズ順ソートで並びを作り直さない)
         } else if(p.tanBasis === 'gensen' && p.plansTan && p.plansTan.shoubu && p.plansTan.shoubu.length){
@@ -2520,6 +2532,7 @@ function renderContent(){
             ((!gsRK && (stylePersonalityOf(r, 'mainTan') || stylePersonalityOf(r, 'mainFuku'))) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">変更通知：2026-12-26の生成分から、脚質＝性格の形を本線に入れました。三連単・的中重視は弱い1点を「逃」脚質の勝率指数を平らにした補正（逃揺れ幅）で選んだ順列（「脚質補充」表示）と差し替え（同点数12点）、厳選・三連複4組は単12点の組から差し決まり手の割合を重み付けした補正（差し度）で選び直します。過去検証1,262レースで三連単 的中38.4%・回収80.2%→39.2%・81.8%、三連複 的中46.7%・回収77.3%→47.2%・79.9%、両半分とも両方上。198形探索の中の形で選択バイアスが大きいため、ライブ実績で判定します。厳選（目安2位）版、回収重視、推奨、他段、発走済み・過去日は従来どおりです。</div>' : '') +
             ((!gsRK && patternGuaranteeOf(r, 'mainFuku')) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">変更通知：2026-12-28の生成分から、厳選・三連複4組は、弱い2組を展開シミュレーション5パターンの上位3車の組（「パターン組」表示）と差し替えます（同点数4組、三連単は変更なし）。過去検証1,276レースで三連複 的中47.4%・回収80.3%→48.9%・82.8%、両半分とも両方上。549形探索の中の形で選択バイアスが大きいため、ライブ実績で判定します。理屈版、回収重視、推奨、他段、発走済み・過去日は従来どおりです。</div>' : '') +
             ((!gsRK && mainPatternTanOf(r)) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">変更通知：2026-12-29の生成分から、均衡指数が2未満のレースだけ、厳選セット三連単・的中重視12点は、弱い2点を展開シミュレーション5パターンの上位3車の組について素PLで最良の並びにした順列（「パターン補充」表示）と差し替えます（同点数12点、均衡指数2以上は従来どおり）。過去検証1,276レースで三連単 的中39.2%・回収81.3%→40.7%・84.4%、両半分とも両方上。627形探索の中の形で選択バイアスが大きいため、ライブ実績で判定します。理屈版、厳選（目安2位）版、回収重視、推奨、他段、発走済み・過去日は従来どおりです。</div>' : '') +
+            ((!gsRK && mainAxisTanOf(r)) ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">変更通知：2026-12-30の生成分から、厳選セット三連単・的中重視12点は、軸（競走得点1位）が1・2着位置に無い点を外し、軸が1・2着位置にある順列を素PLの上位から補う形（「軸補充」表示）に変えました（同点数12点、平均差替1.84点）。過去検証1,535レースで三連単 的中33.6%・回収67.3%→35.0%・71.3%、両半分とも両方上。約55形探索の中の形で選択バイアスがあるため、ライブ実績で判定します。理屈版、厳選（目安2位）版、回収重視、推奨、他段、発走済み・過去日は従来どおりです。</div>' : '') +
             (gsRK ? '<div style="font-size:12px;color:var(--sub);margin:2px 0 4px">理屈版の厳選セット三連単は bothPos形です（厳選・的中重視12点の弱い2点を中盤1・2番手が1・2着の順列に、さらに弱い2点を目安最高パターンのゴール1・2着が1・2着位置に来る順列に差し替え。' + (gsRK.retro ? '後付け検証の計算です。' : '2026-12-17分から記録しています。') + '過去検証715レースで現行33.7%/69.9%→39.2%/77.3%）。' + ((p.rikutsuGensenExclude && p.rikutsuGensenExclude.applied) ? '変更通知：2026-12-17の未発走レースから、理屈版にも同じ除外形（目安最高パターンのゴール1・2着のどちらも含まない順列を省き同点数補充）を重ねました（過去検証787レースでは回収77.2%→79.1%、的中は39.5%で横ばい、厳密ゲートは後半的中−0.2で不通過でした）。発走済み・過去日は従来どおりです。' : '') + ((p.rikutsuGensenSim && p.rikutsuGensenSim.applied) ? '変更通知：2026-12-17夜の未発走レースから、理屈版厳選セット三連単はE並び定義を外し、E並び適用前の形（bothPos形+除外形）に展開シミュレーションのゴール想定・決着想定の並び2点を差し替える形に変えました（過去検証787レースで的中39.5%→40.4%・回収79.1%→80.9%。E並び形は30.7%/59.9%でした）。発走済み・過去日は従来どおりです。' + ((p.rikutsuGensenABasis && p.rikutsuGensenABasis.applied) ? '変更通知：2026-12-18の未発走レースから、理屈版厳選セット三連単の基準を目安最高パターンからAパターンに変え、Aパターンのゴール1・2着を1・2着位置に置く順列を弱い2点と差し替える形にしました（過去検証787レースで的中40.4%→40.8%・回収80.9%→82.4%、全体は両方上ですが後半的中が横ばいで厳密ゲートは不通過でした）。発走済み・過去日、本線厳選は従来どおりです。' : '') : ((p.rikutsuGensenEOrder && p.rikutsuGensenEOrder.applied) ? '変更通知：2026-12-17の未発走レースから、理屈版厳選セット三連単にE「捲り・自力決着」パターンの並び定義（ゴール想定1・2着の車が1車だけ含まれる場合は必ず1着か2着位置、2車とも含まれる場合はどちらか少なくとも1車が1着か2着位置）を適用し、違反する順列を省いて同点数（12点）補充する形に変えました（過去検証787レースでは的中39.5%→30.7%・回収79.1%→59.9%と下がった形です）。発走済み・過去日、本線厳選は従来どおりです。' : '')) + (gensenFukuKarameOf(r, 'rikutsu') ? '変更通知：2026-12-24の未発走レースから、理屈版の厳選・三連複4組は本線と分け、理屈版厳選セット三連単12点で最も多く出る2車を全点に含める組から素PL組確率の高い4組にしました（三連単は変更なし。過去検証1,172レースで三連複 的中42.7%・回収73.7%→45.6%・79.7%、両半分とも両方上。114形探索の中の形で選択バイアスが大きいため、ライブ実績で判定します）。発走済み・過去日は従来どおりです。推奨は現行版のままです。' : '厳選・三連複と推奨は現行版のままです。') + (stylePersonalityOf(r, 'rikutsuFuku') ? '変更通知：2026-12-26の生成分から、理屈版の厳選・三連複4組は、対軸両方の候補組から「逃」脚質を重み付けした補正（逃寄せ）で選び直します（三連単は変更なし）。過去検証1,262レースで三連複 的中46.1%・回収79.9%→46.4%・82.1%、両半分とも両方上。198形探索の中の形で選択バイアスが大きいため、ライブ実績で判定します。発走済み・過去日は従来どおりです。' : '') + (thinReturnOf(r, 'rikutsuTan') ? '変更通知：2026-12-28の生成分から、理屈版厳選セット三連単12点は、支持の薄い2点を目安3〜5位パターンのゴール1・2着対を含む薄め順列（「薄め補充」表示）と差し替えます（同点数12点）。過去検証1,276レースで三連単 的中40.9%・回収79.6%→41.5%・87.3%、両半分とも両方上。3,024形探索の中の形で選択バイアスが非常に大きいため、ライブ実績で判定します。発走済み・過去日は従来どおりです。' : '') + '</div>' : '') +
             (gsTanOrders && !gsRK ? '<div><span class="kj-toggle gensen-tan-toggle" role="group" aria-label="厳選セット三連単の切り替え"><span class="kj-label">三連単</span>' +
               '<button type="button" class="' + (gensenTanMode === 'hit' ? 'active' : '') + '" aria-pressed="' + (gensenTanMode === 'hit') + '" onclick="setGensenTanMode(\'hit\')">的中重視</button>' +

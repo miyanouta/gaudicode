@@ -1482,6 +1482,63 @@ export function patternMainTanSwap2(orders, riders, sim) {
   return patternTopBestPermSwapK(orders, riders, sim, 2);
 }
 
+// 本線単 軸1・2着位置差替 (2026-12-29 ユーザー指示「本線単に軸1・2着
+// 位置差替を次の生成から入れる」)。測定
+// (theory-set/keirin-tokuten-axis-gensen-20261229、凍結1,535R、
+// 約55形探索で選択バイアスあり、厳密ゲート通過): 軸=競走得点1位
+// (欠車除外、同点は車番小さい方) が1・2着位置に無い点を外し、軸が
+// 1・2着位置にある全順列を素PL上位順に並べて既存keep点と重複しない
+// ものから補って12点にする (平均差替1.84点) で
+// 33.6/67.3(除66.1)→35.0/71.3(除69.6)。明日の構成 (本線単パターン
+// 差替2入り) を12/28に当てた上でも 30.6/50.6→34.3/58.2 (108R)。
+// 定義は測定スクリプト mainAxisSwap12T と完全一致させる:
+//   対象選手 = 欠車でなく競走得点が数値の選手 (5人未満は不適用)。
+//   素PL: selKey=得点+脚質pt(逃5/両3/追1)×0.5、母標準偏差で標準化
+//     して exp(0.72z) 正規化、順列確率 pw[a]*(pw[b]/(1-pw[a]))*
+//     (pw[c]/(1-pw[a]-pw[b]))。
+//   候補順列は車番昇順の permutations 順に生成し素PL降順の安定
+//     ソート (同率は生成順)。keep点は元の順序のまま、補充点は末尾。
+// 土台は本線単パターン差替2適用後の本線単 (odds-lib 側で順序保証)。
+// 単12点不変、旧形は影保存し週次別集計㉓で判定する。
+export function axisMainTanSwap12(orders, riders, scratchedNums = []) {
+  if (!Array.isArray(orders) || orders.length !== 12) return null;
+  if (new Set(orders).size !== 12) return null;
+  const scratched = new Set(scratchedNums || []);
+  const list = (riders || []).filter((r) => r && typeof r.num === 'number' &&
+    typeof r.tokuten === 'number' && Number.isFinite(r.tokuten) &&
+    !scratched.has(r.num));
+  if (list.length < 5) return null;
+  const plain = stylePlContext(list, null);
+  if (!plain) return null;
+  const axis = [...list].sort((a, b) =>
+    (b.tokuten - a.tokuten) || (a.num - b.num))[0].num;
+  const nums = list.map((r) => r.num).sort((a, b) => a - b);
+  const axis12 = [];
+  for (const a of nums) for (const b of nums) if (b !== a)
+    for (const c of nums) if (c !== a && c !== b) {
+      if (a === axis || b === axis) axis12.push([a, b, c]);
+    }
+  // JS の Array.prototype.sort は安定ソート — 同率は生成順を保つ
+  axis12.sort((x, y) => plain.p3(y[0], y[1], y[2]) - plain.p3(x[0], x[1], x[2]));
+  const keep = orders.filter((key) => {
+    const o = styleParseO(key);
+    return o[0] === axis || o[1] === axis;
+  });
+  const picks = [...keep];
+  for (const o of axis12) {
+    if (picks.length >= 12) break;
+    const key = o.join('→');
+    if (!keep.includes(key)) picks.push(key);
+  }
+  if (picks.length !== 12 || new Set(picks).size !== 12) return null;
+  const baseKeys = new Set(orders), pickKeys = new Set(picks);
+  return {
+    picks, axis,
+    removed: orders.filter((key) => !pickKeys.has(key)),
+    added: picks.filter((key) => !baseKeys.has(key)),
+  };
+}
+
 // 本線複: パターン上位3車の組を2組保証差替。
 export function patternTopFukuSwap2(fukuSets, riders, sim) {
   if (!Array.isArray(fukuSets) || fukuSets.length !== 4) return null;

@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyFinalDaySwitch } from './odds-lib.mjs';
+import { parseSanrenpukuOdds, applyGensenTan, applyF6dBalance, applyMainAxisTan, applyFinalDaySwitch } from './odds-lib.mjs';
 import { extractFoulEvents, mergeFoulEventsFile } from './foul-events-lib.mjs';
 import { parseScratchedFromRacecardHtml, parseScratchedFromResultHtml, mergeScratched } from './scratch-lib.mjs';
 import { applyLateBuildMissingVersions } from './late-build-lib.mjs';
@@ -400,6 +400,21 @@ async function main() {
 
   // 出走取消の把握 (発走前チェック、表示専用・予想は変更しない)
   try { await checkScratched(data, dateStr, venueFilter); } catch { /* 取消チェック失敗で結果取得は止めない */ }
+
+  // 本線単 軸1・2着位置差替 (2026-12-30分から): 朝生成済みの未発走
+  // レースへ初回適用し、材料がそろった fallback 分や土台が作り直さ
+  // れた分も再適用する (冪等)。発走済み・結果入り・過去日は触らない。
+  if (dateStr >= '2026-12-30' && dateStr === jstToday()) {
+    for (const v of data.venues) for (const r of v.races) {
+      if (!r.prediction || r.result || raceStarted(r)) continue;
+      const rec = r.prediction.mainAxisTan;
+      const cur = r.prediction.gensenPicks && r.prediction.gensenPicks.tanOrders
+        ? r.prediction.gensenPicks.tanOrders.hit : null;
+      const ok = rec && rec.applied &&
+        JSON.stringify(cur) === JSON.stringify(rec.tanOrders);
+      if (!ok) applyMainAxisTan(r, dateStr);
+    }
+  }
 
   // 開催最終日切替 (2026-12-28〜): 未発走レースだけ、最終日は厳選
   // （目安2位）版単を理屈版単に切り替える (冪等)。発走済み・結果入り・

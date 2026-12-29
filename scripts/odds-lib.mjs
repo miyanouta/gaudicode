@@ -1,4 +1,4 @@
-import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1 } from './pm-lib.mjs';
+import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1 } from './pm-lib.mjs';
 
 // 三連複オッズの取得・解析と、期待値モデル (共有ライブラリ)
 // オッズページ: racedetail URL + ?pageType=odds&kakeshikiType=3renhuku
@@ -2001,6 +2001,57 @@ export function applyMainPatternTan(race, dateStr = null) {
     }
   }
   p.mainPatternTan = rec;
+  return rec.applied;
+}
+
+// 本線単 軸1・2着位置差替 本番適用 (2026-12-29 ユーザー指示「本線単に
+// 軸1・2着位置差替を次の生成から入れる」。単12点不変):
+//   軸=競走得点1位 (欠車除外、同点は車番小さい方) が1・2着位置に
+//   無い点を外し、軸が1・2着位置にある順列の素PL上位で補う
+//   (平均差替1.84点): 33.6/67.3(除66.1)→35.0/71.3(除69.6)
+// 測定は凍結1,535R・約55形探索で選択バイアスあり (pm-lib参照)。
+// 次の生成 (2026-12-30生成分) から適用する日付ゲート。今日分・
+// 過去日・公開済みは触らない。土台は本線単パターン差替2適用後の
+// 本線単のため、呼び出し側は applyStylePersonality /
+// applyPatternGuarantee / applyThinReturn / applyMainPatternTan の
+// 後に呼ぶこと (影にはそれら適用後の状態が残る)。旧形は
+// prediction.mainAxisTan.shadowTanOrders に影保存し週次別集計㉓で
+// 判定する。再適用時は、現在値が記録の新形と一致する場合だけ影を
+// 土台にして冪等にし、土台が作り直されていたら現在値を土台にする。
+// 材料が無い場合は fallback 記録で従来形のまま。新しい区分値は
+// 足さない。
+const MAIN_AXIS_TAN_FROM = '2026-12-30';
+export function applyMainAxisTan(race, dateStr = null) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  if (typeof dateStr !== 'string' || dateStr < MAIN_AXIS_TAN_FROM) return false;
+  const cur = (p.gensenPicks && p.gensenPicks.tanOrders &&
+    Array.isArray(p.gensenPicks.tanOrders.hit) && p.gensenPicks.tanOrders.hit.length === 12)
+    ? p.gensenPicks.tanOrders.hit : null;
+  const prev = (p.mainAxisTan && p.mainAxisTan.applied) ? p.mainAxisTan : null;
+  const base = (prev && cur && Array.isArray(prev.tanOrders) &&
+    JSON.stringify(cur) === JSON.stringify(prev.tanOrders) &&
+    Array.isArray(prev.shadowTanOrders) && prev.shadowTanOrders.length === 12)
+    ? [...prev.shadowTanOrders]
+    : (cur ? [...cur] : null);
+  const scratchedNums = (Array.isArray(race.scratched) ? race.scratched : [])
+    .map((x) => x && x.num).filter((n) => typeof n === 'number');
+  const built = base ? axisMainTanSwap12(base, race.riders, scratchedNums) : null;
+  const rec = {
+    applied: false, form: 'tokuten-axis-pos12-swap',
+    from: MAIN_AXIS_TAN_FROM, axis: built ? built.axis : null,
+    shadowTanOrders: base,
+  };
+  if (built) {
+    p.gensenPicks.tanOrders.hit = built.picks;
+    rec.applied = true;
+    rec.tanOrders = built.picks;
+    rec.removed = built.removed;
+    rec.added = built.added;
+  } else {
+    rec.fallback = base ? 'riders-unavailable' : 'gensen-unavailable';
+  }
+  p.mainAxisTan = rec;
   return rec.applied;
 }
 
