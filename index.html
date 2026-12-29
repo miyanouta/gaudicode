@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070a12">
+<meta name="gaudi-version" content="20261230-0648">
+<meta http-equiv="Cache-Control" content="no-cache">
+<script>
+(function(){try{
+  var cur=document.querySelector('meta[name="gaudi-version"]').content;
+  fetch(location.pathname+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/name="gaudi-version" content="([^"]+)"/);
+    if(m&&m[1]!==cur&&sessionStorage.getItem('gaudi-reload')!==m[1]){
+      sessionStorage.setItem('gaudi-reload',m[1]);
+      location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
+    }
+  }).catch(function(){});
+}catch(e){}})();
+</script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
