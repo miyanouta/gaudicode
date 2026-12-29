@@ -285,6 +285,52 @@
               "set2": "1-2-4",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                2
+              ],
+              "bCounts": [
+                12,
+                5,
+                0
+              ],
+              "partners": [
+                3,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→3",
+                "5→1→3",
+                "3→5→1",
+                "5→3→1",
+                "1→5→2",
+                "1→2→3",
+                "1→2→4",
+                "1→2→5",
+                "2→1→3",
+                "2→1→4",
+                "2→1→5",
+                "1→2→6"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -622,6 +668,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                5,
+                7
+              ],
+              "bCounts": [
+                10,
+                4,
+                1
+              ],
+              "partners": [
+                1,
+                3,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "2→1→3",
+                "1→2→4",
+                "2→1→4",
+                "1→2→5",
+                "3→5→1",
+                "3→5→2",
+                "1→5→3",
+                "2→5→3",
+                "1→7→2",
+                "2→7→1",
+                "7→1→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -961,6 +1053,52 @@
               "set2": "1-2-4",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                4
+              ],
+              "bCounts": [
+                11,
+                3,
+                2
+              ],
+              "partners": [
+                2,
+                6,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "2→1→3",
+                "1→4→2",
+                "1→7→2",
+                "1→7→4",
+                "2→7→1",
+                "7→1→2",
+                "4→1→3",
+                "1→4→3",
+                "4→3→1"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-3",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -1301,6 +1439,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                1
+              ],
+              "bCounts": [
+                10,
+                9,
+                0
+              ],
+              "partners": [
+                1,
+                4,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "2→1→3",
+                "2→3→1",
+                "1→2→5",
+                "1→2→4",
+                "3→1→2",
+                "1→3→2",
+                "3→2→1",
+                "3→1→4",
+                "2→1→5",
+                "2→1→4",
+                "1→2→6"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -1642,6 +1826,52 @@
               "set2": "1-2-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                4
+              ],
+              "bCounts": [
+                11,
+                10,
+                6
+              ],
+              "partners": [
+                5,
+                3,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→2",
+                "1→2→5",
+                "1→5→4",
+                "1→2→4",
+                "1→4→5",
+                "1→7→3",
+                "1→7→2",
+                "7→1→3",
+                "1→7→4",
+                "1→4→2",
+                "4→1→2",
+                "2→4→1"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-5",
+                "1-4-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -1981,6 +2211,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                5,
+                6
+              ],
+              "bCounts": [
+                5,
+                4,
+                2
+              ],
+              "partners": [
+                2,
+                6,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "1→3→2",
+                "2→1→3",
+                "1→2→4",
+                "1→2→5",
+                "1→5→2",
+                "1→5→3",
+                "5→1→2",
+                "5→1→3",
+                "1→6→2",
+                "1→6→3",
+                "1→6→5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -2319,6 +2595,52 @@
               "set2": "1-2-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                2,
+                5
+              ],
+              "bCounts": [
+                14,
+                10,
+                10
+              ],
+              "partners": [
+                5,
+                1,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→7→2",
+                "1→7→5",
+                "2→7→1",
+                "7→1→2",
+                "7→2→1",
+                "1→2→5",
+                "1→2→3",
+                "2→1→5",
+                "2→1→3",
+                "1→5→2",
+                "5→1→2",
+                "2→5→1"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-2-3",
+                "1-2-4",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -2671,6 +2993,52 @@
               "set2": "1-2-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                2,
+                1
+              ],
+              "bCounts": [
+                11,
+                6,
+                0
+              ],
+              "partners": [
+                1,
+                5,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→2",
+                "1→7→2",
+                "7→2→1",
+                "2→7→1",
+                "7→1→5",
+                "2→5→7",
+                "2→7→5",
+                "2→5→1",
+                "2→1→5",
+                "1→2→7",
+                "2→1→7",
+                "1→7→5"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-5-7",
+                "2-5-7",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3011,6 +3379,52 @@
               "set2": "1-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                2,
+                3
+              ],
+              "bCounts": [
+                9,
+                7,
+                1
+              ],
+              "partners": [
+                1,
+                7,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "1→5→2",
+                "1→5→4",
+                "5→1→7",
+                "5→1→2",
+                "1→2→5",
+                "1→2→7",
+                "2→1→5",
+                "2→1→7",
+                "1→3→5",
+                "5→3→1",
+                "3→1→5"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-2-5",
+                "1-4-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3353,6 +3767,52 @@
               "set2": "1-2-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                5,
+                2
+              ],
+              "bCounts": [
+                10,
+                8,
+                3
+              ],
+              "partners": [
+                7,
+                2,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→7→2",
+                "1→7→3",
+                "1→7→5",
+                "1→2→7",
+                "7→1→2",
+                "1→5→2",
+                "5→1→2",
+                "1→5→7",
+                "2→5→1",
+                "1→2→5",
+                "2→1→5",
+                "2→1→7"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-3-7",
+                "1-5-7",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3696,6 +4156,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                1,
+                2
+              ],
+              "bCounts": [
+                8,
+                6,
+                2
+              ],
+              "partners": [
+                1,
+                7,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→4",
+                "7→1→3",
+                "7→4→1",
+                "7→1→5",
+                "7→3→1",
+                "7→1→2",
+                "1→7→4",
+                "1→7→3",
+                "1→7→5",
+                "7→2→3",
+                "2→7→3",
+                "7→2→1"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-3-7",
+                "1-5-7",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -4038,6 +4544,52 @@
               "set2": "1-2-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                6,
+                1
+              ],
+              "bCounts": [
+                6,
+                3,
+                0
+              ],
+              "partners": [
+                2,
+                1,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→2→1",
+                "7→2→3",
+                "7→1→2",
+                "7→3→2",
+                "7→2→6",
+                "7→6→1",
+                "6→7→1",
+                "7→6→2",
+                "7→6→3",
+                "7→1→6",
+                "7→1→3",
+                "1→7→6"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "2-3-7",
+                "2-6-7",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -4390,6 +4942,52 @@
               "set2": "3-4-6",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                4,
+                7
+              ],
+              "bCounts": [
+                12,
+                5,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→6→3",
+                "6→4→3",
+                "6→3→4",
+                "3→6→4",
+                "4→6→2",
+                "4→3→6",
+                "4→3→2",
+                "3→4→6",
+                "4→3→7",
+                "4→7→3",
+                "4→7→6",
+                "7→4→3"
+              ],
+              "fukuSets": [
+                "3-4-6",
+                "2-3-4",
+                "3-4-7",
+                "2-4-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -4736,6 +5334,52 @@
               "set2": "1-3-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                7,
+                4
+              ],
+              "bCounts": [
+                8,
+                7,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→7→1",
+                "3→1→7",
+                "3→7→5",
+                "3→7→6",
+                "3→1→5",
+                "7→3→1",
+                "7→1→3",
+                "7→3→5",
+                "3→7→2",
+                "3→4→7",
+                "3→4→1",
+                "4→3→7"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "3-5-7",
+                "1-3-5",
+                "3-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -5088,6 +5732,52 @@
               "set2": "2-3-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                7
+              ],
+              "bCounts": [
+                18,
+                6,
+                4
+              ],
+              "partners": [
+                5,
+                null,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→7→3",
+                "2→7→5",
+                "7→2→3",
+                "7→2→5",
+                "2→3→7",
+                "3→7→2",
+                "7→3→2",
+                "3→2→7",
+                "3→7→5",
+                "7→2→1",
+                "7→3→1",
+                "7→1→2"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "1-2-7",
+                "1-3-7",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -5429,6 +6119,52 @@
               "set2": "3-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                4,
+                3
+              ],
+              "bCounts": [
+                13,
+                12,
+                11
+              ],
+              "partners": [
+                2,
+                7,
+                5
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "5→6→4",
+                "5→6→2",
+                "5→6→3",
+                "6→5→4",
+                "5→4→3",
+                "4→5→3",
+                "5→4→7",
+                "4→5→7",
+                "5→3→4",
+                "3→5→4",
+                "5→3→2",
+                "5→3→7"
+              ],
+              "fukuSets": [
+                "3-4-5",
+                "4-5-7",
+                "2-3-5",
+                "3-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -5772,6 +6508,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                2,
+                3
+              ],
+              "bCounts": [
+                9,
+                8,
+                4
+              ],
+              "partners": [
+                1,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→6→3",
+                "3→6→4",
+                "6→4→3",
+                "4→6→1",
+                "6→3→4",
+                "4→2→3",
+                "2→4→3",
+                "2→3→4",
+                "3→2→4",
+                "4→3→2",
+                "3→4→2",
+                "4→3→1"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-3-4",
+                "3-4-7",
+                "3-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -6110,6 +6892,52 @@
               "set2": "1-2-4",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                3
+              ],
+              "bCounts": [
+                7,
+                1,
+                0
+              ],
+              "partners": [
+                7,
+                4,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→4→2",
+                "1→2→3",
+                "2→1→4",
+                "1→2→7",
+                "2→4→1",
+                "4→2→1",
+                "2→1→3",
+                "2→4→3",
+                "1→3→2",
+                "3→1→2",
+                "2→3→1"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-7",
+                "2-3-4",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -6447,6 +7275,52 @@
               "set2": "2-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                7
+              ],
+              "bCounts": [
+                11,
+                10,
+                9
+              ],
+              "partners": [
+                5,
+                7,
+                1
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "5→2→7",
+                "7→2→5",
+                "2→5→7",
+                "2→7→5",
+                "7→1→5",
+                "7→1→2",
+                "1→7→5",
+                "7→1→4",
+                "7→5→1",
+                "7→5→2",
+                "5→7→1",
+                "7→2→1"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "1-5-7",
+                "1-2-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -6763,6 +7637,52 @@
               "set2": "4-5-6",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                6,
+                4
+              ],
+              "bCounts": [
+                6,
+                4,
+                2
+              ],
+              "partners": [
+                5,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "6→3→5",
+                "5→3→6",
+                "3→6→5",
+                "3→5→6",
+                "6→3→4",
+                "6→4→5",
+                "6→5→4",
+                "6→4→2",
+                "6→4→1",
+                "4→6→1",
+                "4→6→5",
+                "4→1→6"
+              ],
+              "fukuSets": [
+                "1-4-6",
+                "2-4-6",
+                "2-5-6",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -7090,6 +8010,52 @@
               "set2": "1-2-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                1,
+                7
+              ],
+              "bCounts": [
+                10,
+                6,
+                6
+              ],
+              "partners": [
+                3,
+                5,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→6→3",
+                "1→6→2",
+                "6→1→3",
+                "6→1→2",
+                "1→6→5",
+                "1→5→2",
+                "1→2→5",
+                "1→5→3",
+                "1→5→4",
+                "1→7→2",
+                "7→1→2",
+                "2→7→1"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-2-7",
+                "1-3-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -7428,6 +8394,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                2
+              ],
+              "bCounts": [
+                1,
+                0,
+                0
+              ],
+              "partners": [
+                1,
+                5,
+                4
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "3→5→1",
+                "5→3→1",
+                "3→5→4",
+                "5→1→3",
+                "3→1→5",
+                "1→3→5",
+                "1→5→3",
+                "3→1→4",
+                "3→2→4",
+                "4→2→3",
+                "2→3→4",
+                "2→4→3"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-3-5",
+                "1-4-5",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -7764,6 +8776,52 @@
               "set2": "1-2-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                5
+              ],
+              "bCounts": [
+                16,
+                1,
+                1
+              ],
+              "partners": [
+                5,
+                6,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→2→1",
+                "2→5→1",
+                "5→2→4",
+                "2→5→4",
+                "5→2→7",
+                "5→3→2",
+                "2→3→5",
+                "3→5→2",
+                "3→2→5",
+                "2→5→7",
+                "5→1→2",
+                "5→4→2"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "2-4-5",
+                "2-5-7",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -8104,6 +9162,52 @@
               "set2": "3-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                6
+              ],
+              "bCounts": [
+                18,
+                5,
+                1
+              ],
+              "partners": [
+                5,
+                7,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→2→5",
+                "3→2→1",
+                "3→5→2",
+                "3→1→2",
+                "2→3→5",
+                "1→3→2",
+                "1→2→3",
+                "2→1→3",
+                "3→1→7",
+                "2→6→3",
+                "6→2→3",
+                "3→6→2"
+              ],
+              "fukuSets": [
+                "2-3-5",
+                "2-3-6",
+                "1-3-5",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -8445,6 +9549,52 @@
               "set2": "2-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                3,
+                1
+              ],
+              "bCounts": [
+                17,
+                5,
+                4
+              ],
+              "partners": [
+                2,
+                6,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→7→2",
+                "7→1→2",
+                "7→2→1",
+                "2→7→1",
+                "1→7→5",
+                "1→3→7",
+                "1→3→5",
+                "3→1→7",
+                "1→3→2",
+                "1→5→7",
+                "1→5→2",
+                "5→1→7"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-2-7",
+                "1-2-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -8786,6 +9936,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                6,
+                4
+              ],
+              "bCounts": [
+                16,
+                16,
+                1
+              ],
+              "partners": [
+                7,
+                4,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→2→4",
+                "2→7→4",
+                "7→2→1",
+                "7→2→5",
+                "2→4→7",
+                "4→6→7",
+                "6→4→7",
+                "7→6→4",
+                "6→7→4",
+                "4→7→1",
+                "4→7→2",
+                "7→4→1"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "1-2-7",
+                "2-5-7",
+                "4-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -9138,6 +10334,52 @@
               "set2": "1-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                1,
+                4
+              ],
+              "bCounts": [
+                4,
+                3,
+                1
+              ],
+              "partners": [
+                2,
+                6,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→7→3",
+                "1→7→2",
+                "1→7→5",
+                "1→7→4",
+                "7→1→3",
+                "1→3→7",
+                "1→7→6",
+                "1→6→7",
+                "1→3→6",
+                "1→4→7",
+                "1→4→3",
+                "1→4→5"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-6-7",
+                "1-3-6",
+                "1-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -9483,6 +10725,52 @@
               "set2": "2-3-4",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                4,
+                6
+              ],
+              "bCounts": [
+                10,
+                9,
+                1
+              ],
+              "partners": [
+                3,
+                2,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→3→4",
+                "3→5→4",
+                "5→3→2",
+                "5→4→3",
+                "5→3→1",
+                "4→2→5",
+                "2→4→5",
+                "4→5→2",
+                "5→4→2",
+                "5→6→4",
+                "5→6→3",
+                "5→6→2"
+              ],
+              "fukuSets": [
+                "3-4-5",
+                "2-4-5",
+                "2-3-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -9826,6 +11114,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                3,
+                1
+              ],
+              "bCounts": [
+                16,
+                12,
+                6
+              ],
+              "partners": [
+                2,
+                5,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→1→7",
+                "1→4→7",
+                "4→7→1",
+                "7→4→1",
+                "4→1→2",
+                "1→3→7",
+                "7→3→1",
+                "3→1→7",
+                "3→7→1",
+                "1→7→4",
+                "7→1→4",
+                "1→7→2"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-2-7",
+                "1-3-7",
+                "1-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -10166,6 +11500,52 @@
               "set2": "1-3-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                5
+              ],
+              "bCounts": [
+                14,
+                5,
+                5
+              ],
+              "partners": [
+                4,
+                5,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→1",
+                "3→1→5",
+                "5→3→1",
+                "3→5→4",
+                "3→5→2",
+                "5→1→3",
+                "1→5→3",
+                "1→3→5",
+                "5→1→2",
+                "1→5→2",
+                "5→2→1",
+                "5→1→7"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-2-5",
+                "3-4-5",
+                "1-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -10506,6 +11886,52 @@
               "set2": "1-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                7,
+                1
+              ],
+              "bCounts": [
+                11,
+                9,
+                0
+              ],
+              "partners": [
+                6,
+                4,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→7→6",
+                "5→7→1",
+                "7→5→6",
+                "5→7→4",
+                "7→5→1",
+                "7→5→4",
+                "7→4→5",
+                "4→7→5",
+                "7→1→5",
+                "1→7→5",
+                "5→1→7",
+                "1→5→7"
+              ],
+              "fukuSets": [
+                "4-5-7",
+                "5-6-7",
+                "1-4-7",
+                "3-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -10802,6 +12228,52 @@
               "set2": "1-2-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                2,
+                1
+              ],
+              "bCounts": [
+                5,
+                3,
+                0
+              ],
+              "partners": [
+                1,
+                5,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→3→1",
+                "1→3→5",
+                "3→5→1",
+                "3→1→5",
+                "5→3→2",
+                "5→2→1",
+                "5→2→4",
+                "2→5→1",
+                "5→2→3",
+                "5→1→3",
+                "1→5→3",
+                "5→1→2"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-3-5",
+                "2-4-5",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -11097,6 +12569,52 @@
               "set2": "1-4-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                4
+              ],
+              "bCounts": [
+                7,
+                6,
+                4
+              ],
+              "partners": [
+                6,
+                1,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→2→5",
+                "2→4→5",
+                "4→2→1",
+                "4→2→6",
+                "4→2→3",
+                "4→3→1",
+                "4→3→5",
+                "3→4→1",
+                "3→4→5",
+                "4→5→1",
+                "4→5→2",
+                "4→5→3"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "2-4-5",
+                "3-4-5",
+                "4-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -11423,6 +12941,52 @@
               "set2": "2-4-6",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                8,
+                1,
+                0
+              ],
+              "partners": [
+                4,
+                7,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→4",
+                "2→1→5",
+                "2→4→1",
+                "1→2→4",
+                "2→5→1",
+                "1→2→5",
+                "1→2→7",
+                "1→5→2",
+                "2→1→7",
+                "2→3→1",
+                "2→3→5",
+                "1→3→2"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-7",
+                "2-4-5",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -11772,6 +13336,52 @@
               "set2": "2-3-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                2
+              ],
+              "bCounts": [
+                6,
+                4,
+                0
+              ],
+              "partners": [
+                6,
+                5,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→7",
+                "4→2→7",
+                "4→7→2",
+                "7→4→2",
+                "2→4→3",
+                "2→1→7",
+                "1→2→7",
+                "7→1→2",
+                "1→7→2",
+                "2→7→3",
+                "2→3→7",
+                "2→7→4"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "2-4-6",
+                "1-5-7",
+                "4-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -12111,6 +13721,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                3
+              ],
+              "bCounts": [
+                14,
+                5,
+                2
+              ],
+              "partners": [
+                4,
+                2,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→7",
+                "4→1→7",
+                "1→7→4",
+                "7→1→4",
+                "1→4→2",
+                "7→2→1",
+                "7→1→2",
+                "2→7→1",
+                "7→2→4",
+                "7→3→1",
+                "1→3→7",
+                "3→7→1"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-2-7",
+                "2-4-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -12457,6 +14113,52 @@
               "set2": "1-2-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                3,
+                2
+              ],
+              "bCounts": [
+                19,
+                16,
+                6
+              ],
+              "partners": [
+                1,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→6→2",
+                "6→1→2",
+                "2→6→1",
+                "6→2→1",
+                "1→6→5",
+                "2→3→1",
+                "2→3→5",
+                "1→3→2",
+                "3→2→1",
+                "2→1→4",
+                "2→4→1",
+                "1→2→4"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "2-4-5",
+                "2-3-5",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -12798,6 +14500,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                2
+              ],
+              "bCounts": [
+                16,
+                9,
+                9
+              ],
+              "partners": [
+                1,
+                4,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→2→1",
+                "2→4→1",
+                "4→1→2",
+                "1→4→2",
+                "4→2→3",
+                "2→1→4",
+                "1→2→4",
+                "4→1→3",
+                "1→4→3",
+                "2→3→5",
+                "2→5→3",
+                "2→3→4"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "2-3-5",
+                "1-3-4",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -13162,6 +14910,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                1
+              ],
+              "bCounts": [
+                8,
+                2,
+                1
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→2",
+                "4→1→2",
+                "1→4→3",
+                "4→2→1",
+                "2→4→1",
+                "2→1→3",
+                "1→2→3",
+                "2→1→4",
+                "1→2→4",
+                "1→3→2",
+                "1→3→4",
+                "3→1→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -13515,6 +15309,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                4
+              ],
+              "bCounts": [
+                6,
+                6,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "1→3→2",
+                "1→2→4",
+                "1→4→2",
+                "1→3→4",
+                "2→1→3",
+                "2→1→4",
+                "1→2→5",
+                "2→1→5",
+                "1→4→3",
+                "4→1→2",
+                "4→1→3"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -13854,6 +15694,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                1
+              ],
+              "bCounts": [
+                11,
+                9,
+                0
+              ],
+              "partners": [
+                1,
+                3,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→2",
+                "4→1→2",
+                "1→4→3",
+                "4→2→1",
+                "4→1→3",
+                "2→3→1",
+                "3→2→1",
+                "2→1→3",
+                "2→3→4",
+                "1→2→4",
+                "2→1→4",
+                "1→3→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "2-3-4",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14194,6 +16080,52 @@
               "set2": "1-3-6",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                6
+              ],
+              "bCounts": [
+                14,
+                4,
+                3
+              ],
+              "partners": [
+                6,
+                5,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→6",
+                "1→6→2",
+                "1→2→4",
+                "1→6→4",
+                "1→2→3",
+                "1→4→2",
+                "1→4→5",
+                "4→1→2",
+                "4→1→5",
+                "1→6→3",
+                "1→6→5",
+                "6→1→2"
+              ],
+              "fukuSets": [
+                "1-2-6",
+                "1-4-5",
+                "1-4-6",
+                "1-3-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14533,6 +16465,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                8,
+                6,
+                0
+              ],
+              "partners": [
+                4,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→4",
+                "1→3→2",
+                "3→1→4",
+                "3→1→2",
+                "3→4→1",
+                "1→2→3",
+                "1→2→4",
+                "1→2→5",
+                "2→1→3",
+                "1→2→7",
+                "2→1→4",
+                "1→2→6"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14877,6 +16855,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                5
+              ],
+              "bCounts": [
+                11,
+                3,
+                3
+              ],
+              "partners": [
+                2,
+                6,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "1→2→4",
+                "1→3→2",
+                "2→1→3",
+                "1→2→5",
+                "1→4→2",
+                "1→4→3",
+                "4→1→2",
+                "4→1→3",
+                "1→5→3",
+                "3→5→1",
+                "5→1→3"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -15216,6 +17240,52 @@
               "set2": "1-3-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                2
+              ],
+              "bCounts": [
+                14,
+                4,
+                0
+              ],
+              "partners": [
+                5,
+                3,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→2",
+                "1→5→4",
+                "1→2→5",
+                "1→5→3",
+                "1→4→5",
+                "1→4→3",
+                "4→1→3",
+                "1→4→2",
+                "1→4→6",
+                "1→2→4",
+                "1→2→3",
+                "1→2→6"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-2-5",
+                "1-4-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -15568,6 +17638,52 @@
               "set2": "3-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                7,
+                2
+              ],
+              "bCounts": [
+                22,
+                13,
+                7
+              ],
+              "partners": [
+                3,
+                1,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→3→1",
+                "4→3→2",
+                "4→3→7",
+                "3→4→1",
+                "3→4→2",
+                "1→7→4",
+                "7→1→4",
+                "4→7→1",
+                "7→4→1",
+                "2→4→3",
+                "4→2→3",
+                "2→3→4"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "2-3-4",
+                "3-4-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -15913,6 +18029,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                2
+              ],
+              "bCounts": [
+                16,
+                13,
+                13
+              ],
+              "partners": [
+                3,
+                7,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "1→5→3",
+                "1→5→4",
+                "5→1→7",
+                "5→1→3",
+                "1→7→4",
+                "1→7→2",
+                "1→4→7",
+                "1→7→5",
+                "1→2→7",
+                "1→2→4",
+                "2→1→7"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-2-7",
+                "1-5-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -16251,6 +18413,52 @@
               "set2": "1-4-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                9,
+                1,
+                0
+              ],
+              "partners": [
+                4,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→7",
+                "1→4→5",
+                "4→1→7",
+                "4→1→5",
+                "1→7→4",
+                "7→1→4",
+                "7→4→1",
+                "4→7→1",
+                "1→7→5",
+                "1→2→4",
+                "2→1→4",
+                "4→2→1"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-4-5",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -16593,6 +18801,52 @@
               "set2": "4-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                7
+              ],
+              "bCounts": [
+                11,
+                1,
+                1
+              ],
+              "partners": [
+                5,
+                7,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→5",
+                "1→7→5",
+                "7→1→4",
+                "7→1→3",
+                "5→1→7",
+                "7→4→5",
+                "7→4→3",
+                "7→4→2",
+                "7→4→1",
+                "7→5→4",
+                "7→3→4",
+                "7→2→4"
+              ],
+              "fukuSets": [
+                "4-5-7",
+                "3-4-7",
+                "2-4-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -16932,6 +19186,52 @@
               "set2": "1-2-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                6,
+                1
+              ],
+              "bCounts": [
+                13,
+                2,
+                0
+              ],
+              "partners": [
+                2,
+                3,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→3→2",
+                "3→7→2",
+                "7→2→3",
+                "2→7→3",
+                "7→3→1",
+                "3→6→7",
+                "3→6→1",
+                "3→6→5",
+                "3→6→2",
+                "3→1→5",
+                "1→3→5",
+                "1→5→3"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-3-5",
+                "1-5-7",
+                "3-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -17271,6 +19571,52 @@
               "set2": "2-3-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                6,
+                1
+              ],
+              "bCounts": [
+                9,
+                7,
+                0
+              ],
+              "partners": [
+                7,
+                4,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→3→5",
+                "2→5→3",
+                "2→3→1",
+                "2→5→1",
+                "2→1→3",
+                "2→6→3",
+                "2→6→5",
+                "2→6→4",
+                "6→2→3",
+                "2→1→5",
+                "5→1→2",
+                "1→2→5"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "2-3-7",
+                "2-5-7",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -17608,6 +19954,52 @@
               "set2": "2-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                1
+              ],
+              "bCounts": [
+                14,
+                2,
+                1
+              ],
+              "partners": [
+                5,
+                7,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→5→7",
+                "2→7→5",
+                "2→5→4",
+                "5→2→7",
+                "2→5→3",
+                "7→3→2",
+                "2→3→7",
+                "3→7→2",
+                "3→2→7",
+                "2→1→7",
+                "1→2→7",
+                "2→1→5"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "2-3-7",
+                "2-4-5",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -17949,6 +20341,52 @@
               "set2": "2-3-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                4
+              ],
+              "bCounts": [
+                13,
+                1,
+                1
+              ],
+              "partners": [
+                5,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→5",
+                "2→5→1",
+                "1→2→5",
+                "2→1→3",
+                "5→2→1",
+                "1→2→3",
+                "1→3→2",
+                "1→2→7",
+                "1→7→2",
+                "1→4→2",
+                "2→4→1",
+                "4→1→2"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "2-3-5",
+                "2-5-7",
+                "2-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -18290,6 +20728,52 @@
               "set2": "1-5-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                4,
+                5
+              ],
+              "bCounts": [
+                13,
+                4,
+                4
+              ],
+              "partners": [
+                2,
+                1,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→6→2",
+                "1→6→5",
+                "2→6→1",
+                "1→6→7",
+                "6→1→2",
+                "1→4→5",
+                "1→4→7",
+                "4→1→5",
+                "1→4→2",
+                "5→1→7",
+                "1→5→7",
+                "5→1→3"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-4-5",
+                "1-4-7",
+                "3-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -18636,6 +21120,52 @@
               "set2": "1-3-7",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                4,
+                2
+              ],
+              "bCounts": [
+                25,
+                11,
+                3
+              ],
+              "partners": [
+                3,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→5→3",
+                "7→5→2",
+                "7→3→5",
+                "7→2→5",
+                "7→5→1",
+                "7→4→5",
+                "4→7→5",
+                "7→4→2",
+                "5→4→7",
+                "2→7→5",
+                "2→5→7",
+                "5→2→7"
+              ],
+              "fukuSets": [
+                "3-5-7",
+                "2-3-7",
+                "1-3-7",
+                "3-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -18979,6 +21509,52 @@
               "set2": "1-3-4",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                5,
+                1
+              ],
+              "bCounts": [
+                14,
+                6,
+                1
+              ],
+              "partners": [
+                3,
+                1,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→5",
+                "1→4→2",
+                "4→1→5",
+                "1→4→3",
+                "4→1→2",
+                "1→5→2",
+                "5→1→2",
+                "1→5→7",
+                "5→1→7",
+                "1→2→5",
+                "1→7→5",
+                "1→5→4"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-4-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -19337,6 +21913,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                19,
+                8,
+                3
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "1→2→3",
+                "2→1→4",
+                "2→1→5",
+                "1→2→4",
+                "1→3→2",
+                "1→2→5",
+                "1→4→2",
+                "1→5→2",
+                "3→1→2",
+                "3→2→1",
+                "2→3→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -19689,6 +22311,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                6
+              ],
+              "bCounts": [
+                10,
+                5,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→2",
+                "1→5→3",
+                "5→1→2",
+                "1→5→4",
+                "5→1→3",
+                "1→2→3",
+                "1→3→2",
+                "1→2→5",
+                "1→2→4",
+                "1→6→2",
+                "1→6→3",
+                "1→6→5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -20031,6 +22699,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                2
+              ],
+              "bCounts": [
+                16,
+                12,
+                6
+              ],
+              "partners": [
+                6,
+                3,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→2",
+                "5→1→2",
+                "2→5→1",
+                "5→2→1",
+                "1→5→3",
+                "1→3→2",
+                "1→2→3",
+                "3→1→2",
+                "2→1→3",
+                "2→1→4",
+                "1→2→4",
+                "2→4→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-5",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -20375,6 +23089,52 @@
               "set2": "1-5-6",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                3
+              ],
+              "bCounts": [
+                6,
+                3,
+                2
+              ],
+              "partners": [
+                null,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→3",
+                "1→5→2",
+                "5→1→3",
+                "1→5→4",
+                "5→1→2",
+                "1→2→3",
+                "1→3→2",
+                "1→2→4",
+                "2→1→3",
+                "1→3→4",
+                "3→1→4",
+                "3→4→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-4",
+                "1-2-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -20715,6 +23475,52 @@
               "set2": "1-3-5",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                3
+              ],
+              "bCounts": [
+                15,
+                6,
+                0
+              ],
+              "partners": [
+                5,
+                3,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→2",
+                "1→2→5",
+                "1→5→3",
+                "1→3→5",
+                "1→2→3",
+                "2→1→3",
+                "2→3→1",
+                "3→2→1",
+                "1→2→4",
+                "1→3→2",
+                "3→1→2",
+                "1→3→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-3-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -21054,6 +23860,52 @@
               "set2": "1-2-4",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                6
+              ],
+              "bCounts": [
+                7,
+                4,
+                4
+              ],
+              "partners": [
+                2,
+                3,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→2→3",
+                "1→2→5",
+                "2→1→4",
+                "1→2→6",
+                "1→4→2",
+                "1→4→3",
+                "4→1→2",
+                "4→1→3",
+                "1→6→2",
+                "6→1→2",
+                "2→6→1"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -21397,6 +24249,52 @@
               "set2": "1-2-3",
               "set3": null,
               "selectedPortion": "teppan"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                3,
+                2
+              ],
+              "bCounts": [
+                11,
+                7,
+                0
+              ],
+              "partners": [
+                2,
+                5,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "1→2→4",
+                "2→1→3",
+                "1→2→7",
+                "1→2→5",
+                "1→3→2",
+                "3→1→2",
+                "1→3→5",
+                "2→3→1",
+                "1→2→6",
+                "2→1→4",
+                "2→1→7"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-7",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {

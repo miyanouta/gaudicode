@@ -304,6 +304,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                9,
+                4,
+                0
+              ],
+              "partners": [
+                2,
+                4,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→2→1",
+                "3→1→2",
+                "2→3→1",
+                "1→3→2",
+                "3→2→5",
+                "1→3→4",
+                "1→4→3",
+                "3→1→4",
+                "4→1→3",
+                "2→1→3",
+                "1→2→3",
+                "3→2→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-4",
+                "2-3-5",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -666,6 +712,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                4,
+                3
+              ],
+              "bCounts": [
+                6,
+                6,
+                2
+              ],
+              "partners": [
+                6,
+                5,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "2→3→1",
+                "2→1→4",
+                "2→4→1",
+                "2→3→4",
+                "4→2→5",
+                "4→5→2",
+                "2→4→5",
+                "5→4→2",
+                "1→3→2",
+                "3→1→2",
+                "3→2→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-4",
+                "2-4-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -1026,6 +1118,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                1
+              ],
+              "bCounts": [
+                12,
+                4,
+                0
+              ],
+              "partners": [
+                1,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→2",
+                "4→1→2",
+                "1→4→3",
+                "4→1→3",
+                "4→2→1",
+                "2→1→4",
+                "2→4→1",
+                "2→1→5",
+                "1→2→4",
+                "1→3→4",
+                "1→4→5",
+                "4→1→5"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-3-4",
+                "1-2-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -1382,6 +1520,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                5
+              ],
+              "bCounts": [
+                16,
+                1,
+                1
+              ],
+              "partners": [
+                2,
+                1,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→2→3",
+                "2→1→4",
+                "1→4→2",
+                "1→2→5",
+                "2→1→3",
+                "2→1→5",
+                "1→2→6",
+                "2→4→1",
+                "1→5→2",
+                "5→1→2",
+                "1→5→4"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -1741,6 +1925,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                1,
+                5
+              ],
+              "bCounts": [
+                10,
+                9,
+                4
+              ],
+              "partners": [
+                4,
+                2,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→6→4",
+                "6→1→4",
+                "4→6→1",
+                "6→4→1",
+                "1→6→2",
+                "1→2→3",
+                "1→2→4",
+                "1→3→2",
+                "1→4→2",
+                "1→5→2",
+                "1→5→3",
+                "1→5→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-6",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -2103,6 +2333,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                8,
+                7,
+                0
+              ],
+              "partners": [
+                4,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→4",
+                "1→3→2",
+                "3→1→4",
+                "3→1→2",
+                "3→4→1",
+                "1→2→3",
+                "2→1→3",
+                "1→2→4",
+                "1→2→5",
+                "2→1→4",
+                "2→1→5",
+                "1→2→6"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -2465,6 +2741,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                3,
+                7
+              ],
+              "bCounts": [
+                12,
+                4,
+                3
+              ],
+              "partners": [
+                5,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→3",
+                "1→3→5",
+                "1→5→7",
+                "1→5→2",
+                "1→7→5",
+                "1→3→2",
+                "3→1→2",
+                "1→3→7",
+                "1→3→4",
+                "1→7→4",
+                "1→7→3",
+                "7→1→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-4-7",
+                "1-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -2848,6 +3170,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                3,
+                6
+              ],
+              "bCounts": [
+                3,
+                2,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "4→5→2",
+                "5→4→2",
+                "2→5→4",
+                "5→2→4",
+                "4→3→2",
+                "2→3→4",
+                "3→4→2",
+                "3→2→4",
+                "4→6→2",
+                "2→6→4",
+                "6→4→2",
+                "6→2→4"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "2-4-6",
+                "2-4-7",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3164,6 +3532,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                9,
+                1,
+                0
+              ],
+              "partners": [
+                4,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→5",
+                "2→5→4",
+                "4→2→5",
+                "5→2→4",
+                "2→4→3",
+                "2→1→5",
+                "5→1→2",
+                "1→2→5",
+                "2→1→4",
+                "2→3→5",
+                "3→2→5",
+                "5→3→2"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "2-3-4",
+                "1-2-4",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3453,6 +3867,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                4,
+                1
+              ],
+              "bCounts": [
+                11,
+                1,
+                0
+              ],
+              "partners": [
+                5,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→3→1",
+                "3→5→1",
+                "3→1→5",
+                "5→3→2",
+                "3→5→2",
+                "5→4→3",
+                "3→4→5",
+                "4→5→3",
+                "4→3→5",
+                "1→5→3",
+                "1→3→5",
+                "5→1→3"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "2-3-5",
+                "3-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3783,6 +4243,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                2
+              ],
+              "bCounts": [
+                11,
+                7,
+                1
+              ],
+              "partners": [
+                5,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→4",
+                "5→1→4",
+                "1→4→5",
+                "1→5→2",
+                "5→1→2",
+                "4→2→1",
+                "2→4→1",
+                "4→1→2",
+                "4→2→5",
+                "2→4→5",
+                "2→1→4",
+                "1→2→4"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-2-4",
+                "2-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -4143,6 +4649,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                3,
+                5
+              ],
+              "bCounts": [
+                10,
+                6,
+                6
+              ],
+              "partners": [
+                6,
+                7,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→5→2",
+                "4→2→5",
+                "4→5→7",
+                "5→4→2",
+                "4→5→1",
+                "4→3→5",
+                "4→3→7",
+                "3→4→5",
+                "4→3→2",
+                "5→2→4",
+                "2→5→4",
+                "5→4→7"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "4-5-6",
+                "2-4-6",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -4514,6 +5066,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                3,
+                7
+              ],
+              "bCounts": [
+                9,
+                5,
+                3
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→6→1",
+                "5→1→6",
+                "5→6→3",
+                "5→3→6",
+                "5→1→3",
+                "5→3→1",
+                "3→5→6",
+                "3→5→1",
+                "3→6→5",
+                "5→7→6",
+                "5→7→1",
+                "7→5→6"
+              ],
+              "fukuSets": [
+                "1-5-6",
+                "3-5-6",
+                "1-3-5",
+                "4-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -4878,6 +5476,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                7,
+                5
+              ],
+              "bCounts": [
+                14,
+                12,
+                11
+              ],
+              "partners": [
+                1,
+                3,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→7→1",
+                "4→1→7",
+                "4→7→5",
+                "4→5→7",
+                "4→1→5",
+                "7→4→5",
+                "7→5→4",
+                "7→4→3",
+                "5→7→4",
+                "5→4→7",
+                "5→4→2",
+                "4→5→2"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-4-5",
+                "3-4-7",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -5259,6 +5903,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                9,
+                6,
+                4
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "1→2→3",
+                "2→3→1",
+                "2→1→5",
+                "1→2→5",
+                "1→3→2",
+                "1→2→4",
+                "1→5→2",
+                "3→1→2",
+                "3→2→1",
+                "1→3→5",
+                "3→1→5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-2-4",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -5606,6 +6296,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                9,
+                3,
+                1
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→1→2",
+                "1→3→2",
+                "3→2→1",
+                "2→3→1",
+                "3→1→4",
+                "1→2→3",
+                "2→1→3",
+                "1→2→4",
+                "1→2→6",
+                "2→1→4",
+                "2→1→6",
+                "2→1→5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-6",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -5963,6 +6699,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                7,
+                2
+              ],
+              "bCounts": [
+                9,
+                7,
+                2
+              ],
+              "partners": [
+                5,
+                null,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→2",
+                "4→1→2",
+                "1→4→3",
+                "1→4→5",
+                "4→1→3",
+                "1→7→2",
+                "1→7→3",
+                "7→1→2",
+                "1→7→4",
+                "1→2→3",
+                "1→2→4",
+                "2→1→3"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -6322,6 +7104,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                7
+              ],
+              "bCounts": [
+                9,
+                7,
+                2
+              ],
+              "partners": [
+                2,
+                4,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→2",
+                "3→1→2",
+                "3→2→1",
+                "2→3→1",
+                "1→3→4",
+                "1→4→3",
+                "1→4→2",
+                "1→2→4",
+                "4→1→3",
+                "1→7→3",
+                "1→7→2",
+                "7→1→3"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-4",
+                "1-2-4",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -6683,6 +7511,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                2,
+                7
+              ],
+              "bCounts": [
+                11,
+                6,
+                3
+              ],
+              "partners": [
+                3,
+                1,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→6→2",
+                "2→6→3",
+                "3→6→1",
+                "2→6→1",
+                "1→6→3",
+                "2→1→3",
+                "1→2→3",
+                "2→1→4",
+                "1→2→4",
+                "2→7→1",
+                "1→7→2",
+                "7→2→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-6",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -7039,6 +7913,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                2
+              ],
+              "bCounts": [
+                19,
+                4,
+                0
+              ],
+              "partners": [
+                6,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→4→2",
+                "1→2→3",
+                "1→3→2",
+                "1→4→3",
+                "4→1→2",
+                "2→4→1",
+                "4→2→1",
+                "4→1→3",
+                "2→1→4",
+                "2→1→3",
+                "2→4→3"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-6",
+                "1-4-6",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -7400,6 +8320,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                3,
+                7
+              ],
+              "bCounts": [
+                11,
+                10,
+                3
+              ],
+              "partners": [
+                5,
+                2,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→1→3",
+                "4→3→1",
+                "1→4→3",
+                "3→4→1",
+                "4→1→2",
+                "3→2→1",
+                "3→2→4",
+                "2→3→1",
+                "2→3→4",
+                "1→7→3",
+                "1→7→4",
+                "3→7→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "2-3-4",
+                "1-4-5",
+                "3-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -7773,6 +8739,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                3,
+                4
+              ],
+              "bCounts": [
+                10,
+                7,
+                4
+              ],
+              "partners": [
+                5,
+                2,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→1→7",
+                "5→1→3",
+                "1→5→7",
+                "1→5→3",
+                "5→1→4",
+                "5→3→1",
+                "3→5→1",
+                "3→1→5",
+                "1→3→5",
+                "5→4→1",
+                "4→5→1",
+                "1→4→5"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-3-5",
+                "1-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -8131,6 +9143,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                1,
+                5
+              ],
+              "bCounts": [
+                11,
+                9,
+                7
+              ],
+              "partners": [
+                2,
+                4,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→2→5",
+                "7→5→2",
+                "7→2→4",
+                "7→4→2",
+                "2→7→5",
+                "7→1→4",
+                "1→7→4",
+                "4→1→7",
+                "1→4→7",
+                "7→5→4",
+                "5→7→4",
+                "5→7→2"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "2-4-7",
+                "1-4-7",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -8485,6 +9543,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                3,
+                4
+              ],
+              "bCounts": [
+                16,
+                6,
+                3
+              ],
+              "partners": [
+                5,
+                null,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→5→4",
+                "5→7→4",
+                "7→5→1",
+                "5→7→1",
+                "7→4→5",
+                "7→3→5",
+                "5→3→7",
+                "3→7→5",
+                "3→5→7",
+                "4→7→5",
+                "4→7→1",
+                "4→5→7"
+              ],
+              "fukuSets": [
+                "4-5-7",
+                "1-5-7",
+                "2-5-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -8842,6 +9946,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                5
+              ],
+              "bCounts": [
+                11,
+                10,
+                7
+              ],
+              "partners": [
+                7,
+                3,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→2→7",
+                "2→4→7",
+                "4→7→2",
+                "7→4→2",
+                "4→2→5",
+                "2→4→3",
+                "2→3→4",
+                "2→4→5",
+                "2→5→4",
+                "5→2→4",
+                "5→4→2",
+                "4→5→2"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "2-3-4",
+                "2-3-5",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -9175,6 +10325,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                2
+              ],
+              "bCounts": [
+                8,
+                4,
+                0
+              ],
+              "partners": [
+                5,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→5",
+                "1→5→4",
+                "4→1→5",
+                "5→1→4",
+                "1→4→3",
+                "4→1→2",
+                "1→4→2",
+                "4→2→1",
+                "4→1→3",
+                "1→2→4",
+                "2→4→1",
+                "2→1→4"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-2-4",
+                "1-3-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -9520,6 +10716,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                3,
+                2
+              ],
+              "bCounts": [
+                7,
+                3,
+                0
+              ],
+              "partners": [
+                5,
+                7,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→2",
+                "3→1→2",
+                "1→3→7",
+                "1→3→5",
+                "3→1→7",
+                "3→7→1",
+                "7→3→1",
+                "3→7→2",
+                "3→2→1",
+                "2→3→1",
+                "2→1→3",
+                "1→2→3"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "2-3-7",
+                "1-3-5",
+                "3-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -9880,6 +11122,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                7
+              ],
+              "bCounts": [
+                12,
+                8,
+                2
+              ],
+              "partners": [
+                4,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→1→2",
+                "3→2→1",
+                "3→1→4",
+                "3→1→7",
+                "3→4→1",
+                "2→5→3",
+                "5→2→3",
+                "3→5→2",
+                "5→3→2",
+                "1→7→3",
+                "7→1→3",
+                "3→7→1"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "2-3-5",
+                "1-3-4",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -10237,6 +11525,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                1
+              ],
+              "bCounts": [
+                10,
+                8,
+                0
+              ],
+              "partners": [
+                3,
+                5,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→4→3",
+                "4→5→3",
+                "4→3→5",
+                "3→4→5",
+                "5→4→2",
+                "5→2→4",
+                "5→2→3",
+                "2→5→4",
+                "2→5→3",
+                "5→1→2",
+                "1→5→2",
+                "5→1→4"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "2-3-5",
+                "3-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -10601,6 +11935,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                1
+              ],
+              "bCounts": [
+                11,
+                10,
+                6
+              ],
+              "partners": [
+                6,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→1",
+                "3→5→2",
+                "3→1→5",
+                "3→2→5",
+                "3→1→2",
+                "5→2→1",
+                "5→2→3",
+                "2→5→1",
+                "2→5→3",
+                "1→4→5",
+                "1→4→2",
+                "1→4→3"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "2-3-5",
+                "2-5-7",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -10955,6 +12335,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                7,
+                1
+              ],
+              "bCounts": [
+                5,
+                4,
+                0
+              ],
+              "partners": [
+                1,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→7",
+                "4→1→7",
+                "4→7→1",
+                "7→4→1",
+                "1→4→3",
+                "7→1→4",
+                "1→7→4",
+                "7→1→5",
+                "7→1→3",
+                "4→1→3",
+                "1→3→4",
+                "1→4→5"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-3-4",
+                "1-5-7",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -11316,6 +12742,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                7,
+                1
+              ],
+              "bCounts": [
+                16,
+                13,
+                10
+              ],
+              "partners": [
+                7,
+                6,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→6→7",
+                "7→6→1",
+                "6→1→7",
+                "1→6→4",
+                "6→7→1",
+                "1→7→4",
+                "7→1→4",
+                "1→7→2",
+                "7→1→2",
+                "1→4→5",
+                "1→5→4",
+                "1→4→2"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-2-5",
+                "1-5-7",
+                "1-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -11675,6 +13147,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                7
+              ],
+              "bCounts": [
+                6,
+                5,
+                5
+              ],
+              "partners": [
+                7,
+                1,
+                3
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "7→3→5",
+                "7→3→1",
+                "3→7→5",
+                "7→3→2",
+                "5→7→1",
+                "7→5→1",
+                "5→1→7",
+                "1→5→7",
+                "7→5→3",
+                "7→1→5",
+                "7→5→2",
+                "7→2→5"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "3-5-7",
+                "1-3-7",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -12049,6 +13567,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                6,
+                6,
+                1
+              ],
+              "partners": [
+                6,
+                3,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→1→2",
+                "1→3→2",
+                "2→1→3",
+                "1→2→3",
+                "3→1→7",
+                "3→7→2",
+                "7→3→2",
+                "3→7→1",
+                "7→2→3",
+                "2→3→7",
+                "3→2→7",
+                "2→7→3"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-3-7",
+                "2-3-5",
+                "3-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -12410,6 +13974,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                3,
+                2
+              ],
+              "bCounts": [
+                11,
+                8,
+                7
+              ],
+              "partners": [
+                7,
+                6,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→7→3",
+                "7→5→3",
+                "5→3→7",
+                "3→5→7",
+                "5→7→1",
+                "3→7→5",
+                "7→3→5",
+                "3→5→1",
+                "3→7→1",
+                "2→3→5",
+                "3→2→5",
+                "2→3→4"
+              ],
+              "fukuSets": [
+                "3-5-7",
+                "1-5-7",
+                "2-5-7",
+                "4-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -12772,6 +14382,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                4,
+                5
+              ],
+              "bCounts": [
+                11,
+                7,
+                5
+              ],
+              "partners": [
+                3,
+                1,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→5→3",
+                "7→5→4",
+                "7→3→5",
+                "7→4→5",
+                "5→7→3",
+                "4→5→7",
+                "4→7→5",
+                "5→4→7",
+                "4→5→1",
+                "5→7→2",
+                "5→7→4",
+                "5→2→7"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "3-5-7",
+                "2-4-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -13130,6 +14786,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                5,
+                3
+              ],
+              "bCounts": [
+                15,
+                12,
+                6
+              ],
+              "partners": [
+                7,
+                1,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→2→7",
+                "5→2→3",
+                "5→2→4",
+                "2→5→7",
+                "2→5→3",
+                "5→3→4",
+                "5→4→3",
+                "5→3→2",
+                "5→4→2",
+                "3→5→4",
+                "3→5→2",
+                "5→3→6"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "1-3-5",
+                "1-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -13499,6 +15201,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                7,
+                2
+              ],
+              "bCounts": [
+                12,
+                4,
+                3
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "6→4→1",
+                "6→4→5",
+                "4→6→1",
+                "4→6→5",
+                "6→1→4",
+                "4→7→6",
+                "7→4→6",
+                "6→7→4",
+                "7→6→4",
+                "4→2→6",
+                "2→4→6",
+                "6→2→4"
+              ],
+              "fukuSets": [
+                "1-4-6",
+                "4-5-6",
+                "2-4-6",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -13865,6 +15613,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                7
+              ],
+              "bCounts": [
+                5,
+                2,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→5",
+                "1→5→2",
+                "2→1→5",
+                "5→1→2",
+                "1→2→3",
+                "2→5→1",
+                "5→2→1",
+                "2→1→3",
+                "2→1→7",
+                "2→7→1",
+                "1→7→2",
+                "7→2→1"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-2-3",
+                "1-2-7",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14203,6 +15997,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                3,
+                6
+              ],
+              "bCounts": [
+                10,
+                5,
+                4
+              ],
+              "partners": [
+                2,
+                5,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→3",
+                "2→4→1",
+                "4→2→3",
+                "4→2→1",
+                "2→4→5",
+                "3→2→1",
+                "2→3→1",
+                "3→2→5",
+                "2→3→5",
+                "1→6→2",
+                "2→6→1",
+                "6→1→2"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-2-4",
+                "2-3-5",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14560,6 +16400,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                3,
+                7
+              ],
+              "bCounts": [
+                11,
+                7,
+                6
+              ],
+              "partners": [
+                1,
+                4,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "5→1→7",
+                "1→5→4",
+                "5→1→4",
+                "1→5→2",
+                "1→3→5",
+                "1→3→4",
+                "3→1→5",
+                "5→3→1",
+                "7→1→5",
+                "1→7→5",
+                "7→5→1"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-4-5",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14919,6 +16805,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                1
+              ],
+              "bCounts": [
+                8,
+                6,
+                4
+              ],
+              "partners": [
+                7,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→5",
+                "3→1→5",
+                "5→3→1",
+                "3→5→1",
+                "1→3→4",
+                "5→1→4",
+                "5→4→1",
+                "5→1→2",
+                "1→5→4",
+                "1→4→5",
+                "4→1→5",
+                "1→4→3"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-2-5",
+                "1-3-4",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -15281,6 +17213,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                5,
+                2
+              ],
+              "bCounts": [
+                9,
+                6,
+                0
+              ],
+              "partners": [
+                4,
+                3,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→7",
+                "1→4→5",
+                "4→1→7",
+                "4→1→5",
+                "1→7→4",
+                "1→5→4",
+                "5→1→4",
+                "4→5→1",
+                "5→4→1",
+                "1→2→4",
+                "4→2→1",
+                "2→1→4"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-4-5",
+                "1-2-4",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -15639,6 +17617,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                2
+              ],
+              "bCounts": [
+                7,
+                2,
+                1
+              ],
+              "partners": [
+                3,
+                5,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→4→1",
+                "1→4→3",
+                "4→3→1",
+                "4→1→3",
+                "3→4→2",
+                "1→3→5",
+                "1→5→3",
+                "1→3→4",
+                "1→5→4",
+                "1→2→3",
+                "2→1→3",
+                "1→2→4"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-3-5",
+                "1-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -16006,6 +18030,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                5
+              ],
+              "bCounts": [
+                7,
+                2,
+                1
+              ],
+              "partners": [
+                7,
+                4,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→1→7",
+                "1→5→7",
+                "1→7→5",
+                "5→1→2",
+                "7→1→5",
+                "5→2→1",
+                "2→5→1",
+                "2→1→5",
+                "5→2→3",
+                "5→1→3",
+                "5→3→1",
+                "5→7→1"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "2-4-5",
+                "1-2-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -16362,6 +18432,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                5
+              ],
+              "bCounts": [
+                7,
+                5,
+                4
+              ],
+              "partners": [
+                5,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→1→7",
+                "5→1→2",
+                "5→1→3",
+                "1→5→7",
+                "5→1→4",
+                "5→7→2",
+                "7→5→2",
+                "5→7→1",
+                "7→5→1",
+                "5→2→1",
+                "5→3→1",
+                "5→1→6"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "2-5-7",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -16719,6 +18835,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                7,
+                1
+              ],
+              "bCounts": [
+                11,
+                8,
+                0
+              ],
+              "partners": [
+                5,
+                3,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→5→4",
+                "2→5→7",
+                "2→5→3",
+                "5→2→4",
+                "5→2→7",
+                "2→7→5",
+                "7→2→5",
+                "2→7→3",
+                "5→7→2",
+                "2→1→5",
+                "1→2→5",
+                "5→1→2"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "2-5-7",
+                "2-3-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -17078,6 +19240,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                2,
+                6
+              ],
+              "bCounts": [
+                10,
+                5,
+                5
+              ],
+              "partners": [
+                1,
+                6,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "5→1→7",
+                "1→5→4",
+                "5→1→4",
+                "1→5→2",
+                "1→2→5",
+                "5→2→1",
+                "2→1→5",
+                "2→5→1",
+                "1→6→5",
+                "5→6→1",
+                "6→1→5"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-4-5",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -17415,6 +19623,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                6,
+                2
+              ],
+              "bCounts": [
+                8,
+                1,
+                0
+              ],
+              "partners": [
+                4,
+                3,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→1→6",
+                "1→4→6",
+                "4→1→5",
+                "1→4→5",
+                "4→1→3",
+                "4→6→1",
+                "6→4→1",
+                "1→6→4",
+                "6→1→4",
+                "4→2→1",
+                "1→2→4",
+                "2→4→1"
+              ],
+              "fukuSets": [
+                "1-4-6",
+                "1-4-5",
+                "1-3-4",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -17736,6 +19990,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                5,
+                1
+              ],
+              "bCounts": [
+                3,
+                2,
+                0
+              ],
+              "partners": [
+                1,
+                2,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→1→5",
+                "1→4→5",
+                "4→1→3",
+                "1→4→3",
+                "4→1→2",
+                "5→2→3",
+                "5→2→4",
+                "2→5→3",
+                "2→5→4",
+                "1→4→2",
+                "1→5→4",
+                "1→3→4"
+              ],
+              "fukuSets": [
+                "2-3-5",
+                "2-4-5",
+                "1-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -18079,6 +20379,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                5,
+                1
+              ],
+              "bCounts": [
+                3,
+                2,
+                0
+              ],
+              "partners": [
+                6,
+                3,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→2→3",
+                "2→5→3",
+                "3→2→5",
+                "2→3→5",
+                "5→2→1",
+                "5→3→1",
+                "3→5→1",
+                "5→3→2",
+                "3→5→2",
+                "5→1→3",
+                "1→5→3",
+                "3→1→5"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "2-3-5",
+                "3-4-5",
+                "3-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -18445,6 +20791,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                2,
+                7
+              ],
+              "bCounts": [
+                18,
+                16,
+                2
+              ],
+              "partners": [
+                3,
+                7,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→6→1",
+                "3→6→2",
+                "3→6→7",
+                "3→6→5",
+                "3→6→4",
+                "3→2→7",
+                "3→2→1",
+                "2→3→7",
+                "2→3→1",
+                "3→7→2",
+                "3→7→1",
+                "7→3→2"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-3-6",
+                "2-3-6",
+                "3-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -18810,6 +21202,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                3,
+                1
+              ],
+              "bCounts": [
+                3,
+                2,
+                0
+              ],
+              "partners": [
+                null,
+                7,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→6→1",
+                "6→3→1",
+                "1→6→3",
+                "6→1→3",
+                "3→6→2",
+                "3→1→2",
+                "3→1→7",
+                "3→1→4",
+                "3→2→1",
+                "1→3→4",
+                "1→4→3",
+                "1→3→2"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-3-7",
+                "1-2-4",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -19170,6 +21608,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                2
+              ],
+              "bCounts": [
+                5,
+                4,
+                0
+              ],
+              "partners": [
+                2,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→1",
+                "4→2→1",
+                "4→1→2",
+                "1→4→2",
+                "2→4→5",
+                "1→2→4",
+                "1→2→5",
+                "2→1→4",
+                "1→5→2",
+                "2→4→3",
+                "4→2→5",
+                "4→2→3"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-5",
+                "2-4-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -19529,6 +22013,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                3
+              ],
+              "bCounts": [
+                18,
+                6,
+                4
+              ],
+              "partners": [
+                2,
+                7,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→2",
+                "5→3→2",
+                "3→5→1",
+                "5→3→1",
+                "5→2→3",
+                "1→3→5",
+                "3→1→5",
+                "1→3→2",
+                "3→1→2",
+                "3→1→4",
+                "3→4→1",
+                "3→2→1"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "2-3-5",
+                "1-3-7",
+                "3-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -19894,6 +22424,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                2,
+                6
+              ],
+              "bCounts": [
+                10,
+                9,
+                9
+              ],
+              "partners": [
+                1,
+                4,
+                null
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "1→7→3",
+                "1→7→4",
+                "3→7→1",
+                "1→7→2",
+                "4→2→3",
+                "2→4→3",
+                "2→3→4",
+                "3→2→4",
+                "3→6→4",
+                "4→6→3",
+                "3→6→2",
+                "6→3→4"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-2-4",
+                "2-4-5",
+                "2-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -20272,6 +22848,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                5
+              ],
+              "bCounts": [
+                15,
+                6,
+                5
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "1→2→3",
+                "2→1→4",
+                "1→2→4",
+                "2→1→5",
+                "1→3→2",
+                "3→1→2",
+                "3→2→1",
+                "2→3→1",
+                "1→5→2",
+                "5→1→2",
+                "2→5→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -20644,6 +23266,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                5,
+                2
+              ],
+              "bCounts": [
+                14,
+                3,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "1→3→2",
+                "1→2→4",
+                "1→2→5",
+                "1→4→2",
+                "1→5→2",
+                "1→5→3",
+                "5→1→2",
+                "5→1→3",
+                "2→1→3",
+                "2→1→4",
+                "2→1→5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -21000,6 +23668,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                8,
+                2,
+                1
+              ],
+              "partners": [
+                3,
+                6,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→2",
+                "1→2→3",
+                "3→1→2",
+                "2→1→3",
+                "1→3→4",
+                "1→7→2",
+                "2→7→1",
+                "7→1→2",
+                "7→2→1",
+                "2→1→5",
+                "1→2→5",
+                "2→5→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-5",
+                "1-3-4",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -21359,6 +24073,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                6,
+                4
+              ],
+              "bCounts": [
+                11,
+                4,
+                1
+              ],
+              "partners": [
+                3,
+                5,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→3→1",
+                "2→1→3",
+                "3→2→1",
+                "2→3→4",
+                "1→2→3",
+                "2→6→1",
+                "1→6→2",
+                "6→2→1",
+                "6→1→2",
+                "1→4→2",
+                "4→1→2",
+                "2→4→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "2-3-4",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -21718,6 +24478,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                2,
+                5
+              ],
+              "bCounts": [
+                14,
+                8,
+                8
+              ],
+              "partners": [
+                1,
+                4,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→2",
+                "3→1→2",
+                "3→2→1",
+                "2→3→1",
+                "1→3→5",
+                "2→1→3",
+                "2→1→4",
+                "1→2→3",
+                "2→3→4",
+                "2→5→1",
+                "1→5→2",
+                "2→5→3"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-5",
+                "1-2-4",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -22077,6 +24883,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                6
+              ],
+              "bCounts": [
+                12,
+                6,
+                1
+              ],
+              "partners": [
+                2,
+                5,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→2→3",
+                "1→4→2",
+                "1→3→2",
+                "1→2→6",
+                "1→4→5",
+                "1→4→3",
+                "4→1→5",
+                "4→1→2",
+                "1→6→3",
+                "6→1→3",
+                "3→6→1"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-6",
+                "1-3-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -22437,6 +25289,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                4
+              ],
+              "bCounts": [
+                11,
+                9,
+                3
+              ],
+              "partners": [
+                7,
+                5,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "2→3→1",
+                "1→2→3",
+                "2→1→4",
+                "2→1→7",
+                "1→3→2",
+                "1→2→4",
+                "1→2→5",
+                "3→1→2",
+                "3→4→1",
+                "3→4→2",
+                "1→4→3"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "2-3-4",
+                "1-2-7",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -22861,6 +25759,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                16,
+                8,
+                3
+              ],
+              "partners": [
+                9,
+                3,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "9→1→7",
+                "9→1→3",
+                "1→9→7",
+                "1→9→3",
+                "9→1→2",
+                "9→7→3",
+                "7→9→3",
+                "9→7→1",
+                "7→3→9",
+                "9→2→1",
+                "2→9→1",
+                "9→2→7"
+              ],
+              "fukuSets": [
+                "1-7-9",
+                "1-3-9",
+                "1-2-9",
+                "3-7-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -23324,6 +26268,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                5,
+                7
+              ],
+              "bCounts": [
+                14,
+                8,
+                6
+              ],
+              "partners": [
+                9,
+                1,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→9→7",
+                "9→2→7",
+                "2→7→9",
+                "7→2→9",
+                "2→9→3",
+                "1→5→7",
+                "5→1→7",
+                "7→5→1",
+                "5→7→1",
+                "7→3→2",
+                "7→2→3",
+                "3→7→2"
+              ],
+              "fukuSets": [
+                "2-7-9",
+                "2-3-7",
+                "3-7-9",
+                "2-3-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -23791,6 +26781,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                9,
+                1
+              ],
+              "bCounts": [
+                9,
+                5,
+                4
+              ],
+              "partners": [
+                7,
+                2,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→3→9",
+                "2→3→7",
+                "2→3→1",
+                "3→2→9",
+                "2→3→5",
+                "2→9→1",
+                "2→9→5",
+                "2→9→3",
+                "2→9→4",
+                "2→1→5",
+                "1→2→5",
+                "2→1→9"
+              ],
+              "fukuSets": [
+                "1-2-9",
+                "2-5-9",
+                "2-3-9",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -24256,6 +27292,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                10,
+                6,
+                1
+              ],
+              "partners": [
+                5,
+                3,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "1→5→3",
+                "1→7→5",
+                "5→1→7",
+                "5→1→3",
+                "1→7→3",
+                "7→1→3",
+                "7→3→1",
+                "3→7→1",
+                "1→2→5",
+                "1→2→7",
+                "2→1→5"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-3-5",
+                "1-3-7",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -24726,6 +27808,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                4,
+                7
+              ],
+              "bCounts": [
+                9,
+                6,
+                4
+              ],
+              "partners": [
+                8,
+                null,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→2→1",
+                "2→3→1",
+                "2→1→3",
+                "1→2→3",
+                "3→2→5",
+                "3→4→1",
+                "1→4→3",
+                "3→4→5",
+                "4→3→1",
+                "1→7→3",
+                "7→1→3",
+                "1→7→5"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-5-7",
+                "1-2-7",
+                "1-7-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -25195,6 +28323,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                7,
+                5
+              ],
+              "bCounts": [
+                8,
+                8,
+                6
+              ],
+              "partners": [
+                9,
+                2,
+                1
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "5→3→9",
+                "3→5→9",
+                "3→9→5",
+                "9→3→5",
+                "5→7→3",
+                "5→7→2",
+                "7→5→3",
+                "5→7→9",
+                "5→9→3",
+                "5→3→1",
+                "5→3→7",
+                "5→1→3"
+              ],
+              "fukuSets": [
+                "3-5-9",
+                "1-3-5",
+                "2-5-7",
+                "1-5-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -25658,6 +28832,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                9,
+                8
+              ],
+              "bCounts": [
+                22,
+                13,
+                9
+              ],
+              "partners": [
+                4,
+                1,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→7→1",
+                "3→7→5",
+                "7→3→1",
+                "7→3→5",
+                "3→7→4",
+                "3→9→1",
+                "1→9→3",
+                "9→3→1",
+                "9→1→3",
+                "3→8→1",
+                "3→8→5",
+                "8→3→1"
+              ],
+              "fukuSets": [
+                "1-3-9",
+                "1-5-9",
+                "3-4-7",
+                "2-3-8"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -26126,6 +29346,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                5,
+                8
+              ],
+              "bCounts": [
+                15,
+                15,
+                8
+              ],
+              "partners": [
+                7,
+                9,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→9→7",
+                "9→2→7",
+                "2→7→9",
+                "7→2→9",
+                "2→9→5",
+                "9→5→2",
+                "9→5→7",
+                "5→9→2",
+                "5→9→7",
+                "9→8→2",
+                "9→8→7",
+                "8→9→2"
+              ],
+              "fukuSets": [
+                "2-7-9",
+                "2-5-9",
+                "5-7-9",
+                "1-5-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -26593,6 +29859,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                3,
+                7
+              ],
+              "bCounts": [
+                16,
+                8,
+                7
+              ],
+              "partners": [
+                9,
+                7,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→9→2",
+                "9→1→2",
+                "1→2→9",
+                "1→9→7",
+                "1→9→3",
+                "1→3→7",
+                "3→1→7",
+                "7→3→1",
+                "3→7→1",
+                "1→7→3",
+                "7→1→3",
+                "1→7→2"
+              ],
+              "fukuSets": [
+                "1-2-9",
+                "1-7-9",
+                "1-3-9",
+                "1-5-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -27057,6 +30369,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                2,
+                9
+              ],
+              "bCounts": [
+                12,
+                10,
+                4
+              ],
+              "partners": [
+                1,
+                7,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→1→9",
+                "1→5→9",
+                "5→9→1",
+                "5→1→3",
+                "1→5→3",
+                "5→2→1",
+                "2→5→1",
+                "5→2→9",
+                "1→2→5",
+                "9→5→1",
+                "9→5→3",
+                "5→9→3"
+              ],
+              "fukuSets": [
+                "1-5-9",
+                "1-3-5",
+                "1-2-5",
+                "3-5-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -27526,6 +30884,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                6
+              ],
+              "bCounts": [
+                14,
+                8,
+                6
+              ],
+              "partners": [
+                8,
+                7,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→7",
+                "7→2→1",
+                "2→1→7",
+                "2→7→1",
+                "1→2→3",
+                "1→7→3",
+                "7→1→3",
+                "1→7→2",
+                "7→1→2",
+                "1→6→7",
+                "7→6→1",
+                "6→1→7"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-2-7",
+                "1-7-9",
+                "1-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -27999,6 +31403,52 @@
                   "portion": "shoubu"
                 }
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                7
+              ],
+              "bCounts": [
+                5,
+                3,
+                1
+              ],
+              "partners": [
+                5,
+                null,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→5→1",
+                "2→1→5",
+                "2→5→7",
+                "2→7→5",
+                "5→2→1",
+                "2→3→1",
+                "2→3→7",
+                "3→2→1",
+                "1→3→2",
+                "1→7→2",
+                "2→7→1",
+                "7→1→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-2-5",
+                "2-5-7",
+                "1-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {

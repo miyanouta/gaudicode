@@ -250,7 +250,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡4.81）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                1
+              ],
+              "bCounts": [
+                5,
+                1,
+                0
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→4",
+                "5→3→4",
+                "3→5→1",
+                "3→5→2",
+                "3→4→5",
+                "5→4→3",
+                "5→3→1",
+                "5→3→2",
+                "5→1→3",
+                "1→5→3",
+                "3→1→5",
+                "1→3→5"
+              ],
+              "fukuSets": [
+                "3-4-5",
+                "1-3-5",
+                "2-3-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 14.8,
@@ -561,7 +607,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.36）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                1,
+                2
+              ],
+              "bCounts": [
+                6,
+                0,
+                0
+              ],
+              "partners": [
+                2,
+                7,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→6→5",
+                "6→2→5",
+                "5→6→2",
+                "6→5→2",
+                "2→6→4",
+                "5→1→2",
+                "1→5→2",
+                "2→1→5",
+                "1→2→5",
+                "2→5→4",
+                "5→2→4",
+                "2→4→5"
+              ],
+              "fukuSets": [
+                "2-5-6",
+                "2-4-6",
+                "1-5-7",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 26.8,
@@ -882,7 +974,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.1）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                2,
+                1
+              ],
+              "bCounts": [
+                10,
+                2,
+                0
+              ],
+              "partners": [
+                1,
+                7,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→2",
+                "1→3→5",
+                "1→3→7",
+                "1→3→4",
+                "3→1→2",
+                "1→2→7",
+                "2→1→7",
+                "1→2→5",
+                "2→7→1",
+                "1→2→3",
+                "1→5→3",
+                "1→5→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-2-3",
+                "1-3-5",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 8.2,
@@ -1198,7 +1336,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.21）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                6,
+                1
+              ],
+              "bCounts": [
+                11,
+                4,
+                2
+              ],
+              "partners": [
+                7,
+                4,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→5→1",
+                "2→1→5",
+                "2→5→4",
+                "5→2→1",
+                "2→5→3",
+                "2→6→4",
+                "2→6→5",
+                "4→6→2",
+                "6→2→4",
+                "5→1→2",
+                "1→5→2",
+                "1→2→5"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-4-5",
+                "1-3-5",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 32.7,
@@ -1515,7 +1699,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.73）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                7
+              ],
+              "bCounts": [
+                11,
+                8,
+                4
+              ],
+              "partners": [
+                7,
+                6,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→7→2",
+                "7→3→2",
+                "3→2→7",
+                "3→7→5",
+                "3→7→1",
+                "3→1→7",
+                "3→1→2",
+                "1→3→7",
+                "1→3→2",
+                "7→3→5",
+                "7→3→1",
+                "7→2→3"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "3-5-7",
+                "1-3-7",
+                "3-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 41.5,
@@ -1848,7 +2078,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡3.4）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                2,
+                5
+              ],
+              "bCounts": [
+                8,
+                6,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→3",
+                "7→1→6",
+                "1→7→3",
+                "1→7→6",
+                "7→1→2",
+                "1→2→7",
+                "2→1→7",
+                "1→2→3",
+                "1→2→6",
+                "1→5→7",
+                "1→5→3",
+                "1→5→6"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-6-7",
+                "1-2-7",
+                "1-3-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 7.3,
@@ -2163,7 +2439,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.54）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                3
+              ],
+              "bCounts": [
+                15,
+                14,
+                9
+              ],
+              "partners": [
+                7,
+                6,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→4→1",
+                "3→4→7",
+                "4→3→1",
+                "4→3→7",
+                "3→4→5",
+                "3→1→5",
+                "3→1→2",
+                "1→3→5",
+                "1→3→2",
+                "3→5→1",
+                "3→1→7",
+                "3→1→4"
+              ],
+              "fukuSets": [
+                "1-3-6",
+                "3-4-7",
+                "1-4-7",
+                "1-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 8.2,
@@ -2497,7 +2819,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.27）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                1,
+                0,
+                0
+              ],
+              "partners": [
+                7,
+                6,
+                null
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "2→3→1",
+                "2→1→3",
+                "2→3→7",
+                "2→7→3",
+                "1→2→3",
+                "1→3→2",
+                "3→1→2",
+                "2→1→5",
+                "3→2→1",
+                "3→2→5",
+                "2→3→5",
+                "3→5→2"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-2-7",
+                "2-5-7",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 21.1,
@@ -2820,7 +3188,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.67）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                5,
+                6
+              ],
+              "bCounts": [
+                12,
+                5,
+                2
+              ],
+              "partners": [
+                7,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→2→1",
+                "7→2→5",
+                "2→7→1",
+                "2→7→5",
+                "7→2→4",
+                "7→5→2",
+                "7→5→1",
+                "5→7→2",
+                "5→7→1",
+                "7→6→2",
+                "7→6→1",
+                "6→7→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "2-5-7",
+                "2-4-7",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 39.9,
@@ -3144,7 +3558,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.18）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                6
+              ],
+              "bCounts": [
+                12,
+                10,
+                9
+              ],
+              "partners": [
+                5,
+                6,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→3→1",
+                "1→3→7",
+                "3→7→1",
+                "3→1→7",
+                "7→3→4",
+                "1→7→4",
+                "1→4→7",
+                "7→1→4",
+                "1→7→2",
+                "1→6→7",
+                "1→6→4",
+                "6→1→7"
+              ],
+              "fukuSets": [
+                "1-6-7",
+                "1-4-6",
+                "1-2-6",
+                "3-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 110.2,
@@ -3421,7 +3881,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.99）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                6,
+                2
+              ],
+              "bCounts": [
+                4,
+                1,
+                0
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→6→5",
+                "1→5→6",
+                "6→1→5",
+                "5→1→6",
+                "1→6→2",
+                "6→5→1",
+                "6→5→2",
+                "5→6→1",
+                "6→2→5",
+                "5→2→6",
+                "2→6→5",
+                "2→5→6"
+              ],
+              "fukuSets": [
+                "1-5-6",
+                "2-5-6",
+                "1-2-6",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 16.7,
@@ -3714,7 +4220,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.95）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                2,
+                1
+              ],
+              "bCounts": [
+                13,
+                11,
+                0
+              ],
+              "partners": [
+                4,
+                7,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→5→4",
+                "5→7→4",
+                "4→5→7",
+                "5→4→7",
+                "7→5→2",
+                "7→2→1",
+                "7→2→3",
+                "7→2→4",
+                "7→2→5",
+                "7→1→2",
+                "7→1→3",
+                "7→1→4"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "2-3-7",
+                "2-4-7",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 127.6,
@@ -4011,7 +4563,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.73）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                2
+              ],
+              "bCounts": [
+                6,
+                0,
+                0
+              ],
+              "partners": [
+                1,
+                5,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "5→1→7",
+                "5→7→1",
+                "7→5→1",
+                "1→5→4",
+                "1→7→5",
+                "7→1→5",
+                "5→1→4",
+                "1→5→2",
+                "1→2→7",
+                "7→2→1",
+                "2→1→7"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-4-5",
+                "1-2-5",
+                "1-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-4-5": 1.4,
@@ -4310,7 +4908,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.27）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                2,
+                1
+              ],
+              "bCounts": [
+                16,
+                14,
+                0
+              ],
+              "partners": [
+                1,
+                7,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→3→2",
+                "5→2→3",
+                "3→5→2",
+                "5→3→7",
+                "2→5→3",
+                "2→7→3",
+                "2→7→5",
+                "7→2→3",
+                "7→2→5",
+                "5→1→3",
+                "5→1→2",
+                "1→5→3"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "2-5-7",
+                "1-3-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 49.3,
@@ -4634,7 +5278,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.57）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                15,
+                12,
+                1
+              ],
+              "partners": [
+                5,
+                7,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→5",
+                "2→1→5",
+                "1→2→3",
+                "2→1→3",
+                "2→5→1",
+                "1→7→3",
+                "1→3→7",
+                "1→7→2",
+                "1→7→5",
+                "1→3→2",
+                "1→3→5",
+                "1→3→6"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-2-5",
+                "1-2-7",
+                "1-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 28.9,
@@ -4952,7 +5642,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.1）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                5
+              ],
+              "bCounts": [
+                14,
+                13,
+                9
+              ],
+              "partners": [
+                4,
+                5,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→2",
+                "1→7→2",
+                "2→1→7",
+                "1→2→7",
+                "7→1→4",
+                "2→7→5",
+                "7→2→5",
+                "2→5→7",
+                "2→7→1",
+                "5→2→7",
+                "7→5→2",
+                "5→7→2"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "1-4-7",
+                "1-2-5",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 166.7,
@@ -5278,7 +6014,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡3.64）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                5
+              ],
+              "bCounts": [
+                11,
+                10,
+                4
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→3",
+                "1→4→5",
+                "1→3→4",
+                "1→5→4",
+                "1→3→5",
+                "4→1→3",
+                "4→1→5",
+                "4→3→1",
+                "4→5→1",
+                "5→1→4",
+                "1→5→3",
+                "5→4→1"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-4-5",
+                "1-3-5",
+                "1-4-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 17.7,
@@ -5602,7 +6384,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.07）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                5
+              ],
+              "bCounts": [
+                21,
+                14,
+                8
+              ],
+              "partners": [
+                6,
+                null,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→2→1",
+                "3→2→4",
+                "2→3→1",
+                "3→2→5",
+                "2→3→4",
+                "3→1→4",
+                "3→4→1",
+                "3→1→5",
+                "3→5→1",
+                "1→5→3",
+                "5→3→1",
+                "5→1→3"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-4-5",
+                "2-3-6",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 15.7,
@@ -5937,7 +6765,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡7.5）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                1
+              ],
+              "bCounts": [
+                8,
+                5,
+                0
+              ],
+              "partners": [
+                1,
+                2,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→1→5",
+                "1→3→5",
+                "3→5→1",
+                "5→3→1",
+                "3→1→2",
+                "5→3→2",
+                "5→1→3",
+                "5→2→3",
+                "5→1→2",
+                "1→5→3",
+                "1→3→2",
+                "3→1→7"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "2-3-5",
+                "1-2-5",
+                "1-2-3"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 19.5,
@@ -6259,7 +7133,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.24）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                1
+              ],
+              "bCounts": [
+                13,
+                11,
+                4
+              ],
+              "partners": [
+                3,
+                7,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→3",
+                "4→2→3",
+                "2→4→7",
+                "4→2→7",
+                "2→4→5",
+                "2→7→4",
+                "7→2→4",
+                "2→4→1",
+                "2→7→5",
+                "2→1→4",
+                "2→1→5",
+                "1→2→4"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "2-3-4",
+                "2-5-7",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 43.3,
@@ -6582,7 +7502,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.32）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                7,
+                4
+              ],
+              "bCounts": [
+                12,
+                7,
+                6
+              ],
+              "partners": [
+                3,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→4",
+                "5→3→4",
+                "3→5→1",
+                "5→3→1",
+                "3→5→7",
+                "3→7→5",
+                "5→7→3",
+                "7→3→5",
+                "7→5→3",
+                "3→4→5",
+                "4→3→5",
+                "5→4→3"
+              ],
+              "fukuSets": [
+                "3-4-5",
+                "1-3-5",
+                "3-5-7",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 174.4,
@@ -6899,7 +7865,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.83）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                12,
+                8,
+                0
+              ],
+              "partners": [
+                5,
+                7,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→7",
+                "1→2→5",
+                "2→1→7",
+                "2→1→5",
+                "1→2→3",
+                "1→7→2",
+                "1→7→3",
+                "1→7→5",
+                "7→1→2",
+                "1→3→7",
+                "3→1→7",
+                "1→3→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-3-7",
+                "1-5-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 28.3,
@@ -7221,7 +8233,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.56）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                7,
+                5
+              ],
+              "bCounts": [
+                10,
+                9,
+                4
+              ],
+              "partners": [
+                4,
+                1,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→3→7",
+                "3→5→7",
+                "5→3→2",
+                "7→3→5",
+                "5→3→4",
+                "7→5→2",
+                "5→7→2",
+                "7→5→1",
+                "5→7→1",
+                "5→2→7",
+                "2→5→7",
+                "5→2→3"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "1-5-7",
+                "2-3-5",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 226.8,
@@ -7546,7 +8604,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.13）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                4,
+                2
+              ],
+              "bCounts": [
+                8,
+                6,
+                3
+              ],
+              "partners": [
+                5,
+                1,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→4",
+                "3→4→5",
+                "3→5→7",
+                "3→7→5",
+                "3→4→7",
+                "3→4→1",
+                "4→3→1",
+                "4→1→3",
+                "4→3→7",
+                "3→2→7",
+                "2→3→7",
+                "3→2→4"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "3-4-5",
+                "2-3-7",
+                "3-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 26.5,
@@ -7867,7 +8971,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.54）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                5
+              ],
+              "bCounts": [
+                13,
+                9,
+                6
+              ],
+              "partners": [
+                5,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "1→7→5",
+                "1→5→2",
+                "1→2→5",
+                "1→5→3",
+                "1→7→2",
+                "7→1→2",
+                "7→2→1",
+                "2→7→1",
+                "1→5→4",
+                "5→1→7",
+                "5→1→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-5-7",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 26.3,
@@ -8208,7 +9358,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡4.22）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                4
+              ],
+              "bCounts": [
+                5,
+                3,
+                3
+              ],
+              "partners": [
+                5,
+                null,
+                7
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "2→5→7",
+                "2→7→5",
+                "2→5→3",
+                "5→2→7",
+                "2→3→7",
+                "3→2→7",
+                "2→3→5",
+                "3→2→5",
+                "2→4→7",
+                "7→4→2",
+                "4→2→7",
+                "4→7→2"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "2-3-5",
+                "2-4-7",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 28.8,
@@ -8528,7 +9724,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡3.55）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                7,
+                6
+              ],
+              "bCounts": [
+                7,
+                4,
+                3
+              ],
+              "partners": [
+                1,
+                2,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→1→7",
+                "5→1→4",
+                "5→7→1",
+                "5→4→1",
+                "1→5→7",
+                "7→5→1",
+                "5→7→4",
+                "7→5→4",
+                "7→1→5",
+                "5→6→1",
+                "5→6→7",
+                "5→6→4"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-4-5",
+                "1-5-6",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 175.4,
@@ -8848,7 +10090,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.75）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                7,
+                5
+              ],
+              "bCounts": [
+                4,
+                4,
+                2
+              ],
+              "partners": [
+                2,
+                1,
+                3
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "7→4→5",
+                "4→7→5",
+                "5→4→7",
+                "4→5→7",
+                "7→5→1",
+                "7→1→5",
+                "5→7→1",
+                "7→5→4",
+                "5→7→4",
+                "5→7→2",
+                "5→7→3",
+                "7→5→2"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "3-5-7",
+                "2-4-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 247.8,
@@ -9166,7 +10454,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.54）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                3
+              ],
+              "bCounts": [
+                21,
+                9,
+                4
+              ],
+              "partners": [
+                1,
+                7,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→4→1",
+                "4→3→1",
+                "3→4→2",
+                "1→4→3",
+                "4→1→3",
+                "2→3→7",
+                "3→2→7",
+                "2→7→3",
+                "7→2→3",
+                "3→2→1",
+                "3→2→4",
+                "3→1→2"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-3-4",
+                "2-3-6",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 4.1,
@@ -9483,7 +10817,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.91）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                6
+              ],
+              "bCounts": [
+                17,
+                8,
+                2
+              ],
+              "partners": [
+                5,
+                3,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→1→3",
+                "1→5→3",
+                "3→1→5",
+                "5→1→7",
+                "1→3→5",
+                "3→7→5",
+                "7→3→5",
+                "7→5→3",
+                "3→7→4",
+                "3→6→5",
+                "5→6→3",
+                "3→6→7"
+              ],
+              "fukuSets": [
+                "3-5-7",
+                "1-3-5",
+                "3-4-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 97.6,
@@ -9801,7 +11181,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.4）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                6,
+                5
+              ],
+              "bCounts": [
+                16,
+                6,
+                2
+              ],
+              "partners": [
+                1,
+                3,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→3→7",
+                "4→7→3",
+                "3→4→7",
+                "4→3→1",
+                "4→3→6",
+                "3→6→4",
+                "6→3→4",
+                "4→6→3",
+                "3→6→7",
+                "4→5→3",
+                "3→5→4",
+                "4→5→7"
+              ],
+              "fukuSets": [
+                "3-4-6",
+                "1-3-4",
+                "3-6-7",
+                "4-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 121.6,
@@ -10120,7 +11546,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.18）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                10,
+                7,
+                6
+              ],
+              "partners": [
+                7,
+                6,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→7→1",
+                "3→7→5",
+                "7→3→1",
+                "7→3→5",
+                "3→1→7",
+                "1→3→5",
+                "1→3→7",
+                "1→5→3",
+                "1→7→3",
+                "5→2→3",
+                "5→2→1",
+                "2→5→3"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "3-5-7",
+                "2-3-5",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 54.2,
@@ -10441,7 +11913,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡6.32）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                2,
+                1
+              ],
+              "bCounts": [
+                5,
+                2,
+                0
+              ],
+              "partners": [
+                3,
+                4,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→2→3",
+                "2→5→3",
+                "5→2→7",
+                "2→5→7",
+                "5→2→4",
+                "2→4→5",
+                "2→5→4",
+                "2→4→7",
+                "4→2→5",
+                "2→1→5",
+                "1→2→5",
+                "5→1→2"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "2-3-5",
+                "2-4-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 62.1,
@@ -10759,7 +12277,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.58）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                1
+              ],
+              "bCounts": [
+                14,
+                4,
+                0
+              ],
+              "partners": [
+                1,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→1→5",
+                "4→1→2",
+                "4→1→3",
+                "4→5→1",
+                "1→4→5",
+                "4→2→5",
+                "2→4→5",
+                "5→2→4",
+                "2→5→4",
+                "1→4→2",
+                "1→4→3",
+                "4→1→7"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-2-4",
+                "1-3-4",
+                "2-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 27.1,
@@ -11078,7 +12642,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.42）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                1,
+                2
+              ],
+              "bCounts": [
+                14,
+                12,
+                5
+              ],
+              "partners": [
+                3,
+                4,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→3→2",
+                "3→7→2",
+                "7→2→3",
+                "2→7→3",
+                "7→3→4",
+                "4→1→2",
+                "2→1→4",
+                "1→4→2",
+                "1→2→4",
+                "2→7→5",
+                "2→5→7",
+                "2→3→7"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "2-5-7",
+                "3-4-7",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 24.4,
@@ -11395,7 +13005,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.07）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                4,
+                3
+              ],
+              "bCounts": [
+                12,
+                11,
+                10
+              ],
+              "partners": [
+                1,
+                2,
+                7
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "4→6→2",
+                "4→6→1",
+                "4→6→7",
+                "6→4→2",
+                "4→2→7",
+                "4→2→5",
+                "2→4→7",
+                "4→7→2",
+                "4→3→7",
+                "7→3→4",
+                "3→4→7",
+                "3→7→4"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "2-4-5",
+                "1-2-4",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 72.4,
@@ -11713,7 +13369,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.1）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                2,
+                6
+              ],
+              "bCounts": [
+                9,
+                7,
+                6
+              ],
+              "partners": [
+                1,
+                5,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→2",
+                "1→7→2",
+                "7→1→5",
+                "1→7→5",
+                "7→1→3",
+                "7→2→1",
+                "2→7→1",
+                "1→2→7",
+                "2→1→7",
+                "7→6→1",
+                "1→6→7",
+                "6→7→1"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-5-7",
+                "1-3-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 104.2,
@@ -12047,7 +13749,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.3）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                1,
+                4
+              ],
+              "bCounts": [
+                6,
+                4,
+                2
+              ],
+              "partners": [
+                3,
+                6,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→7→4",
+                "3→7→5",
+                "3→7→2",
+                "3→7→1",
+                "3→7→6",
+                "3→1→7",
+                "3→1→4",
+                "3→1→6",
+                "3→1→5",
+                "3→4→7",
+                "4→3→7",
+                "3→4→5"
+              ],
+              "fukuSets": [
+                "3-4-7",
+                "3-5-7",
+                "2-3-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 76.1,
@@ -12369,7 +14117,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.71）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                1
+              ],
+              "bCounts": [
+                9,
+                4,
+                0
+              ],
+              "partners": [
+                4,
+                2,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→4→5",
+                "3→5→4",
+                "3→4→2",
+                "3→5→2",
+                "3→2→4",
+                "5→3→2",
+                "5→2→3",
+                "2→5→3",
+                "5→3→4",
+                "3→1→5",
+                "1→3→5",
+                "3→1→2"
+              ],
+              "fukuSets": [
+                "2-3-5",
+                "3-4-5",
+                "2-3-4",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 126.3,
@@ -12687,7 +14481,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.17）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                3,
+                2
+              ],
+              "bCounts": [
+                11,
+                9,
+                1
+              ],
+              "partners": [
+                2,
+                7,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→2→1",
+                "4→2→3",
+                "4→2→5",
+                "4→2→7",
+                "4→1→2",
+                "4→3→2",
+                "4→3→7",
+                "3→4→2",
+                "3→4→7",
+                "2→4→1",
+                "2→4→3",
+                "2→4→5"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "2-3-4",
+                "2-4-5",
+                "2-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 136.9,
@@ -13009,7 +14849,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.88）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                5,
+                2
+              ],
+              "bCounts": [
+                7,
+                6,
+                0
+              ],
+              "partners": [
+                3,
+                2,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→1→3",
+                "5→1→2",
+                "1→5→3",
+                "1→5→2",
+                "5→1→4",
+                "5→2→1",
+                "5→2→4",
+                "5→2→3",
+                "5→2→7",
+                "2→5→1",
+                "2→5→4",
+                "2→5→3"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "2-4-5",
+                "2-3-5",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 113.7,
@@ -13335,7 +15221,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡3）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                1,
+                3
+              ],
+              "bCounts": [
+                9,
+                7,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "6→7→1",
+                "6→1→7",
+                "6→7→4",
+                "7→6→1",
+                "6→4→7",
+                "1→6→7",
+                "1→7→6",
+                "7→1→6",
+                "6→1→4",
+                "6→3→7",
+                "3→6→7",
+                "7→3→6"
+              ],
+              "fukuSets": [
+                "1-6-7",
+                "4-6-7",
+                "2-6-7",
+                "1-4-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 373.3,
@@ -13666,7 +15598,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡10.5）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                1,
+                4
+              ],
+              "bCounts": [
+                14,
+                8,
+                3
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "6→4→3",
+                "6→3→4",
+                "6→4→5",
+                "6→4→1",
+                "6→5→4",
+                "6→1→4",
+                "1→6→4",
+                "6→1→3",
+                "4→1→6",
+                "4→6→3",
+                "4→6→5",
+                "4→6→1"
+              ],
+              "fukuSets": [
+                "3-4-6",
+                "4-5-6",
+                "1-4-6",
+                "3-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 435.6,
@@ -13984,7 +15962,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.75）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                2
+              ],
+              "bCounts": [
+                5,
+                4,
+                0
+              ],
+              "partners": [
+                2,
+                7,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→7",
+                "4→1→7",
+                "1→4→2",
+                "4→1→2",
+                "4→7→1",
+                "1→7→4",
+                "1→7→3",
+                "7→1→4",
+                "7→1→3",
+                "1→2→4",
+                "4→2→1",
+                "2→1→4"
+              ],
+              "fukuSets": [
+                "1-4-7",
+                "1-3-7",
+                "1-2-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 86.5,
@@ -14300,7 +16324,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.55）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                7,
+                1
+              ],
+              "bCounts": [
+                4,
+                3,
+                1
+              ],
+              "partners": [
+                2,
+                1,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→1",
+                "4→2→1",
+                "1→4→2",
+                "4→1→2",
+                "2→4→3",
+                "1→7→2",
+                "1→7→4",
+                "7→1→2",
+                "1→7→3",
+                "1→2→4",
+                "1→2→7",
+                "1→4→7"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-7",
+                "1-4-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 4,
@@ -14622,7 +16692,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.1）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                4
+              ],
+              "bCounts": [
+                11,
+                8,
+                1
+              ],
+              "partners": [
+                3,
+                4,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→3→1",
+                "5→3→4",
+                "5→1→3",
+                "3→5→1",
+                "5→3→7",
+                "5→1→4",
+                "1→5→4",
+                "1→5→3",
+                "1→4→5",
+                "5→4→1",
+                "4→5→1",
+                "5→4→3"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "3-4-5",
+                "3-5-7",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 192.4,
@@ -14944,7 +17060,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.31）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                6
+              ],
+              "bCounts": [
+                13,
+                5,
+                5
+              ],
+              "partners": [
+                5,
+                7,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→3",
+                "1→5→2",
+                "1→5→7",
+                "5→1→3",
+                "1→3→5",
+                "1→2→5",
+                "1→2→7",
+                "2→1→5",
+                "2→1→7",
+                "1→6→3",
+                "1→6→5",
+                "6→1→3"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-2-5",
+                "1-5-7",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 36.4,
@@ -15266,7 +17428,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.31）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                7
+              ],
+              "bCounts": [
+                8,
+                8,
+                6
+              ],
+              "partners": [
+                5,
+                7,
+                4
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "1→3→4",
+                "1→3→6",
+                "1→4→3",
+                "1→6→3",
+                "4→1→3",
+                "4→3→1",
+                "3→4→1",
+                "1→4→7",
+                "1→7→4",
+                "1→7→3",
+                "7→1→4",
+                "4→7→1"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-4-7",
+                "1-4-5",
+                "1-5-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 26.3,
@@ -15572,7 +17780,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.92）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                10,
+                6,
+                0
+              ],
+              "partners": [
+                4,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→4",
+                "3→1→4",
+                "1→3→2",
+                "3→1→2",
+                "3→4→1",
+                "1→2→3",
+                "1→2→4",
+                "2→1→3",
+                "1→4→2",
+                "1→2→5",
+                "1→2→6",
+                "2→1→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-4",
+                "1-2-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 3.4,
@@ -15884,7 +18138,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.02）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                6,
+                2
+              ],
+              "bCounts": [
+                6,
+                4,
+                2
+              ],
+              "partners": [
+                4,
+                null,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→2",
+                "1→3→4",
+                "3→1→2",
+                "3→1→4",
+                "3→2→1",
+                "1→6→2",
+                "6→1→2",
+                "1→6→3",
+                "6→1→3",
+                "1→2→5",
+                "2→1→5",
+                "1→2→3"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-3-4",
+                "2-3-4",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 10.2,
@@ -16208,7 +18508,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.62）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                5,
+                7
+              ],
+              "bCounts": [
+                6,
+                4,
+                1
+              ],
+              "partners": [
+                3,
+                4,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→5",
+                "1→5→3",
+                "1→3→2",
+                "1→2→3",
+                "1→5→2",
+                "1→5→4",
+                "5→1→4",
+                "5→4→1",
+                "5→1→2",
+                "1→7→5",
+                "1→7→2",
+                "7→1→5"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-4-5",
+                "1-2-3",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 10.6,
@@ -16528,7 +18874,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.13）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                2
+              ],
+              "bCounts": [
+                10,
+                2,
+                0
+              ],
+              "partners": [
+                5,
+                3,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→5",
+                "1→5→2",
+                "1→2→4",
+                "1→4→2",
+                "1→5→4",
+                "4→3→1",
+                "4→1→3",
+                "3→4→1",
+                "1→4→3",
+                "2→1→4",
+                "2→1→3",
+                "2→4→1"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-2-5",
+                "1-4-5",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 24.1,
@@ -16843,7 +19235,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.65）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                3,
+                4
+              ],
+              "bCounts": [
+                8,
+                6,
+                3
+              ],
+              "partners": [
+                3,
+                1,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→2",
+                "1→3→4",
+                "1→2→3",
+                "1→4→3",
+                "1→3→5",
+                "1→3→6",
+                "1→3→7",
+                "3→1→2",
+                "3→1→4",
+                "1→4→2",
+                "4→1→2",
+                "2→4→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 7.3,
@@ -17158,7 +19596,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.01）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                4,
+                1
+              ],
+              "bCounts": [
+                9,
+                7,
+                0
+              ],
+              "partners": [
+                1,
+                3,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→2",
+                "1→5→4",
+                "1→5→3",
+                "5→1→2",
+                "5→1→4",
+                "4→3→1",
+                "3→4→1",
+                "4→1→3",
+                "1→4→3",
+                "1→2→5",
+                "1→4→5",
+                "1→3→5"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-4-5",
+                "1-3-5",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 12.2,
@@ -17474,7 +19958,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡5.5）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                3,
+                1,
+                0
+              ],
+              "partners": [
+                5,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→5",
+                "3→1→5",
+                "1→3→2",
+                "3→5→1",
+                "3→1→2",
+                "1→2→3",
+                "1→2→4",
+                "1→2→5",
+                "2→1→3",
+                "2→1→4",
+                "2→1→5",
+                "1→2→6"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 5.1,
@@ -17791,7 +20321,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.57）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                6
+              ],
+              "bCounts": [
+                15,
+                9,
+                4
+              ],
+              "partners": [
+                4,
+                3,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→4→2",
+                "1→2→3",
+                "1→3→2",
+                "1→4→3",
+                "2→1→3",
+                "2→3→1",
+                "3→2→1",
+                "2→1→4",
+                "1→6→2",
+                "1→6→3",
+                "6→1→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 2.8,
@@ -18114,7 +20690,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.81）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                5,
+                6
+              ],
+              "bCounts": [
+                12,
+                11,
+                5
+              ],
+              "partners": [
+                1,
+                null,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→7→2",
+                "1→7→4",
+                "1→7→3",
+                "1→7→5",
+                "7→1→2",
+                "1→5→2",
+                "5→1→2",
+                "1→5→4",
+                "1→5→3",
+                "1→6→4",
+                "4→6→1",
+                "6→1→4"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-4-6",
+                "1-4-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 6.3,
@@ -18447,7 +21069,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                1,
+                0,
+                0
+              ],
+              "partners": [
+                3,
+                4,
+                2
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "2→3→1",
+                "1→2→3",
+                "3→2→1",
+                "1→2→4",
+                "1→4→2",
+                "2→1→4",
+                "1→3→2",
+                "3→1→2",
+                "2→3→4",
+                "3→2→4",
+                "2→3→5"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 2.8,
@@ -18771,7 +21439,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡6）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                2,
+                0,
+                0
+              ],
+              "partners": [
+                3,
+                6,
+                2
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "2→1→3",
+                "2→3→1",
+                "3→2→1",
+                "1→3→2",
+                "1→2→4",
+                "1→2→6",
+                "1→4→2",
+                "3→1→2",
+                "1→3→4",
+                "2→3→4",
+                "3→1→4"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-6",
+                "1-3-6",
+                "1-4-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 2.1,
@@ -19094,7 +21808,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.29）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                4
+              ],
+              "bCounts": [
+                8,
+                8,
+                5
+              ],
+              "partners": [
+                6,
+                null,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→4",
+                "1→2→3",
+                "1→4→2",
+                "1→2→6",
+                "1→3→2",
+                "1→7→2",
+                "2→7→1",
+                "7→1→2",
+                "7→2→1",
+                "2→4→1",
+                "4→2→1",
+                "4→1→2"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-6",
+                "2-3-4",
+                "1-4-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 4.2,
@@ -19413,7 +22173,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.19）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                1,
+                3
+              ],
+              "bCounts": [
+                16,
+                9,
+                5
+              ],
+              "partners": [
+                4,
+                7,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→6→4",
+                "1→6→2",
+                "1→6→3",
+                "6→1→4",
+                "6→1→2",
+                "1→2→3",
+                "1→3→2",
+                "1→2→7",
+                "1→7→2",
+                "3→1→2",
+                "2→3→1",
+                "3→2→1"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-7",
+                "1-4-6",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 2.9,
@@ -19734,7 +22540,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡2.44）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                6,
+                2
+              ],
+              "bCounts": [
+                7,
+                7,
+                3
+              ],
+              "partners": [
+                7,
+                3,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→1→2",
+                "4→2→1",
+                "1→4→2",
+                "2→4→1",
+                "4→1→3",
+                "1→6→3",
+                "1→6→2",
+                "3→6→1",
+                "2→6→1",
+                "1→2→4",
+                "2→1→4",
+                "1→2→3"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-3",
+                "1-2-6",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 7,
@@ -20052,7 +22904,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.35）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                5
+              ],
+              "bCounts": [
+                17,
+                5,
+                4
+              ],
+              "partners": [
+                5,
+                3,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→5",
+                "2→1→3",
+                "1→2→5",
+                "2→5→1",
+                "1→2→3",
+                "1→3→2",
+                "3→1→2",
+                "1→3→4",
+                "3→1→4",
+                "5→2→1",
+                "1→5→2",
+                "5→1→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-3-4",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 8.5,
@@ -20372,7 +23270,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.55）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                6
+              ],
+              "bCounts": [
+                13,
+                11,
+                3
+              ],
+              "partners": [
+                2,
+                4,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→3→1",
+                "3→2→1",
+                "3→1→2",
+                "1→3→2",
+                "2→3→4",
+                "1→2→4",
+                "1→4→2",
+                "1→2→3",
+                "1→4→3",
+                "1→6→2",
+                "1→6→3",
+                "6→1→2"
+              ],
+              "fukuSets": [
+                "1-2-3",
+                "1-2-4",
+                "1-3-4",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 5.6,
@@ -20688,7 +23632,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.59）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                4
+              ],
+              "bCounts": [
+                17,
+                13,
+                12
+              ],
+              "partners": [
+                4,
+                6,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→4",
+                "1→2→4",
+                "2→4→1",
+                "4→2→1",
+                "2→1→3",
+                "1→2→3",
+                "1→2→6",
+                "1→3→2",
+                "1→6→2",
+                "1→4→2",
+                "4→1→2",
+                "2→4→3"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-6",
+                "2-3-4",
+                "1-3-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 4.2,
@@ -21009,7 +23999,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.1）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                4,
+                1
+              ],
+              "bCounts": [
+                12,
+                4,
+                0
+              ],
+              "partners": [
+                5,
+                2,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→1",
+                "5→3→1",
+                "3→1→5",
+                "1→3→5",
+                "3→5→4",
+                "4→2→1",
+                "2→4→1",
+                "4→1→2",
+                "1→4→2",
+                "1→3→4",
+                "1→4→3",
+                "1→3→2"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "1-2-4",
+                "3-4-5",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 9.7,
@@ -21336,7 +24372,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.21）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                3
+              ],
+              "bCounts": [
+                14,
+                11,
+                0
+              ],
+              "partners": [
+                5,
+                7,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→7→3",
+                "1→3→7",
+                "7→1→3",
+                "1→7→2",
+                "3→1→7",
+                "7→2→3",
+                "7→2→1",
+                "2→7→3",
+                "2→7→1",
+                "3→7→1",
+                "7→3→1",
+                "3→7→2"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-2-7",
+                "2-4-7",
+                "3-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 19.7,
@@ -21653,7 +24735,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.17）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                8,
+                4,
+                3
+              ],
+              "partners": [
+                5,
+                4,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→4",
+                "3→5→1",
+                "3→4→5",
+                "3→5→2",
+                "3→1→5",
+                "3→1→4",
+                "1→3→4",
+                "4→1→3",
+                "1→4→3",
+                "3→2→4",
+                "3→2→1",
+                "2→3→4"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "3-4-5",
+                "1-3-5",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 35,
@@ -21973,7 +25101,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.76）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                4,
+                1
+              ],
+              "bCounts": [
+                15,
+                9,
+                0
+              ],
+              "partners": [
+                2,
+                1,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→2→4",
+                "5→4→2",
+                "2→5→4",
+                "4→5→2",
+                "5→2→1",
+                "4→1→5",
+                "4→5→1",
+                "1→4→5",
+                "5→4→1",
+                "1→5→4",
+                "5→1→4",
+                "4→1→2"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-4-5",
+                "1-2-5",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 28.2,
@@ -22289,7 +25463,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.57）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                5,
+                2
+              ],
+              "bCounts": [
+                10,
+                6,
+                5
+              ],
+              "partners": [
+                4,
+                1,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→7→4",
+                "7→2→4",
+                "2→7→1",
+                "7→2→1",
+                "2→7→5",
+                "2→5→1",
+                "5→2→1",
+                "2→5→7",
+                "1→5→2",
+                "2→1→7",
+                "2→1→4",
+                "2→7→6"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "1-2-5",
+                "2-6-7",
+                "1-2-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 57.9,
@@ -22607,7 +25827,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.52）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                4,
+                6
+              ],
+              "bCounts": [
+                15,
+                8,
+                8
+              ],
+              "partners": [
+                3,
+                1,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→3→1",
+                "7→1→3",
+                "7→3→4",
+                "3→7→1",
+                "7→4→3",
+                "1→4→7",
+                "4→1→7",
+                "7→4→1",
+                "4→7→1",
+                "7→6→1",
+                "7→6→2",
+                "7→6→3"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-4-7",
+                "3-4-7",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 22,
@@ -22926,7 +26192,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.19）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                1,
+                6
+              ],
+              "bCounts": [
+                11,
+                9,
+                4
+              ],
+              "partners": [
+                3,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→3→5",
+                "3→7→5",
+                "7→3→1",
+                "7→3→4",
+                "3→7→1",
+                "7→1→3",
+                "3→1→7",
+                "1→7→3",
+                "1→3→7",
+                "7→6→3",
+                "3→6→7",
+                "6→7→3"
+              ],
+              "fukuSets": [
+                "3-5-7",
+                "1-3-7",
+                "3-4-7",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 42.1,
@@ -23242,7 +26554,53 @@
               "label": "見送り推奨",
               "reason": "荒れすぎ（均衡11.2）— 展開が読めない"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                3,
+                5
+              ],
+              "bCounts": [
+                3,
+                2,
+                2
+              ],
+              "partners": [
+                1,
+                5,
+                3
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "3→4→1",
+                "1→4→3",
+                "4→3→1",
+                "4→1→3",
+                "3→5→1",
+                "3→5→2",
+                "5→3→1",
+                "3→1→5",
+                "5→3→2",
+                "3→5→4",
+                "3→5→7",
+                "5→3→4"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "2-3-5",
+                "3-4-5",
+                "3-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 25.8,
@@ -23563,7 +26921,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.27）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                7,
+                1
+              ],
+              "bCounts": [
+                12,
+                8,
+                0
+              ],
+              "partners": [
+                5,
+                1,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→4→2",
+                "3→2→4",
+                "3→4→5",
+                "4→3→2",
+                "2→3→4",
+                "4→7→3",
+                "7→4→3",
+                "3→7→4",
+                "7→3→4",
+                "4→1→3",
+                "3→1→4",
+                "4→1→7"
+              ],
+              "fukuSets": [
+                "3-4-5",
+                "2-3-5",
+                "3-5-7",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 20.7,
@@ -23881,7 +27285,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.86）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                3
+              ],
+              "bCounts": [
+                11,
+                3,
+                3
+              ],
+              "partners": [
+                1,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→3→1",
+                "3→5→1",
+                "5→1→3",
+                "1→5→3",
+                "5→3→2",
+                "3→1→5",
+                "1→3→5",
+                "5→1→2",
+                "1→5→2",
+                "3→5→4",
+                "3→4→5",
+                "3→5→2"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "3-4-5",
+                "1-3-4",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 18.4,
@@ -24207,7 +27657,53 @@
               "label": "勝負推奨",
               "reason": "配当妙味ゾーン（均衡1.75）"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                4,
+                1
+              ],
+              "bCounts": [
+                19,
+                14,
+                9
+              ],
+              "partners": [
+                1,
+                2,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→7",
+                "5→1→7",
+                "5→7→1",
+                "7→5→1",
+                "1→5→2",
+                "7→4→2",
+                "2→4→7",
+                "4→7→2",
+                "4→2→7",
+                "1→7→5",
+                "7→1→5",
+                "1→7→2"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "2-4-7",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 30.8,
@@ -24528,7 +28024,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.62）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                13,
+                10,
+                4
+              ],
+              "partners": [
+                4,
+                3,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→4",
+                "1→4→5",
+                "5→1→4",
+                "4→1→5",
+                "1→5→7",
+                "7→5→1",
+                "5→7→1",
+                "7→1→5",
+                "1→7→5",
+                "5→2→1",
+                "2→5→1",
+                "5→2→7"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-2-5",
+                "1-4-7",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 93.8,
@@ -24850,7 +28392,53 @@
               "label": "見送り推奨",
               "reason": "堅いレース（均衡0.92）— 当たっても配当が安い傾向"
             },
-            "tanBasis": "gensen"
+            "tanBasis": "gensen",
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                6
+              ],
+              "bCounts": [
+                15,
+                14,
+                11
+              ],
+              "partners": [
+                5,
+                4,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→3→1",
+                "1→3→4",
+                "3→4→1",
+                "3→1→4",
+                "4→3→5",
+                "4→1→3",
+                "1→4→3",
+                "4→1→2",
+                "1→4→2",
+                "4→6→1",
+                "1→6→4",
+                "6→4→1"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-2-4",
+                "1-4-5",
+                "1-4-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
+            }
           },
           "odds": {
             "1-2-3": 53.8,

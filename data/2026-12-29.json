@@ -1510,6 +1510,52 @@
                 "2→7→3"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                7
+              ],
+              "bCounts": [
+                15,
+                13,
+                10
+              ],
+              "partners": [
+                2,
+                5,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→1",
+                "2→4→9",
+                "4→2→1",
+                "4→2→9",
+                "1→4→2",
+                "1→2→5",
+                "1→2→9",
+                "1→5→2",
+                "1→9→2",
+                "7→2→1",
+                "7→1→2",
+                "2→7→1"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-5-9",
+                "1-2-4",
+                "2-4-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -3110,6 +3156,52 @@
                 "5→1→6"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                5,
+                9
+              ],
+              "bCounts": [
+                16,
+                12,
+                12
+              ],
+              "partners": [
+                7,
+                1,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→7",
+                "3→7→5",
+                "3→5→1",
+                "3→5→9",
+                "3→1→5",
+                "5→3→1",
+                "5→1→3",
+                "1→5→3",
+                "5→3→9",
+                "3→9→5",
+                "9→3→5",
+                "9→5→3"
+              ],
+              "fukuSets": [
+                "1-3-5",
+                "3-5-7",
+                "1-3-7",
+                "3-7-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -4736,6 +4828,52 @@
                 "7→2→9"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                2,
+                5
+              ],
+              "bCounts": [
+                11,
+                9,
+                1
+              ],
+              "partners": [
+                1,
+                9,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→3",
+                "7→1→2",
+                "7→3→1",
+                "7→2→1",
+                "7→1→9",
+                "7→2→9",
+                "2→7→9",
+                "7→2→3",
+                "2→7→1",
+                "7→5→1",
+                "7→5→3",
+                "7→5→2"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-2-7",
+                "1-7-9",
+                "1-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -6350,6 +6488,52 @@
                 "7→9→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                8,
+                1,
+                4
+              ],
+              "bCounts": [
+                18,
+                8,
+                8
+              ],
+              "partners": [
+                4,
+                9,
+                8
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→8→9",
+                "9→8→7",
+                "8→7→9",
+                "7→8→3",
+                "8→9→7",
+                "9→1→7",
+                "1→9→7",
+                "9→1→3",
+                "7→1→9",
+                "7→4→9",
+                "4→7→9",
+                "9→4→7"
+              ],
+              "fukuSets": [
+                "1-7-9",
+                "1-3-9",
+                "1-2-9",
+                "1-4-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -7976,6 +8160,52 @@
                 "9→2→4"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                9
+              ],
+              "bCounts": [
+                17,
+                17,
+                7
+              ],
+              "partners": [
+                9,
+                2,
+                1
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "9→1→7",
+                "9→1→2",
+                "1→9→7",
+                "1→9→2",
+                "9→1→3",
+                "9→4→2",
+                "2→4→9",
+                "4→9→2",
+                "4→2→9",
+                "9→7→1",
+                "9→2→1",
+                "9→1→5"
+              ],
+              "fukuSets": [
+                "1-7-9",
+                "1-2-9",
+                "1-3-9",
+                "1-5-9"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -9630,6 +9860,52 @@
                 "7→5→8"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                8,
+                6,
+                4
+              ],
+              "bCounts": [
+                16,
+                15,
+                11
+              ],
+              "partners": [
+                7,
+                null,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→8→1",
+                "7→8→3",
+                "8→7→1",
+                "7→8→5",
+                "1→8→7",
+                "1→6→7",
+                "1→6→3",
+                "7→6→1",
+                "3→6→1",
+                "3→4→1",
+                "3→4→7",
+                "4→3→1"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "3-4-7",
+                "3-4-5",
+                "1-7-8"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -11225,6 +11501,52 @@
                 "5→2→4"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                4,
+                3
+              ],
+              "bCounts": [
+                10,
+                9,
+                5
+              ],
+              "partners": [
+                4,
+                2,
+                9
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→5→1",
+                "5→2→1",
+                "2→5→4",
+                "2→1→5",
+                "5→2→4",
+                "2→4→5",
+                "5→4→2",
+                "4→2→5",
+                "4→5→2",
+                "5→3→2",
+                "3→5→2",
+                "5→3→1"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "3-5-9",
+                "1-2-4",
+                "2-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -12895,6 +13217,52 @@
                 "9→3→5"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                9,
+                5
+              ],
+              "bCounts": [
+                14,
+                13,
+                9
+              ],
+              "partners": [
+                2,
+                1,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "9→4→2",
+                "2→4→9",
+                "4→9→2",
+                "4→2→9",
+                "9→4→3",
+                "9→3→2",
+                "9→3→5",
+                "9→2→3",
+                "9→5→3",
+                "3→5→9",
+                "5→3→9",
+                "5→9→3"
+              ],
+              "fukuSets": [
+                "3-5-9",
+                "1-3-9",
+                "2-4-9",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -14519,6 +14887,52 @@
                 "3→1→9"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                5,
+                9
+              ],
+              "bCounts": [
+                9,
+                7,
+                7
+              ],
+              "partners": [
+                8,
+                2,
+                1
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "3→4→5",
+                "3→4→1",
+                "4→3→5",
+                "3→4→9",
+                "3→5→2",
+                "5→3→2",
+                "3→5→1",
+                "5→3→1",
+                "3→9→1",
+                "1→9→3",
+                "9→3→1",
+                "9→1→3"
+              ],
+              "fukuSets": [
+                "1-3-9",
+                "2-3-5",
+                "1-5-9",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -16171,6 +16585,52 @@
                 "2→7→3"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                9
+              ],
+              "bCounts": [
+                17,
+                11,
+                9
+              ],
+              "partners": [
+                7,
+                5,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→3→2",
+                "7→3→1",
+                "2→3→7",
+                "3→7→2",
+                "3→2→7",
+                "1→2→7",
+                "1→2→5",
+                "1→7→2",
+                "1→5→2",
+                "2→9→1",
+                "9→2→1",
+                "2→9→7"
+              ],
+              "fukuSets": [
+                "1-2-9",
+                "1-2-5",
+                "2-7-9",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -17691,6 +18151,52 @@
                 "1→3→7"
               ],
               "fallback": "lineup-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                4
+              ],
+              "bCounts": [
+                13,
+                13,
+                12
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "1→2→3",
+                "1→2→4",
+                "2→1→3",
+                "2→1→4",
+                "1→3→4",
+                "1→3→2",
+                "3→1→4",
+                "1→3→5",
+                "1→4→3",
+                "1→4→2",
+                "4→1→3",
+                "1→4→5"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-2-3",
+                "1-2-4",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -19165,6 +19671,52 @@
                 "7→5→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                6,
+                0,
+                0
+              ],
+              "partners": [
+                1,
+                3,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→7→1",
+                "7→3→1",
+                "3→7→5",
+                "3→1→7",
+                "3→7→2",
+                "7→1→3",
+                "1→3→7",
+                "1→7→3",
+                "3→1→5",
+                "7→2→3",
+                "2→7→3",
+                "7→2→5"
+              ],
+              "fukuSets": [
+                "1-3-7",
+                "1-3-5",
+                "1-2-3",
+                "1-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -20671,6 +21223,52 @@
                 "1→3→5",
                 "1→5→3"
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                7,
+                1
+              ],
+              "bCounts": [
+                15,
+                10,
+                0
+              ],
+              "partners": [
+                2,
+                1,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→5→2",
+                "3→2→5",
+                "3→5→7",
+                "3→7→5",
+                "3→5→1",
+                "3→7→1",
+                "7→3→1",
+                "7→3→5",
+                "7→1→3",
+                "3→1→7",
+                "1→3→7",
+                "1→7→3"
+              ],
+              "fukuSets": [
+                "2-3-5",
+                "1-3-7",
+                "2-3-7",
+                "1-2-3"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -22363,6 +22961,52 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                3
+              ],
+              "bCounts": [
+                13,
+                2,
+                0
+              ],
+              "partners": [
+                2,
+                1,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→4",
+                "1→2→4",
+                "2→1→7",
+                "1→2→7",
+                "1→4→2",
+                "2→4→1",
+                "4→2→1",
+                "2→7→1",
+                "2→4→7",
+                "2→3→4",
+                "4→3→2",
+                "3→2→4"
+              ],
+              "fukuSets": [
+                "1-2-4",
+                "1-2-7",
+                "1-2-3",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -24054,6 +24698,52 @@
                   "1→4→2"
                 ]
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                6,
+                2
+              ],
+              "bCounts": [
+                10,
+                1,
+                0
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→5",
+                "1→4→7",
+                "1→5→4",
+                "1→4→6",
+                "1→4→2",
+                "1→6→4",
+                "6→1→4",
+                "1→6→5",
+                "1→6→7",
+                "1→2→4",
+                "2→1→4",
+                "1→2→5"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-4-7",
+                "1-4-6",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -25872,6 +26562,52 @@
                   "5→7→4"
                 ]
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                1,
+                2
+              ],
+              "bCounts": [
+                7,
+                1,
+                0
+              ],
+              "partners": [
+                7,
+                4,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→5→1",
+                "5→4→1",
+                "4→5→7",
+                "5→4→7",
+                "5→1→4",
+                "4→1→5",
+                "1→4→5",
+                "4→1→3",
+                "4→1→2",
+                "4→2→1",
+                "4→2→5",
+                "2→4→1"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-3-4",
+                "1-2-4",
+                "1-4-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -27660,6 +28396,52 @@
                   "3→4→6"
                 ]
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                3,
+                2,
+                1
+              ],
+              "partners": [
+                7,
+                1,
+                4
+              ],
+              "alloc": [
+                4,
+                4,
+                4
+              ],
+              "tanOrders": [
+                "3→1→7",
+                "7→1→3",
+                "1→3→7",
+                "1→7→3",
+                "3→7→4",
+                "7→3→4",
+                "3→7→2",
+                "7→3→2",
+                "4→2→3",
+                "2→4→3",
+                "2→3→4",
+                "3→2→4"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "2-4-7",
+                "1-3-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -38135,6 +38917,52 @@
                 "2→4→7"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                9,
+                0,
+                0
+              ],
+              "partners": [
+                4,
+                5,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→5→4",
+                "5→2→4",
+                "2→4→5",
+                "2→5→3",
+                "4→2→5",
+                "5→1→2",
+                "5→1→3",
+                "1→5→2",
+                "5→1→4",
+                "5→3→2",
+                "3→5→2",
+                "3→2→5"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-2-5",
+                "1-3-5",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -39608,6 +40436,52 @@
                 "4→2→1"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                6,
+                2
+              ],
+              "bCounts": [
+                8,
+                6,
+                4
+              ],
+              "partners": [
+                1,
+                null,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→4→1",
+                "4→3→1",
+                "4→1→3",
+                "3→4→2",
+                "4→3→2",
+                "3→6→4",
+                "6→3→4",
+                "3→6→2",
+                "4→6→3",
+                "3→2→4",
+                "2→3→4",
+                "3→2→1"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-3-4",
+                "1-2-3",
+                "2-3-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -41064,6 +41938,52 @@
                 "2→3→6"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                5,
+                2
+              ],
+              "bCounts": [
+                12,
+                9,
+                8
+              ],
+              "partners": [
+                3,
+                1,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→6→3",
+                "3→6→2",
+                "6→2→3",
+                "6→3→2",
+                "2→6→5",
+                "2→5→3",
+                "2→5→1",
+                "5→2→3",
+                "5→2→1",
+                "2→7→3",
+                "2→3→7",
+                "2→7→5"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "2-5-7",
+                "1-2-5",
+                "2-3-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -42523,6 +43443,52 @@
                 "4→7→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                3,
+                7
+              ],
+              "bCounts": [
+                11,
+                8,
+                4
+              ],
+              "partners": [
+                2,
+                7,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→7→2",
+                "4→2→7",
+                "7→4→2",
+                "4→7→5",
+                "2→4→7",
+                "7→3→4",
+                "3→7→4",
+                "4→3→7",
+                "3→4→7",
+                "7→4→3",
+                "4→7→3",
+                "7→4→5"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "3-4-7",
+                "2-4-5",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -43957,6 +44923,52 @@
                 "4→7→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                7,
+                1
+              ],
+              "bCounts": [
+                24,
+                16,
+                0
+              ],
+              "partners": [
+                5,
+                2,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→5→7",
+                "4→5→2",
+                "5→4→7",
+                "4→7→5",
+                "5→4→2",
+                "4→7→2",
+                "7→4→2",
+                "7→2→4",
+                "2→7→4",
+                "4→1→5",
+                "4→1→7",
+                "1→4→5"
+              ],
+              "fukuSets": [
+                "4-5-7",
+                "2-4-5",
+                "2-4-7",
+                "3-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -45404,6 +46416,52 @@
                 "4→1→5"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                4,
+                3
+              ],
+              "bCounts": [
+                16,
+                7,
+                4
+              ],
+              "partners": [
+                2,
+                1,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→7→4",
+                "2→7→1",
+                "7→2→4",
+                "7→2→1",
+                "2→7→5",
+                "4→1→2",
+                "1→4→2",
+                "4→2→1",
+                "2→4→1",
+                "2→3→7",
+                "7→3→2",
+                "3→2→7"
+              ],
+              "fukuSets": [
+                "2-4-7",
+                "1-2-7",
+                "1-2-4",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -46845,6 +47903,52 @@
                 "2→4→7"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                2
+              ],
+              "bCounts": [
+                9,
+                7,
+                4
+              ],
+              "partners": [
+                6,
+                4,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→5",
+                "1→2→5",
+                "2→1→4",
+                "1→2→4",
+                "1→5→2",
+                "4→7→2",
+                "2→7→4",
+                "7→4→2",
+                "7→2→4",
+                "2→5→4",
+                "5→2→4",
+                "2→4→5"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-2-5",
+                "2-3-5",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -48283,6 +49387,52 @@
                 "5→4→3"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                5,
+                4
+              ],
+              "bCounts": [
+                11,
+                9,
+                3
+              ],
+              "partners": [
+                6,
+                1,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→2→5",
+                "2→1→5",
+                "1→2→7",
+                "1→2→4",
+                "5→2→1",
+                "1→5→7",
+                "1→5→4",
+                "5→1→7",
+                "5→1→4",
+                "1→4→5",
+                "4→1→5",
+                "4→5→1"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-4-5",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -49721,6 +50871,52 @@
                 "1→2→4"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                2,
+                1
+              ],
+              "bCounts": [
+                17,
+                14,
+                6
+              ],
+              "partners": [
+                2,
+                4,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→1",
+                "1→4→2",
+                "4→2→1",
+                "4→1→2",
+                "2→4→7",
+                "2→1→4",
+                "1→2→4",
+                "2→1→7",
+                "1→2→7",
+                "1→7→2",
+                "1→7→4",
+                "7→1→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-4-7",
+                "1-2-4",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -51159,6 +52355,52 @@
                 "1→2→4"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                1,
+                2
+              ],
+              "bCounts": [
+                13,
+                7,
+                0
+              ],
+              "partners": [
+                2,
+                5,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→4→2",
+                "2→4→1",
+                "4→1→2",
+                "4→2→1",
+                "1→4→5",
+                "1→5→2",
+                "1→5→7",
+                "5→1→2",
+                "5→1→7",
+                "1→2→5",
+                "2→1→5",
+                "2→5→1"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-4-5",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -52638,6 +53880,52 @@
                 "1→5→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                2,
+                3
+              ],
+              "bCounts": [
+                12,
+                11,
+                0
+              ],
+              "partners": [
+                7,
+                5,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→5→2",
+                "1→2→5",
+                "1→5→7",
+                "1→7→5",
+                "1→5→3",
+                "5→2→1",
+                "2→1→5",
+                "2→5→1",
+                "1→2→3",
+                "1→3→5",
+                "3→1→5",
+                "1→3→2"
+              ],
+              "fukuSets": [
+                "1-2-5",
+                "1-5-7",
+                "1-2-7",
+                "1-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -82938,6 +84226,52 @@
                 "2→3→6"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                6,
+                2,
+                7
+              ],
+              "bCounts": [
+                5,
+                4,
+                1
+              ],
+              "partners": [
+                3,
+                7,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→6→2",
+                "2→6→3",
+                "6→3→2",
+                "6→2→3",
+                "3→6→7",
+                "2→7→3",
+                "7→2→3",
+                "2→7→1",
+                "2→3→7",
+                "7→2→1",
+                "2→7→4",
+                "7→3→2"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-2-7",
+                "2-4-7",
+                "2-5-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -84382,6 +85716,52 @@
                 "4→3→6"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                6,
+                1
+              ],
+              "bCounts": [
+                6,
+                2,
+                0
+              ],
+              "partners": [
+                1,
+                3,
+                4
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→1→3",
+                "4→1→7",
+                "1→4→3",
+                "1→4→7",
+                "4→3→1",
+                "4→6→3",
+                "3→6→4",
+                "6→4→3",
+                "4→6→1",
+                "4→1→6",
+                "1→3→4",
+                "1→4→6"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-4-7",
+                "1-4-6",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -85835,6 +87215,52 @@
                 "5→7→1"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                5,
+                1
+              ],
+              "bCounts": [
+                19,
+                9,
+                0
+              ],
+              "partners": [
+                2,
+                1,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→5→1",
+                "5→7→1",
+                "7→1→5",
+                "7→5→2",
+                "1→7→5",
+                "5→1→7",
+                "1→5→7",
+                "5→1→3",
+                "1→5→3",
+                "5→1→4",
+                "5→1→2",
+                "5→1→6"
+              ],
+              "fukuSets": [
+                "1-5-7",
+                "1-3-5",
+                "2-5-7",
+                "1-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -87260,6 +88686,52 @@
                 "7→5→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                7,
+                5
+              ],
+              "bCounts": [
+                19,
+                11,
+                3
+              ],
+              "partners": [
+                6,
+                2,
+                3
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→1→5",
+                "7→1→2",
+                "1→7→5",
+                "1→7→2",
+                "5→1→7",
+                "7→2→5",
+                "2→7→5",
+                "7→5→2",
+                "7→2→3",
+                "5→7→3",
+                "7→5→3",
+                "5→7→2"
+              ],
+              "fukuSets": [
+                "2-5-7",
+                "3-5-7",
+                "2-3-7",
+                "1-2-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -88705,6 +90177,52 @@
                 "1→4→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                1,
+                4,
+                7
+              ],
+              "bCounts": [
+                16,
+                5,
+                4
+              ],
+              "partners": [
+                3,
+                2,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "1→3→4",
+                "3→1→4",
+                "1→4→3",
+                "1→3→2",
+                "3→1→2",
+                "4→1→3",
+                "4→3→1",
+                "4→1→2",
+                "4→2→1",
+                "1→7→3",
+                "3→7→1",
+                "1→7→4"
+              ],
+              "fukuSets": [
+                "1-3-4",
+                "1-2-3",
+                "1-2-4",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -90117,6 +91635,52 @@
                 "2→1→4"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                7,
+                1
+              ],
+              "bCounts": [
+                7,
+                7,
+                2
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→7",
+                "2→7→1",
+                "2→1→3",
+                "2→3→1",
+                "2→7→3",
+                "7→2→1",
+                "7→1→2",
+                "7→2→3",
+                "1→7→2",
+                "1→2→7",
+                "1→2→3",
+                "1→3→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-2-3",
+                "2-3-7",
+                "1-2-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -91546,6 +93110,52 @@
                 "7→2→5"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                7,
+                3,
+                5
+              ],
+              "bCounts": [
+                21,
+                8,
+                1
+              ],
+              "partners": [
+                null,
+                null,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "7→6→3",
+                "7→3→6",
+                "7→6→2",
+                "7→3→2",
+                "7→2→6",
+                "3→7→6",
+                "7→3→5",
+                "3→7→2",
+                "3→7→5",
+                "7→5→6",
+                "7→5→3",
+                "7→5→2"
+              ],
+              "fukuSets": [
+                "3-6-7",
+                "2-6-7",
+                "2-3-7",
+                "5-6-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -93001,6 +94611,52 @@
                 "3→2→5"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                2,
+                1
+              ],
+              "bCounts": [
+                16,
+                7,
+                0
+              ],
+              "partners": [
+                5,
+                4,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→4→5",
+                "4→3→5",
+                "3→5→4",
+                "5→3→4",
+                "3→4→2",
+                "4→2→3",
+                "2→4→3",
+                "4→2→5",
+                "2→3→4",
+                "4→1→3",
+                "1→4→3",
+                "3→1→4"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "3-4-5",
+                "2-4-5",
+                "2-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -94469,6 +96125,52 @@
                 "3→5→2"
               ],
               "fallback": "determination-unavailable"
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                2,
+                1
+              ],
+              "bCounts": [
+                17,
+                1,
+                0
+              ],
+              "partners": [
+                7,
+                5,
+                6
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→7→4",
+                "7→3→4",
+                "3→7→1",
+                "3→7→5",
+                "3→4→7",
+                "3→2→7",
+                "2→3→7",
+                "7→2→3",
+                "2→7→3",
+                "3→1→7",
+                "1→3→7",
+                "7→1→3"
+              ],
+              "fukuSets": [
+                "3-4-7",
+                "1-3-7",
+                "3-5-7",
+                "2-3-7"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -95964,6 +97666,52 @@
                 "1→3→5",
                 "3→1→5"
               ]
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                4,
+                5,
+                6
+              ],
+              "bCounts": [
+                13,
+                8,
+                3
+              ],
+              "partners": [
+                3,
+                1,
+                2
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "4→3→1",
+                "4→3→5",
+                "3→4→1",
+                "4→1→3",
+                "3→4→5",
+                "1→5→4",
+                "5→1→4",
+                "1→5→3",
+                "5→1→3",
+                "1→6→5",
+                "5→6→1",
+                "6→1→5"
+              ],
+              "fukuSets": [
+                "1-4-5",
+                "1-3-5",
+                "1-3-4",
+                "3-4-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -97656,6 +99404,52 @@
                 "removed": [],
                 "added": []
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                3,
+                1,
+                2
+              ],
+              "bCounts": [
+                15,
+                13,
+                6
+              ],
+              "partners": [
+                6,
+                5,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "3→2→1",
+                "3→1→2",
+                "2→3→1",
+                "3→2→7",
+                "1→3→2",
+                "1→2→5",
+                "1→5→2",
+                "1→2→3",
+                "2→1→5",
+                "2→7→3",
+                "2→7→1",
+                "2→3→7"
+              ],
+              "fukuSets": [
+                "2-3-7",
+                "1-2-7",
+                "1-2-5",
+                "1-3-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -99481,6 +101275,52 @@
                   "1→7→5"
                 ]
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                3,
+                1
+              ],
+              "bCounts": [
+                10,
+                8,
+                2
+              ],
+              "partners": [
+                5,
+                6,
+                7
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→1→3",
+                "1→2→3",
+                "2→1→5",
+                "2→1→7",
+                "2→3→1",
+                "1→3→2",
+                "3→1→2",
+                "3→2→1",
+                "1→3→7",
+                "1→2→7",
+                "1→7→2",
+                "7→1→2"
+              ],
+              "fukuSets": [
+                "1-2-7",
+                "1-2-5",
+                "1-3-7",
+                "1-3-6"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -101230,6 +103070,52 @@
                   "5→4→1"
                 ]
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                5,
+                4,
+                1
+              ],
+              "bCounts": [
+                11,
+                3,
+                2
+              ],
+              "partners": [
+                1,
+                2,
+                5
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "5→2→4",
+                "5→4→2",
+                "5→2→1",
+                "2→5→4",
+                "5→4→1",
+                "2→4→5",
+                "4→2→5",
+                "4→5→2",
+                "2→4→3",
+                "5→1→2",
+                "5→1→4",
+                "1→5→2"
+              ],
+              "fukuSets": [
+                "2-4-5",
+                "1-2-5",
+                "1-4-5",
+                "2-3-4"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
@@ -102969,6 +104855,52 @@
                   "2→4→1"
                 ]
               }
+            },
+            "tenkai": {
+              "applied": true,
+              "form": "tenkai-b123-headTop2-boost2-condalloc+fuku4",
+              "heads": [
+                2,
+                1,
+                3
+              ],
+              "bCounts": [
+                13,
+                3,
+                1
+              ],
+              "partners": [
+                4,
+                5,
+                null
+              ],
+              "alloc": [
+                5,
+                4,
+                3
+              ],
+              "tanOrders": [
+                "2→4→3",
+                "4→2→3",
+                "2→4→1",
+                "4→2→1",
+                "2→4→5",
+                "1→5→2",
+                "5→1→2",
+                "1→5→3",
+                "1→5→4",
+                "3→2→4",
+                "3→2→1",
+                "3→4→2"
+              ],
+              "fukuSets": [
+                "2-3-4",
+                "1-2-4",
+                "2-4-5",
+                "1-2-5"
+              ],
+              "from": "2026-12-29",
+              "retrospective": true
             }
           },
           "odds": {
