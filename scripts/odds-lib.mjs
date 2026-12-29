@@ -1,4 +1,4 @@
-import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1, meyasu2BanteTanSwap2 } from './pm-lib.mjs';
+import { swapPlansObs, swapTanBalanceObs, cascadeMainMid12, cascadePMMid12, swapTanTeppanMid12, wideMid12, shadowOrdersMid12, buildRikutsuGensenTan, shadowT10ExcludeBestGoal, rikutsuGensenEOrder, shadowGensenSimPicks, rikutsuGensenAPairPos, t10Add3TypesP, t10Meyasu2PairPos2, buildGensenMeyasu2, meyasu2NineCarSwap, fukuFromTanSetsTop4, rikutsuFukuPairAxis, styleMainTanSwap1, styleMainFukuSashi, styleRikutsuFukuNige, patternTopBestPermSwap1, patternTopFukuSwap2, patternMainTanSwap2, axisMainTanSwap12, thinRikutsuTanSwap2, thinMeyasu2FukuSwap1, meyasu2BanteTanSwap2, lineLeaderBanteTanSwap2, lineSame3FukuSwap1 } from './pm-lib.mjs';
 
 // 三連複オッズの取得・解析と、期待値モデル (共有ライブラリ)
 // オッズページ: racedetail URL + ?pageType=odds&kakeshikiType=3renhuku
@@ -2169,5 +2169,167 @@ export function applyMeyasu2BanteTan(race, dateStr = null) {
     rec.fallback = base ? 'lineup-unavailable' : 'gensen-meyasu2-unavailable';
   }
   p.meyasu2BanteTan = rec;
+  return rec.applied;
+}
+
+// 先頭→番手差替4形 本番適用 (2026-12-29 ユーザー指示。無料、単12・
+// 複4不変):
+//   本線単・厳選（目安2位）版単・理屈版単: 1-2着同線でない最弱2点を
+//     先頭→番手順列の素PL上位2点 (「ライン補充」表示) と差替。
+//     本線33.7/67.9→39.1/75.1 (1,541R)、厳選37.5/67.8→42.1/77.4
+//     (499R)、理屈42.7/70.7→44.5/80.3 (503R)。
+//   本線複: 同線ペアを含まない最弱1組を3人同線組の素PL上位1組と
+//     差替。43.4/74.7→46.9/79.3 (1,541R)。
+// 測定は45形探索で選択バイアスあり、厳密ゲート通過 (pm-lib参照)。
+// 日付ゲート2026-12-29。今日の未発走分から適用し、発走済み・過去日・
+// 公開済みは呼び出し側で触らない。呼び出し側は既存の最終段
+// (patternGuarantee→thinReturn→mainPatternTan→mainAxisTan(保留)→
+// finalDaySwitch→meyasu2BanteTan) の後に呼ぶこと。
+// 厳選版単の重なり整理: 番手1着差替との二重差替は回収が下がるため
+// (pm-lib参照)、土台は番手差替前の厳選版単
+// (meyasu2BanteTan.shadowTanOrders。現在値が番手形のとき) にして
+// 先頭→番手形が番手形を置き換える。番手差替の記録自体は消さない。
+// 記録は prediction.lineDecision の1記録に4形
+// (mainTan/meyasu2Tan/rikutsuTan/mainFuku) を入れ、各形に
+// applied/form/tanOrders|fukuSets/baseTanOrders|baseFukuSets
+// (差替の土台)/shadowTanOrders|shadowFukuSets (置き換え前の現在形。
+// 厳選版単は番手形、他は土台と同一)/removed/added を保存する。
+// 旧形影は週次別集計㉕で判定する (厳選版単は影=番手形のため
+// 番手形からの増分も判定できる)。
+// 再適用時は、現在値が記録の新形・影・土台のいずれかと一致すれば
+// 記録の土台・影を使って冪等に再構築し、土台が作り直されていたら
+// 現在値を土台にする (厳選版単は番手形なら番手差替前の形が土台)。
+// 材料が無い形 (並びなし・全員単騎・版が無い等) は fallback 記録で
+// 従来形のまま。本線複の portion は既存値 'karame' のまま (新しい
+// 区分値を足さない)。
+const LINE_DECISION_FROM = '2026-12-29';
+export function applyLineDecision(race, dateStr = null) {
+  const p = race && race.prediction;
+  if (!p) return false;
+  if (typeof dateStr !== 'string' || dateStr < LINE_DECISION_FROM) return false;
+  const eq = (a, b) => Array.isArray(a) && Array.isArray(b) &&
+    JSON.stringify(a) === JSON.stringify(b);
+  const prev = (p.lineDecision && typeof p.lineDecision === 'object')
+    ? p.lineDecision : null;
+  const rec = {
+    applied: false, form: 'line-decision-4forms', from: LINE_DECISION_FROM,
+  };
+  // 単3形共通: cur=現在値、prevPart=前回記録、banteShadow=厳選版単で
+  // 現在値が番手形のときの番手差替前の形 (それ以外は null)。
+  const buildTan = (key, cur, fallbackCur, banteShadow = null) => {
+    const form = 'leader-bante-plainpl-swap2';
+    const prevPart = (prev && prev[key] && prev[key].applied) ? prev[key] : null;
+    let base = null, shadow = null;
+    if (prevPart && cur && (eq(cur, prevPart.tanOrders) ||
+        eq(cur, prevPart.shadowTanOrders) || eq(cur, prevPart.baseTanOrders)) &&
+        Array.isArray(prevPart.baseTanOrders) && prevPart.baseTanOrders.length === 12 &&
+        Array.isArray(prevPart.shadowTanOrders) && prevPart.shadowTanOrders.length === 12) {
+      base = [...prevPart.baseTanOrders];
+      shadow = [...prevPart.shadowTanOrders];
+    } else if (cur) {
+      base = banteShadow ? [...banteShadow] : [...cur];
+      shadow = [...cur];
+    }
+    const built = base ? lineLeaderBanteTanSwap2(base, race.riders, race.lineup) : null;
+    if (!built) {
+      // 材料が消えても、現在値が記録の新形のままなら記録を落とさない
+      if (prevPart && cur && eq(cur, prevPart.tanOrders)) return { part: prevPart, picks: null };
+      return {
+        part: {
+          applied: false, form,
+          fallback: cur ? 'lineup-unavailable' : fallbackCur,
+          baseTanOrders: base, shadowTanOrders: shadow,
+        },
+        picks: null,
+      };
+    }
+    return {
+      part: {
+        applied: true, form, tanOrders: built.picks,
+        baseTanOrders: base, shadowTanOrders: shadow,
+        removed: built.removed, added: built.added,
+      },
+      picks: built.picks,
+    };
+  };
+  // 本線単
+  {
+    const cur = (p.gensenPicks && p.gensenPicks.tanOrders &&
+      Array.isArray(p.gensenPicks.tanOrders.hit) &&
+      p.gensenPicks.tanOrders.hit.length === 12)
+      ? p.gensenPicks.tanOrders.hit : null;
+    const { part, picks } = buildTan('mainTan', cur, 'gensen-unavailable');
+    if (picks) p.gensenPicks.tanOrders.hit = picks;
+    rec.mainTan = part;
+    if (part.applied) rec.applied = true;
+  }
+  // 厳選（目安2位）版単 (番手形を置き換える。土台は番手差替前の形)
+  {
+    const gm = p.gensenMeyasu2;
+    const cur = (gm && gm.applied && Array.isArray(gm.tanOrders) &&
+      gm.tanOrders.length === 12) ? gm.tanOrders : null;
+    const bt = (p.meyasu2BanteTan && p.meyasu2BanteTan.applied)
+      ? p.meyasu2BanteTan : null;
+    const banteShadow = (bt && cur && eq(cur, bt.tanOrders) &&
+      Array.isArray(bt.shadowTanOrders) && bt.shadowTanOrders.length === 12)
+      ? bt.shadowTanOrders : null;
+    const { part, picks } = buildTan('meyasu2Tan', cur,
+      'gensen-meyasu2-unavailable', banteShadow);
+    if (picks) gm.tanOrders = picks;
+    rec.meyasu2Tan = part;
+    if (part.applied) rec.applied = true;
+  }
+  // 理屈版単
+  {
+    const cur = (Array.isArray(p.gensenTanRikutsu) &&
+      p.gensenTanRikutsu.length === 12) ? p.gensenTanRikutsu : null;
+    const { part, picks } = buildTan('rikutsuTan', cur, 'rikutsu-gensen-unavailable');
+    if (picks) p.gensenTanRikutsu = picks;
+    rec.rikutsuTan = part;
+    if (part.applied) rec.applied = true;
+  }
+  // 本線複
+  {
+    const form = 'same-line3-plainpl-swap1';
+    const normKey = (s) => String(s).replace(/→/g, '-').split('-').map(Number)
+      .sort((a, b) => a - b).join('-');
+    const cur = (p.gensenPicks && Array.isArray(p.gensenPicks.fukuSets) &&
+      p.gensenPicks.fukuSets.length === 4 &&
+      p.gensenPicks.fukuSets.every((s) => s && typeof s.key === 'string'))
+      ? p.gensenPicks.fukuSets.map((s) => normKey(s.key)) : null;
+    const prevPart = (prev && prev.mainFuku && prev.mainFuku.applied)
+      ? prev.mainFuku : null;
+    let base = null, shadow = null;
+    if (prevPart && cur && (eq(cur, prevPart.fukuSets) ||
+        eq(cur, prevPart.shadowFukuSets) || eq(cur, prevPart.baseFukuSets)) &&
+        Array.isArray(prevPart.baseFukuSets) && prevPart.baseFukuSets.length === 4 &&
+        Array.isArray(prevPart.shadowFukuSets) && prevPart.shadowFukuSets.length === 4) {
+      base = [...prevPart.baseFukuSets];
+      shadow = [...prevPart.shadowFukuSets];
+    } else if (cur) {
+      base = [...cur];
+      shadow = [...cur];
+    }
+    const built = base ? lineSame3FukuSwap1(base, race.riders, race.lineup) : null;
+    if (built) {
+      p.gensenPicks.fukuSets = built.fukuSets.map((key) => ({ key, portion: 'karame' }));
+      rec.mainFuku = {
+        applied: true, form, fukuSets: built.fukuSets,
+        baseFukuSets: base, shadowFukuSets: shadow,
+        removed: built.removed, added: built.added,
+      };
+      rec.applied = true;
+    } else if (prevPart && cur && eq(cur, prevPart.fukuSets)) {
+      rec.mainFuku = prevPart;
+      rec.applied = true;
+    } else {
+      rec.mainFuku = {
+        applied: false, form,
+        fallback: cur ? 'lineup-unavailable' : 'gensen-unavailable',
+        baseFukuSets: base, shadowFukuSets: shadow,
+      };
+    }
+  }
+  p.lineDecision = rec;
   return rec.applied;
 }

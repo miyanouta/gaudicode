@@ -24,6 +24,14 @@
 // (stylePersonality.mainTan.shadowTanOrders) に戻してから
 // チェーンを回す (公開済みの本線単自体は変えない)。
 // 開催最終日切替は呼び出し側の既存ステップが後段で適用する。
+// 先頭→番手差替 (2026-12-29〜、prediction.lineDecision) も同様で、
+// clone 上では朝生成と同じ順序で回すが、写し戻すのは理屈版単の
+// パートだけにする。厳選版単は最終日切替→番手差替の後にライン形が
+// 番手形を置き換える順序のため、clone の厳選版単はライン差替前の
+// 形に戻して写し、呼び出し側の後段ステップで適用する。本線単・
+// 本線複のライン差替も clone では回るがホワイトリスト外のため
+// 公開済み本線は変わらず、呼び出し側の後段ステップが未発走分へ
+// 適用する (記録が消えたり二重適用になったりしない)。
 //
 // 追加した版は prediction.lateBuild に記録し、表示側に
 // 「並び取得後に構築」の通知ラベルを出す。新しい区分値
@@ -47,6 +55,7 @@ import {
   applyStylePersonality,
   applyPatternGuarantee,
   applyThinReturn,
+  applyLineDecision,
 } from './odds-lib.mjs';
 import { buildPlansRikutsu } from './pm-lib.mjs';
 
@@ -124,6 +133,12 @@ export function applyLateBuildMissingVersions(race, dateStr, nowIso = null) {
   applyStylePersonality(clone, dateStr);
   applyPatternGuarantee(clone, dateStr);
   applyThinReturn(clone, dateStr);
+  applyLineDecision(clone, dateStr);
+  // 厳選版単はライン差替前の形に戻してから写す (上記コメント参照)
+  const ldMey = cp.lineDecision && cp.lineDecision.meyasu2Tan &&
+    cp.lineDecision.meyasu2Tan.applied ? cp.lineDecision.meyasu2Tan : null;
+  if (ldMey && cp.gensenMeyasu2 && Array.isArray(ldMey.shadowTanOrders))
+    cp.gensenMeyasu2.tanOrders = [...ldMey.shadowTanOrders];
 
   const built = [];
 
@@ -142,6 +157,7 @@ export function applyLateBuildMissingVersions(race, dateStr, nowIso = null) {
     mergeRecordParts(p, cp, 'gensenFukuKarame', ['rikutsu']);
     mergeRecordParts(p, cp, 'stylePersonality', ['rikutsuFuku']);
     mergeRecordParts(p, cp, 'thinReturn', ['rikutsuTan']);
+    mergeRecordParts(p, cp, 'lineDecision', ['rikutsuTan']);
     built.push('rikutsu');
   }
 

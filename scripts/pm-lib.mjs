@@ -1691,3 +1691,119 @@ export function meyasu2BanteTanSwap2(orders, riders, lineup) {
   if (picks.length !== 12 || new Set(picks).size !== 12) return null;
   return { picks, removed: [...drop], added };
 }
+
+// 先頭→番手差替4形 (2026-12-29 ユーザー指示。単12点・複4点不変)。
+// 測定 (theory-set/keirin-line-decision-20261229、45形探索で選択
+// バイアスあり、厳密ゲート通過。土台は時期ごとに変わった歴史的
+// 買い目):
+//   本線単 先頭→番手順列 差替2: 1,541R 33.7/67.9→39.1/75.1
+//   厳選（目安2位）版単 同差替2: 499R 37.5/67.8→42.1/77.4
+//   理屈版単 同差替2: 503R 42.7/70.7→44.5/80.3
+//   本線複 3人同線組 差替1: 1,541R 43.4/74.7→46.9/79.3
+// 重なり整理 (499R厳選版単): 番手1着差替のみ38.7/69.9、先頭→番手
+// のみ42.1/77.4、重ねは回収下 (番手→先頭→番手43.3/72.5、先頭→
+// 番手→番手40.1/61.8)。よって厳選版単は二重差替にせず、odds-lib
+// 側で番手差替前の形を土台にして先頭→番手形が番手形を置き換える。
+// 定義は測定スクリプト measure.py の swap と完全一致させる:
+//   素PL: selKey=得点+脚質pt(逃5/両3/追1)×0.5、母標準偏差で標準化
+//     して w=exp(0.72z)。順列確率 perm_p・組確率 trio_p は w の
+//     逐次抽出 (材料に無い車は w=0.01)。
+//   単: 候補は車番昇順の全順列のうち各ライン L[0]→L[1]→x の形を
+//     素PL順列確率降順 (同率は生成順の安定ソート) に並べ、既存分を
+//     除く。省く側は1-2着が同線でない既存点の素PL最弱2点。差し替え
+//     は省く点の位置に候補をそのまま入れる (末尾へ移さない)。
+//   複: 候補は車番昇順の全組のうち3人同線組を素PL組確率降順に
+//     並べ、既存分を除く。省く側は同線ペアを含まない既存組の素PL
+//     組確率最弱1組。位置は単と同じくその場で差し替える。
+//   同線判定は並びの2人以上のラインだけ (単騎は同線にならない)。
+// 旧形は odds-lib 側で影保存し週次別集計㉕で判定する。
+function lineDecisionContext(riders, lineup) {
+  if (!Array.isArray(lineup) || !lineup.length) return null;
+  const lines = lineup.filter((g) => Array.isArray(g) && g.length >= 2);
+  if (!lines.length) return null;
+  const list = (riders || []).filter((r) => r && typeof r.num === 'number' &&
+    typeof r.tokuten === 'number' && Number.isFinite(r.tokuten));
+  if (list.length < 3) return null;
+  const key = (r) => r.tokuten + (PM_STYLE_PT[r.style] ?? 0) * 0.5;
+  const ks = list.map(key);
+  const mean = ks.reduce((a, x) => a + x, 0) / ks.length;
+  const sd = Math.sqrt(ks.reduce((a, x) => a + (x - mean) ** 2, 0) / ks.length) || 1;
+  const w = new Map(list.map((r) => [r.num, Math.exp(PM_BETA * (key(r) - mean) / sd)]));
+  const tot = [...w.values()].reduce((a, x) => a + x, 0);
+  const permP = (c) => {
+    let q = 1, rem = tot;
+    for (const x of c) { const wx = w.get(x) ?? 0.01; q *= wx / rem; rem -= wx; }
+    return q;
+  };
+  const trioP = (c) => patternPerms(c).reduce((a, p) => a + permP(p), 0);
+  const lo = new Map();
+  lineup.forEach((g, i) => {
+    if (!Array.isArray(g)) return;
+    for (const x of g) lo.set(x, g.length >= 2 ? i : -x);
+  });
+  const lineOf = (x) => (lo.has(x) ? lo.get(x) : -999);
+  return {
+    lines, permP, trioP, lineOf,
+    nums: list.map((r) => r.num).sort((a, b) => a - b),
+  };
+}
+
+// 単: 1-2着同線でない最弱2点を、先頭→番手順列の素PL上位2点と差替。
+export function lineLeaderBanteTanSwap2(orders, riders, lineup) {
+  if (!Array.isArray(orders) || orders.length !== 12) return null;
+  if (new Set(orders).size !== 12) return null;
+  const ctx = lineDecisionContext(riders, lineup);
+  if (!ctx) return null;
+  const cand = [];
+  for (const a of ctx.nums) for (const b of ctx.nums) if (b !== a)
+    for (const c of ctx.nums) if (c !== a && c !== b) {
+      if (ctx.lines.some((L) => a === L[0] && b === L[1]))
+        cand.push({ o: [a, b, c], p: ctx.permP([a, b, c]) });
+    }
+  cand.sort((x, y) => y.p - x.p);
+  const addedAll = cand.map((x) => x.o.join('→')).filter((k) => !orders.includes(k));
+  const weak = orders.filter((k) => {
+    const o = styleParseO(k);
+    return !(ctx.lineOf(o[0]) === ctx.lineOf(o[1]) && ctx.lineOf(o[0]) >= 0);
+  }).map((k) => ({ k, p: ctx.permP(styleParseO(k)) }))
+    .sort((x, y) => x.p - y.p).map((x) => x.k);
+  const n = Math.min(2, weak.length, addedAll.length);
+  const removed = weak.slice(0, n), added = addedAll.slice(0, n);
+  const picks = [...orders];
+  for (let i = 0; i < n; i++) picks[picks.indexOf(removed[i])] = added[i];
+  if (picks.length !== 12 || new Set(picks).size !== 12) return null;
+  return { picks, removed, added };
+}
+
+// 本線複: 同線ペアを含まない最弱1組を、3人同線組の素PL上位1組と差替。
+export function lineSame3FukuSwap1(fukuSets, riders, lineup) {
+  if (!Array.isArray(fukuSets) || fukuSets.length !== 4) return null;
+  const base = fukuSets.map((s) => styleCombo(styleParseO(s)));
+  if (new Set(base).size !== 4) return null;
+  const ctx = lineDecisionContext(riders, lineup);
+  if (!ctx) return null;
+  const cand = [];
+  const nums = ctx.nums;
+  for (let i = 0; i < nums.length; i++)
+    for (let j = i + 1; j < nums.length; j++)
+      for (let k = j + 1; k < nums.length; k++) {
+        const c = [nums[i], nums[j], nums[k]];
+        if (ctx.lineOf(c[0]) === ctx.lineOf(c[1]) &&
+            ctx.lineOf(c[1]) === ctx.lineOf(c[2]) && ctx.lineOf(c[0]) >= 0)
+          cand.push({ c, p: ctx.trioP(c) });
+      }
+  cand.sort((x, y) => y.p - x.p);
+  const addedAll = cand.map((x) => x.c.join('-')).filter((k) => !base.includes(k));
+  const weak = base.filter((k) => {
+    const o = styleParseO(k);
+    return ![[o[0], o[1]], [o[0], o[2]], [o[1], o[2]]]
+      .some(([a, b]) => ctx.lineOf(a) === ctx.lineOf(b) && ctx.lineOf(a) >= 0);
+  }).map((k) => ({ k, p: ctx.trioP(styleParseO(k)) }))
+    .sort((x, y) => x.p - y.p).map((x) => x.k);
+  const n = Math.min(1, weak.length, addedAll.length);
+  const removed = weak.slice(0, n), added = addedAll.slice(0, n);
+  const out = [...base];
+  for (let i = 0; i < n; i++) out[out.indexOf(removed[i])] = added[i];
+  if (out.length !== 4 || new Set(out).size !== 4) return null;
+  return { fukuSets: out, removed, added };
+}
