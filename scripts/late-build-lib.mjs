@@ -95,7 +95,7 @@ export function applyLateBuildMissingVersions(race, dateStr, nowIso = null) {
   if (!Array.isArray(race.lineup) || !race.lineup.length) return [];
   const needGensen2 = isSimFallback(p.gensenMeyasu2);
   const needRikutsu = isSimFallback(p.rikutsu);
-  // 展開版 (2026-12-29〜) は sim 不要で並びだけあれば構築できる
+  // 直感力版 (2026-12-29〜) は sim 不要で並びだけあれば構築できる
   const needTenkai = !!p.tenkai && p.tenkai.applied === false &&
     p.tenkai.fallback === 'lineup-unavailable';
   if (!needGensen2 && !needRikutsu && !needTenkai) return [];
@@ -104,7 +104,7 @@ export function applyLateBuildMissingVersions(race, dateStr, nowIso = null) {
   try { sim = gensenScenarioSim(race); } catch { sim = null; }
   if (!sim && !needTenkai) return [];
   if (!sim) {
-    // sim が組めなくても展開版だけは追加する (既存版は触らない)
+    // sim が組めなくても直感力版だけは追加する (既存版は触らない)
     if (!applyTenkai(race, dateStr)) return [];
     const prev = p.lateBuild && Array.isArray(p.lateBuild.versions)
       ? p.lateBuild.versions : [];
