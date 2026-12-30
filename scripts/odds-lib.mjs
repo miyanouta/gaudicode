@@ -2558,8 +2558,51 @@ export function applyTenkai(race, dateStr = null) {
 // 後付け参考として追加する (当時の公開予想ではない)。4版の買い目が
 // そろわないレースは fallback 記録にし、並び補完後の後付け構築
 // (late-build-lib) で追加する。同じ入力では同じ出力 (冪等)。
+//
+// 期の古さ追加 (2026-12-30 ユーザー指示「いれる今日のモーニング
+// 1Rから最終形態の方を上書きして」): 単だけ、候補版「期の古さ」
+// (PL exp(0.72*z(得点)+0.36*z(-期)) の単12点) を5版目として
+// 重み1.0で追加する。複は不変。測定 (theory-set/
+// keirin-new-definitions-20261230、9候補54形探索・選択バイアス
+// あり): 単545R (直感力後付け517R含む) 42.6/107.6→43.3/111.3
+// (前41.5/89.8→42.6/91.3、後43.6/125.4→44.0/131.2、最大除
+// 83.1→86.8) で厳密ゲート通過。選手単位の信号は逆向き (来る
+// のは期の若い側) で補正側の可能性があり、ライブ実績で判定する。
+// 2026-12-30のモーニング1Rから、発走済み分も含め最終形態版を
+// 上書きする (彼の明示指示)。旧形の単は shadowTanOrders に影
+// 保存する。過去分の後付け参考 (retrospective) は旧形のまま。
 const MIXED_FROM = '2026-12-30';
 const MIXED_FORM = 'mixed-4versions-weighted-decay0.3';
+const MIXED_VETERAN_FORM = 'mixed-4versions+veteranTanW1-weighted-decay0.3';
+function mixedVeteranTan(riders) {
+  const rs = (Array.isArray(riders) ? riders : [])
+    .filter((x) => x && Number.isInteger(x.num) &&
+      typeof x.tokuten === 'number' && Number.isFinite(x.tokuten));
+  if (rs.length < 3) return null;
+  const z = (vals) => {
+    const m = vals.reduce((s, v) => s + v, 0) / vals.length;
+    const sd = Math.sqrt(vals.reduce((s, v) => s + (v - m) ** 2, 0) / vals.length);
+    return vals.map((v) => (sd === 0 ? 0 : (v - m) / sd));
+  };
+  const tz = z(rs.map((x) => x.tokuten));
+  const vz = z(rs.map((x) => -(typeof x.term === 'number' ? x.term : 0)));
+  const w = new Map(rs.map((x, i) => [x.num, Math.exp(0.72 * tz[i] + 0.36 * vz[i])]));
+  const total = [...w.values()].reduce((s, v) => s + v, 0);
+  const nums = [...w.keys()].sort((a, b) => a - b);
+  const perms = [];
+  for (const a of nums) for (const b of nums) {
+    if (b === a) continue;
+    for (const c of nums) {
+      if (c === a || c === b) continue;
+      const q = (w.get(a) / total) *
+        (w.get(b) / (total - w.get(a))) *
+        (w.get(c) / (total - w.get(a) - w.get(b)));
+      perms.push({ x: `${a}→${b}→${c}`, q, i: perms.length });
+    }
+  }
+  return perms.sort((a, b) => (b.q - a.q) || (a.i - b.i))
+    .slice(0, 12).map((o) => o.x);
+}
 function mixedNormTan(a) {
   if (!Array.isArray(a)) return null;
   const out = a.map((s) => String(s).replace(/-/g, '→'));
@@ -2576,7 +2619,7 @@ function mixedNormFuku(a) {
   }
   return out.length === 4 && new Set(out).size === 4 ? out : null;
 }
-export function buildMixed(p) {
+export function buildMixed(p, riders = null, opts = {}) {
   if (!p) return null;
   const gp = p.gensenPicks || {};
   const gm = p.gensenMeyasu2 || {};
@@ -2596,10 +2639,11 @@ export function buildMixed(p) {
   if (Object.values(tan).some((v) => !v) || Object.values(fuku).some((v) => !v))
     return null;
   const pick = (buys, weights, need) => {
+    const keys = Object.keys(buys);
     const union = [];
-    for (const v of ['main', 'mey', 'rik', 'ten'])
+    for (const v of keys)
       for (const x of buys[v]) if (!union.includes(x)) union.push(x);
-    const score = (x) => ['main', 'mey', 'rik', 'ten'].reduce((s, v) => {
+    const score = (x) => keys.reduce((s, v) => {
       const i = buys[v].indexOf(x);
       return i < 0 ? s : s + weights[v] / (1 + 0.3 * i);
     }, 0);
@@ -2608,30 +2652,44 @@ export function buildMixed(p) {
       .sort((a, b) => (b.s - a.s) || (a.i - b.i))
       .slice(0, need).map((o) => o.x);
   };
-  const tanOrders = pick(tan, { main: 1, mey: 0.5, rik: 3, ten: 2 }, 12);
+  const shadowTanOrders = pick(tan, { main: 1, mey: 0.5, rik: 3, ten: 2 }, 12);
+  const veteranTanOrders = (opts && opts.veteran)
+    ? mixedVeteranTan(riders) : null;
+  const tanOrders = veteranTanOrders
+    ? pick({ ...tan, vet: veteranTanOrders },
+        { main: 1, mey: 0.5, rik: 3, ten: 2, vet: 1 }, 12)
+    : shadowTanOrders;
   const fukuSets = pick(fuku, { main: 1, mey: 0.5, rik: 1, ten: 2 }, 4);
   if (tanOrders.length !== 12 || fukuSets.length !== 4) return null;
-  return { tanOrders, fukuSets };
+  return { tanOrders, fukuSets, shadowTanOrders, veteranTanOrders };
 }
 export function applyMixed(race, dateStr = null, opts = {}) {
   const p = race && race.prediction;
   if (!p) return false;
   const retro = !!(opts && opts.retrospective);
   if (typeof dateStr !== 'string' || (!retro && dateStr < MIXED_FROM)) return false;
-  const built = buildMixed(p);
+  // 期の古さ追加は2026-12-30モーニング1Rから (過去の後付け参考は旧形)
+  const veteran = !retro && dateStr >= MIXED_FROM;
+  const built = buildMixed(p, race.riders, { veteran });
   if (!built) {
     p.mixed = {
-      applied: false, form: MIXED_FORM,
+      applied: false, form: veteran ? MIXED_VETERAN_FORM : MIXED_FORM,
       fallback: 'versions-unavailable', from: MIXED_FROM,
       ...(retro ? { retrospective: true } : {}),
     };
     return false;
   }
   p.mixed = {
-    applied: true, form: MIXED_FORM,
-    tanWeights: { rikutsu: 3, tenkai: 2, main: 1, gensen2: 0.5 },
+    applied: true, form: veteran ? MIXED_VETERAN_FORM : MIXED_FORM,
+    tanWeights: veteran
+      ? { rikutsu: 3, tenkai: 2, main: 1, gensen2: 0.5, veteran: 1 }
+      : { rikutsu: 3, tenkai: 2, main: 1, gensen2: 0.5 },
     fukuWeights: { tenkai: 2, main: 1, rikutsu: 1, gensen2: 0.5 },
     tanOrders: built.tanOrders, fukuSets: built.fukuSets,
+    ...(veteran ? {
+      veteranTanOrders: built.veteranTanOrders,
+      shadowForm: MIXED_FORM, shadowTanOrders: built.shadowTanOrders,
+    } : {}),
     from: MIXED_FROM,
     ...(retro ? { retrospective: true } : {}),
   };
