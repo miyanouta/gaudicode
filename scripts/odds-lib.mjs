@@ -2574,6 +2574,69 @@ export function applyTenkai(race, dateStr = null) {
 const MIXED_FROM = '2026-12-30';
 const MIXED_FORM = 'mixed-4versions-weighted-decay0.3';
 const MIXED_VETERAN_FORM = 'mixed-4versions+veteranTanW1-weighted-decay0.3';
+//
+// 目安1・2位ゴール想定差替 (2026-12-31 ユーザー指示「すぐ入れて」):
+// 単だけ、末尾2点を展開シミュレーション目安1・2位パターンの
+// ゴール想定段階軸の上位順列 (現行12点に無いもの) 2点と差し替える。
+// 複は不変。段階軸の定義は測定スクリプト theory-set/
+// keirin-sim-stage-buy-20261231/measure.py の stage_buys(goal, top12)
+// と完全一致: 目安1・2位パターンのゴール想定並びに目安%加重×位置
+// 減衰0.6^位置で車スコアを作り、正規化してPL順列確率で全順列を
+// 並べる (同率は順列の辞書式降順)。測定 (最終形態版保存分279R、
+// 12/25〜30、大半後付け参考、探索32形・選択バイアスあり): 単
+// 42.3/120.6 (最大除72.7、前53.2/182.0・後38.6/64.8 は差替後) →
+// 差替後 45.9/123.2 (最大除75.3) で全体・前半・後半・最大除すべて
+// 両方上。複はどの差替も回収が下がったため複には入れない。
+// 2026-12-31の未発走レースから適用 (発走済み・過去日・後付け参考
+// は旧形のまま)。旧形 (期の古さ追加形) の単12点は
+// simGoalSwap.shadowTanOrders に影保存する。
+const MIXED_SIMGOAL_FROM = '2026-12-31';
+const MIXED_SIMGOAL_FORM =
+  'mixed-4versions+veteranTanW1+simGoalTop12Swap2-weighted-decay0.3';
+function mixedSimGoalRankedTan(riders, lineup) {
+  let sim = null;
+  try { sim = gensenScenarioSim({ riders, lineup }); } catch { sim = null; }
+  if (!sim || !Array.isArray(sim.pct) || sim.pct.length !== 5) return null;
+  const goals = [sim.goalA, sim.goalB, sim.goalC, sim.goalD, sim.goalE];
+  // 目安1・2位 (同率はA→E順、測定の安定ソートと同一)
+  const idx = [0, 1, 2, 3, 4]
+    .sort((a, b) => sim.pct[b] - sim.pct[a]).slice(0, 2);
+  const wsum = idx.reduce((s, i) => s + sim.pct[i], 0) || 1;
+  const scores = new Map();
+  for (const i of idx) {
+    const seen = [];
+    for (const n of goals[i] || []) if (!seen.includes(n)) seen.push(n);
+    seen.forEach((n, pos) => {
+      scores.set(n, (scores.get(n) || 0) +
+        sim.pct[i] / wsum * (0.6 ** pos));
+    });
+  }
+  for (const r of riders || [])
+    if (r && Number.isInteger(r.num) && !scores.has(r.num))
+      scores.set(r.num, 1e-9);
+  const tot = [...scores.values()].reduce((s, v) => s + v, 0);
+  if (!(tot > 0)) return null;
+  const s = new Map([...scores].map(([n, v]) => [n, v / tot]));
+  const nums = [...s.keys()];
+  const perms = [];
+  for (const a of nums) for (const b of nums) {
+    if (b === a) continue;
+    for (const c of nums) {
+      if (c === a || c === b) continue;
+      const p = s.get(a) * s.get(b) / (1 - s.get(a)) *
+        s.get(c) / (1 - s.get(a) - s.get(b));
+      perms.push({ t: [a, b, c], p });
+    }
+  }
+  // 測定の tan.sort(reverse=True): 確率降順、同率は順列の辞書式降順
+  perms.sort((x, y) => (y.p - x.p) ||
+    (y.t[0] - x.t[0]) || (y.t[1] - x.t[1]) || (y.t[2] - x.t[2]));
+  return {
+    ranked: perms.map((o) => o.t.join('→')),
+    patterns: idx.map((i) => 'ABCDE'[i]),
+    pct: idx.map((i) => sim.pct[i]),
+  };
+}
 function mixedVeteranTan(riders) {
   const rs = (Array.isArray(riders) ? riders : [])
     .filter((x) => x && Number.isInteger(x.num) &&
@@ -2655,13 +2718,40 @@ export function buildMixed(p, riders = null, opts = {}) {
   const shadowTanOrders = pick(tan, { main: 1, mey: 0.5, rik: 3, ten: 2 }, 12);
   const veteranTanOrders = (opts && opts.veteran)
     ? mixedVeteranTan(riders) : null;
-  const tanOrders = veteranTanOrders
+  const baseTanOrders = veteranTanOrders
     ? pick({ ...tan, vet: veteranTanOrders },
         { main: 1, mey: 0.5, rik: 3, ten: 2, vet: 1 }, 12)
     : shadowTanOrders;
   const fukuSets = pick(fuku, { main: 1, mey: 0.5, rik: 1, ten: 2 }, 4);
-  if (tanOrders.length !== 12 || fukuSets.length !== 4) return null;
-  return { tanOrders, fukuSets, shadowTanOrders, veteranTanOrders };
+  if (baseTanOrders.length !== 12 || fukuSets.length !== 4) return null;
+  // 目安1・2位ゴール想定差替 (2026-12-31〜、単の末尾2点だけ)
+  let tanOrders = baseTanOrders;
+  let simGoalSwap = null;
+  if (opts && opts.simGoalSwap) {
+    const stage = mixedSimGoalRankedTan(riders, opts.lineup);
+    if (stage) {
+      const added = stage.ranked
+        .filter((x) => !baseTanOrders.includes(x)).slice(0, 2);
+      if (added.length === 2) {
+        tanOrders = [...baseTanOrders.slice(0, 10), ...added];
+        simGoalSwap = {
+          applied: true, form: 'sim-goal-top12-swap2',
+          from: MIXED_SIMGOAL_FROM,
+          patterns: stage.patterns, pct: stage.pct,
+          added, dropped: baseTanOrders.slice(10),
+          shadowForm: MIXED_VETERAN_FORM,
+          shadowTanOrders: baseTanOrders,
+        };
+      }
+    }
+    if (!simGoalSwap)
+      simGoalSwap = {
+        applied: false, form: 'sim-goal-top12-swap2',
+        from: MIXED_SIMGOAL_FROM, fallback: 'sim-unavailable',
+      };
+  }
+  if (tanOrders.length !== 12 || new Set(tanOrders).size !== 12) return null;
+  return { tanOrders, fukuSets, shadowTanOrders, veteranTanOrders, simGoalSwap };
 }
 export function applyMixed(race, dateStr = null, opts = {}) {
   const p = race && race.prediction;
@@ -2670,7 +2760,11 @@ export function applyMixed(race, dateStr = null, opts = {}) {
   if (typeof dateStr !== 'string' || (!retro && dateStr < MIXED_FROM)) return false;
   // 期の古さ追加は2026-12-30モーニング1Rから (過去の後付け参考は旧形)
   const veteran = !retro && dateStr >= MIXED_FROM;
-  const built = buildMixed(p, race.riders, { veteran });
+  // 目安1・2位ゴール想定差替は2026-12-31の未発走分から
+  // (呼び出し側が未発走だけに絞る。過去の後付け参考は旧形)
+  const simGoalSwap = !retro && dateStr >= MIXED_SIMGOAL_FROM;
+  const built = buildMixed(p, race.riders,
+    { veteran, simGoalSwap, lineup: race.lineup });
   if (!built) {
     p.mixed = {
       applied: false, form: veteran ? MIXED_VETERAN_FORM : MIXED_FORM,
@@ -2680,7 +2774,10 @@ export function applyMixed(race, dateStr = null, opts = {}) {
     return false;
   }
   p.mixed = {
-    applied: true, form: veteran ? MIXED_VETERAN_FORM : MIXED_FORM,
+    applied: true,
+    form: built.simGoalSwap && built.simGoalSwap.applied
+      ? MIXED_SIMGOAL_FORM
+      : veteran ? MIXED_VETERAN_FORM : MIXED_FORM,
     tanWeights: veteran
       ? { rikutsu: 3, tenkai: 2, main: 1, gensen2: 0.5, veteran: 1 }
       : { rikutsu: 3, tenkai: 2, main: 1, gensen2: 0.5 },
@@ -2690,6 +2787,7 @@ export function applyMixed(race, dateStr = null, opts = {}) {
       veteranTanOrders: built.veteranTanOrders,
       shadowForm: MIXED_FORM, shadowTanOrders: built.shadowTanOrders,
     } : {}),
+    ...(built.simGoalSwap ? { simGoalSwap: built.simGoalSwap } : {}),
     from: MIXED_FROM,
     ...(retro ? { retrospective: true } : {}),
   };
