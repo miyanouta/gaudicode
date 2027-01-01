@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T05:17:45.508Z",
+  "updatedAt": "2027-01-01T06:17:40.686Z",
   "note": "失格(失)・落車(落)イベントの日次蓄積。期は当日出走表で照合済み。表示専用 (予想には不使用)。直近6ヶ月分を保持。",
   "events": [
     {
@@ -1288,6 +1288,61 @@
       "reason": "",
       "name": "相川 永伍",
       "term": 95
+    },
+    {
+      "date": "2027-01-01",
+      "venueSlug": "shizuoka",
+      "venue": "静岡",
+      "raceNo": 8,
+      "num": 2,
+      "rank": "落",
+      "reason": "",
+      "name": "山本 紳貴",
+      "term": 107
+    },
+    {
+      "date": "2027-01-01",
+      "venueSlug": "shizuoka",
+      "venue": "静岡",
+      "raceNo": 8,
+      "num": 5,
+      "rank": "落",
+      "reason": "",
+      "name": "山口 多聞",
+      "term": 121
+    },
+    {
+      "date": "2027-01-01",
+      "venueSlug": "shizuoka",
+      "venue": "静岡",
+      "raceNo": 8,
+      "num": 4,
+      "rank": "失",
+      "reason": "",
+      "name": "山崎 将幸",
+      "term": 92
+    },
+    {
+      "date": "2027-01-01",
+      "venueSlug": "kishiwada",
+      "venue": "岸和田",
+      "raceNo": 8,
+      "num": 4,
+      "rank": "落",
+      "reason": "",
+      "name": "小松原 正登",
+      "term": 117
+    },
+    {
+      "date": "2027-01-01",
+      "venueSlug": "kishiwada",
+      "venue": "岸和田",
+      "raceNo": 8,
+      "num": 7,
+      "rank": "失",
+      "reason": "",
+      "name": "小岩 大介",
+      "term": 90
     }
   ],
   "unresolved": [],
@@ -1401,8 +1456,8 @@
       "at": "2026-12-31T22:06:45.951Z"
     },
     "2027-01-01": {
-      "races": 36,
-      "at": "2027-01-01T05:17:45.508Z"
+      "races": 43,
+      "at": "2027-01-01T06:17:40.686Z"
     }
   }
 }
